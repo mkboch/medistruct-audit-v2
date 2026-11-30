@@ -1,0 +1,98 @@
+{
+ "model": "gemma-4-12b-it",
+ "repo": "google/gemma-4-12B-it",
+ "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+ "split": "confirm",
+ "n_notes": 120,
+ "load_seconds": 87.1,
+ "extract_wall_s": 192.3,
+ "extract_run": {
+  "n_notes": 120,
+  "n_valid": 120,
+  "valid_rate": 1.0,
+  "n_resumed": 0,
+  "selected_attempt_counts": {
+   "1": 120,
+   "2": 0,
+   "3": 0
+  },
+  "n_truncated_views_selected": 0,
+  "attempt_error_classes": {},
+  "n_assertions": 1773,
+  "n_invalid_items_dropped": 0,
+  "n_evidence_located": 1769,
+  "prompt_tokens": 117098,
+  "completion_tokens": 208186,
+  "attempt_seconds": {
+   "n": 120,
+   "mean": 24.103075,
+   "median": 23.388,
+   "p90": 30.784,
+   "p99": 38.96,
+   "max": 41.062
+  }
+ },
+ "extract_scores": {
+  "lexical": {
+   "tp": 1135,
+   "fp": 84,
+   "fn": 14,
+   "precision": 0.9310910582444627,
+   "recall": 0.9878154917319408,
+   "f1": 0.9586148648648649
+  },
+  "lenient": {
+   "tp": 1064,
+   "fp": 205,
+   "fn": 85,
+   "precision": 0.8384554767533491,
+   "recall": 0.9260226283724978,
+   "f1": 0.880066170388751
+  },
+  "strict": {
+   "tp": 880,
+   "fp": 389,
+   "fn": 269,
+   "precision": 0.6934594168636722,
+   "recall": 0.7658833768494343,
+   "f1": 0.727874276261373
+  },
+  "strict_f1_ci": {
+   "point": 0.727874276261373,
+   "lo": 0.702037351443124,
+   "hi": 0.7524916943521595,
+   "n_units": 120,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  },
+  "attribute_accuracy": {
+   "certainty": {
+    "n": 577,
+    "accuracy": 1.0
+   },
+   "experiencer": {
+    "n": 1689,
+    "accuracy": 1.0
+   },
+   "medication_on_off": {
+    "n": 611,
+    "accuracy": 0.6988543371522095
+   },
+   "medication_status": {
+    "n": 611,
+    "accuracy": 0.6808510638297872
+   },
+   "polarity": {
+    "n": 1675,
+    "accuracy": 0.9588059701492537
+   },
+   "temporality": {
+    "n": 1631,
+    "accuracy": 0.9061925199264255
+   }
+  },
+  "n_extracted": 1773
+ },
+ "gpu_peak_mib": 73715
+}

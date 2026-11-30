@@ -1,0 +1,34 @@
+{
+ "dev": {
+  "notes": 40,
+  "gold": 627,
+  "extracted": 609,
+  "fwd": {
+   "supported": 328,
+   "contradicted": 217,
+   "not_established": 56,
+   "ambiguous": 8
+  },
+  "rev": {
+   "covered_correctly": 182,
+   "missing": 74,
+   "covered_incorrect_context": 126
+  }
+ },
+ "test": {
+  "notes": 120,
+  "gold": 1859,
+  "extracted": 1777,
+  "fwd": {
+   "contradicted": 686,
+   "supported": 905,
+   "not_established": 180,
+   "ambiguous": 6
+  },
+  "rev": {
+   "covered_incorrect_context": 391,
+   "covered_correctly": 504,
+   "missing": 262
+  }
+ }
+}

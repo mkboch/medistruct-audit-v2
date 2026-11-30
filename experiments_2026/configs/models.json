@@ -1,0 +1,30 @@
+{
+  "_note": "Pinned model revisions (Hugging Face) and serving settings. Licenses verified from model-card metadata on 2026-11-26: all Apache-2.0, not gated. Institutional approval for MIMIC use confirmed by the research team (2026-11-26). Qwen models are excluded by policy.",
+  "vllm_version": "0.33.0",
+  "models": {
+    "gemma-4-12b-it": {"repo": "google/gemma-4-12B-it", "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+                        "publisher": "Google", "license": "apache-2.0", "params_b": 12.0, "role": ["extraction"],
+                        "max_model_len": 32768, "extra_args": ["--language-model-only"]},
+    "ministral-3-14b": {"repo": "mistralai/Ministral-3-14B-Instruct-2512", "revision": "d5c22c88d8d86ab6a1eb7a0a804720a111810dee",
+                         "publisher": "Mistral AI", "license": "apache-2.0", "params_b": 13.9, "role": ["extraction"],
+                         "max_model_len": 32768, "extra_args": ["--language-model-only"]},
+    "ministral-3-8b": {"repo": "mistralai/Ministral-3-8B-Instruct-2512", "revision": "d2ff65a33fc5f72d77a65a2bc366feefd44ca320",
+                        "publisher": "Mistral AI", "license": "apache-2.0", "params_b": 8.9, "role": ["verifier"],
+                        "max_model_len": 32768, "extra_args": ["--language-model-only"]},
+    "gemma-4-e4b-it": {"repo": "google/gemma-4-E4B-it", "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+                        "publisher": "Google", "license": "apache-2.0", "params_b": 8.0, "role": ["verifier"],
+                        "max_model_len": 32768, "extra_args": ["--language-model-only"]},
+    "ministral-3-3b": {"repo": "mistralai/Ministral-3-3B-Instruct-2512", "revision": "d07744a1b69c36ce86636d90ac03c7ca710d40d4",
+                        "publisher": "Mistral AI", "license": "apache-2.0", "params_b": 3.8, "role": ["verifier_small"],
+                        "max_model_len": 32768, "extra_args": ["--language-model-only"]},
+    "gemma-4-26b-a4b-it": {"repo": "google/gemma-4-26B-A4B-it", "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+                            "publisher": "Google", "license": "apache-2.0", "params_b": 25.8, "role": ["audit_agent"],
+                            "max_model_len": 131072,
+                            "extra_args": ["--language-model-only", "--enable-auto-tool-choice", "--tool-call-parser", "gemma4",
+                                           "--reasoning-parser", "gemma4"]},
+    "gpt-oss-120b": {"repo": "openai/gpt-oss-120b", "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+                      "publisher": "OpenAI", "license": "apache-2.0", "params_b": 116.8, "role": ["audit_agent_alt"],
+                      "max_model_len": 131072,
+                      "extra_args": ["--enable-auto-tool-choice", "--tool-call-parser", "openai", "--reasoning-parser", "openai_gptoss"]}
+  }
+}

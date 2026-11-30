@@ -1,0 +1,294 @@
+{
+ "model": "gemma-4-e4b-it",
+ "repo": "google/gemma-4-E4B-it",
+ "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+ "split": "dev",
+ "n_notes": 40,
+ "load_seconds": 84.1,
+ "verify_C_blind_rcombo": {
+  "metrics": {
+   "forward": {
+    "n": 609,
+    "flag": {
+     "tp": 280,
+     "fp": 29,
+     "fn": 1,
+     "precision": 0.9061488673139159,
+     "recall": 0.99644128113879,
+     "f1": 0.9491525423728814
+    },
+    "contradiction": {
+     "tp": 211,
+     "fp": 22,
+     "fn": 6,
+     "precision": 0.9055793991416309,
+     "recall": 0.9723502304147466,
+     "f1": 0.9377777777777778
+    },
+    "false_support_rate": 0.003663003663003663,
+    "abstention_rate": 0.0361247947454844,
+    "specificity": 0.9115853658536586,
+    "by_error_type": {
+     "certainty_flip": {
+      "n": 5,
+      "rate_correct": 1.0
+     },
+     "conflict": {
+      "n": 8,
+      "rate_correct": 1.0
+     },
+     "dose_change": {
+      "n": 5,
+      "rate_correct": 1.0
+     },
+     "experiencer_flip": {
+      "n": 7,
+      "rate_correct": 1.0
+     },
+     "hallucination": {
+      "n": 56,
+      "rate_correct": 1.0
+     },
+     "med_status_flip": {
+      "n": 64,
+      "rate_correct": 0.984375
+     },
+     "negation_flip": {
+      "n": 74,
+      "rate_correct": 1.0
+     },
+     "none": {
+      "n": 282,
+      "rate_correct": 0.9184397163120568
+     },
+     "synonym": {
+      "n": 46,
+      "rate_correct": 0.8695652173913043
+     },
+     "temporality_flip": {
+      "n": 62,
+      "rate_correct": 1.0
+     }
+    }
+   },
+   "reverse": {
+    "n": 382,
+    "omission": {
+     "tp": 69,
+     "fp": 2,
+     "fn": 5,
+     "precision": 0.971830985915493,
+     "recall": 0.9324324324324325,
+     "f1": 0.9517241379310345
+    },
+    "incorrect_context": {
+     "tp": 92,
+     "fp": 5,
+     "fn": 34,
+     "precision": 0.9484536082474226,
+     "recall": 0.7301587301587301,
+     "f1": 0.8251121076233184
+    },
+    "share_gold_not_in_inventory": 0.0,
+    "omission_incl_spurious": {
+     "tp": 69,
+     "fp": 2,
+     "fn": 5,
+     "precision": 0.971830985915493,
+     "recall": 0.9324324324324325,
+     "f1": 0.9517241379310345
+    },
+    "spurious_missing_flags": 0
+   },
+   "inventory": {
+    "n_eligible_findings": 382,
+    "share_gold_eligible_mapped": 1
+   },
+   "forward_flag_f1_ci": {
+    "point": 0.9491525423728814,
+    "lo": 0.9315589353612167,
+    "hi": 0.965742251223491,
+    "n_units": 40,
+    "unit": "note",
+    "n_boot": 2000,
+    "seed": 0
+   }
+  },
+  "cost": {
+   "n_notes": 40,
+   "n_items": 991,
+   "wall_seconds": 75.09,
+   "llm_calls": 1026,
+   "llm_failures": 16,
+   "llm_retries": 35,
+   "llm_calls_per_item": 1.0353178607467204,
+   "prompt_tokens": 482917,
+   "completion_tokens": 110672,
+   "share_items_llm": 1.0,
+   "routes": {
+    "llm": 975,
+    "llm_failed": 16
+   },
+   "llm_latency": {
+    "n": 1026,
+    "mean": 0.955307992202729,
+    "median": 0.7528,
+    "p90": 0.877,
+    "p99": 9.7829,
+    "max": 9.9693
+   },
+   "note_seconds": {
+    "n": 40,
+    "mean": 24.9232875,
+    "median": 24.7533,
+    "p90": 33.4198,
+    "p99": 39.9366,
+    "max": 39.9366
+   }
+  }
+ },
+ "verify_CS_blind_rcombo": {
+  "metrics": {
+   "forward": {
+    "n": 609,
+    "flag": {
+     "tp": 280,
+     "fp": 27,
+     "fn": 1,
+     "precision": 0.9120521172638436,
+     "recall": 0.99644128113879,
+     "f1": 0.9523809523809523
+    },
+    "contradiction": {
+     "tp": 211,
+     "fp": 20,
+     "fn": 6,
+     "precision": 0.9134199134199135,
+     "recall": 0.9723502304147466,
+     "f1": 0.9419642857142857
+    },
+    "false_support_rate": 0.003663003663003663,
+    "abstention_rate": 0.034482758620689655,
+    "specificity": 0.9176829268292683,
+    "by_error_type": {
+     "certainty_flip": {
+      "n": 5,
+      "rate_correct": 1.0
+     },
+     "conflict": {
+      "n": 8,
+      "rate_correct": 1.0
+     },
+     "dose_change": {
+      "n": 5,
+      "rate_correct": 1.0
+     },
+     "experiencer_flip": {
+      "n": 7,
+      "rate_correct": 1.0
+     },
+     "hallucination": {
+      "n": 56,
+      "rate_correct": 1.0
+     },
+     "med_status_flip": {
+      "n": 64,
+      "rate_correct": 0.984375
+     },
+     "negation_flip": {
+      "n": 74,
+      "rate_correct": 1.0
+     },
+     "none": {
+      "n": 282,
+      "rate_correct": 0.925531914893617
+     },
+     "synonym": {
+      "n": 46,
+      "rate_correct": 0.8695652173913043
+     },
+     "temporality_flip": {
+      "n": 62,
+      "rate_correct": 1.0
+     }
+    }
+   },
+   "reverse": {
+    "n": 382,
+    "omission": {
+     "tp": 69,
+     "fp": 2,
+     "fn": 5,
+     "precision": 0.971830985915493,
+     "recall": 0.9324324324324325,
+     "f1": 0.9517241379310345
+    },
+    "incorrect_context": {
+     "tp": 88,
+     "fp": 0,
+     "fn": 38,
+     "precision": 1.0,
+     "recall": 0.6984126984126984,
+     "f1": 0.822429906542056
+    },
+    "share_gold_not_in_inventory": 0.0,
+    "omission_incl_spurious": {
+     "tp": 69,
+     "fp": 2,
+     "fn": 5,
+     "precision": 0.971830985915493,
+     "recall": 0.9324324324324325,
+     "f1": 0.9517241379310345
+    },
+    "spurious_missing_flags": 0
+   },
+   "inventory": {
+    "n_eligible_findings": 382,
+    "share_gold_eligible_mapped": 1
+   },
+   "forward_flag_f1_ci": {
+    "point": 0.9523809523809523,
+    "lo": 0.9348914858096828,
+    "hi": 0.9691780821917808,
+    "n_units": 40,
+    "unit": "note",
+    "n_boot": 2000,
+    "seed": 0
+   }
+  },
+  "cost": {
+   "n_notes": 40,
+   "n_items": 991,
+   "wall_seconds": 49.74,
+   "llm_calls": 757,
+   "llm_failures": 11,
+   "llm_retries": 28,
+   "llm_calls_per_item": 0.763874873864783,
+   "prompt_tokens": 345346,
+   "completion_tokens": 81086,
+   "share_items_llm": 0.7356205852674067,
+   "routes": {
+    "llm": 718,
+    "router_accept": 262,
+    "llm_failed": 11
+   },
+   "llm_latency": {
+    "n": 757,
+    "mean": 0.762341215323646,
+    "median": 0.7043,
+    "p90": 0.78,
+    "p99": 2.1058,
+    "max": 2.1407
+   },
+   "note_seconds": {
+    "n": 40,
+    "mean": 14.9754975,
+    "median": 15.338700000000001,
+    "p90": 19.677300000000002,
+    "p99": 25.794,
+    "max": 25.794
+   }
+  }
+ },
+ "gpu_peak_mib": 73391
+}

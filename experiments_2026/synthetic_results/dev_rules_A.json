@@ -1,0 +1,143 @@
+{
+ "system": "A",
+ "tag": "rules",
+ "split": "dev",
+ "oracle_inventory": false,
+ "directions": "forward,reverse",
+ "batch_size": 0,
+ "metrics": {
+  "forward": {
+   "n": 609,
+   "flag": {
+    "tp": 56,
+    "fp": 42,
+    "fn": 225,
+    "precision": 0.5714285714285714,
+    "recall": 0.199288256227758,
+    "f1": 0.2955145118733509
+   },
+   "contradiction": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 217,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "false_support_rate": 0.7948717948717948,
+   "abstention_rate": 0.0,
+   "specificity": 0.8719512195121951,
+   "by_error_type": {
+    "certainty_flip": {
+     "n": 5,
+     "rate_correct": 0.0
+    },
+    "conflict": {
+     "n": 8,
+     "rate_correct": 0.0
+    },
+    "dose_change": {
+     "n": 5,
+     "rate_correct": 0.0
+    },
+    "experiencer_flip": {
+     "n": 7,
+     "rate_correct": 0.0
+    },
+    "hallucination": {
+     "n": 56,
+     "rate_correct": 1.0
+    },
+    "med_status_flip": {
+     "n": 64,
+     "rate_correct": 0.0
+    },
+    "negation_flip": {
+     "n": 74,
+     "rate_correct": 0.0
+    },
+    "none": {
+     "n": 282,
+     "rate_correct": 1.0
+    },
+    "synonym": {
+     "n": 46,
+     "rate_correct": 0.08695652173913043
+    },
+    "temporality_flip": {
+     "n": 62,
+     "rate_correct": 0.0
+    }
+   }
+  },
+  "reverse": {
+   "n": 382,
+   "omission": {
+    "tp": 74,
+    "fp": 14,
+    "fn": 0,
+    "precision": 0.8409090909090909,
+    "recall": 1.0,
+    "f1": 0.9135802469135802
+   },
+   "incorrect_context": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 126,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "share_gold_not_in_inventory": 0.0,
+   "omission_incl_spurious": {
+    "tp": 74,
+    "fp": 14,
+    "fn": 0,
+    "precision": 0.8409090909090909,
+    "recall": 1.0,
+    "f1": 0.9135802469135802
+   },
+   "spurious_missing_flags": 0
+  },
+  "inventory": {
+   "n_eligible_findings": 382,
+   "share_gold_eligible_mapped": 1
+  },
+  "forward_flag_f1_ci": {
+   "point": 0.2955145118733509,
+   "lo": 0.26666666666666666,
+   "hi": 0.3230769230769231,
+   "n_units": 40,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  }
+ },
+ "cost": {
+  "n_notes": 40,
+  "n_items": 991,
+  "wall_seconds": 0.07,
+  "llm_calls": 0,
+  "llm_failures": 0,
+  "llm_retries": 0,
+  "llm_calls_per_item": 0.0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "share_items_llm": 0.0,
+  "routes": {
+   "lexical": 903,
+   "rule": 88
+  },
+  "llm_latency": {
+   "n": 0
+  },
+  "note_seconds": {
+   "n": 40,
+   "mean": 0.0016675,
+   "median": 0.0014,
+   "p90": 0.0027,
+   "p99": 0.0031999999999999997,
+   "max": 0.0031999999999999997
+  }
+ }
+}

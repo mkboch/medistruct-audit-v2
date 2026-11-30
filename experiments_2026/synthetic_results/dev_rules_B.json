@@ -1,0 +1,142 @@
+{
+ "system": "B",
+ "tag": "rules",
+ "split": "dev",
+ "oracle_inventory": false,
+ "directions": "forward,reverse",
+ "batch_size": 0,
+ "metrics": {
+  "forward": {
+   "n": 609,
+   "flag": {
+    "tp": 281,
+    "fp": 29,
+    "fn": 0,
+    "precision": 0.9064516129032258,
+    "recall": 1.0,
+    "f1": 0.9509306260575296
+   },
+   "contradiction": {
+    "tp": 217,
+    "fp": 8,
+    "fn": 0,
+    "precision": 0.9644444444444444,
+    "recall": 1.0,
+    "f1": 0.9819004524886877
+   },
+   "false_support_rate": 0.0,
+   "abstention_rate": 0.0,
+   "specificity": 0.9115853658536586,
+   "by_error_type": {
+    "certainty_flip": {
+     "n": 5,
+     "rate_correct": 1.0
+    },
+    "conflict": {
+     "n": 8,
+     "rate_correct": 1.0
+    },
+    "dose_change": {
+     "n": 5,
+     "rate_correct": 1.0
+    },
+    "experiencer_flip": {
+     "n": 7,
+     "rate_correct": 1.0
+    },
+    "hallucination": {
+     "n": 56,
+     "rate_correct": 1.0
+    },
+    "med_status_flip": {
+     "n": 64,
+     "rate_correct": 1.0
+    },
+    "negation_flip": {
+     "n": 74,
+     "rate_correct": 1.0
+    },
+    "none": {
+     "n": 282,
+     "rate_correct": 1.0
+    },
+    "synonym": {
+     "n": 46,
+     "rate_correct": 0.3695652173913043
+    },
+    "temporality_flip": {
+     "n": 62,
+     "rate_correct": 1.0
+    }
+   }
+  },
+  "reverse": {
+   "n": 382,
+   "omission": {
+    "tp": 74,
+    "fp": 14,
+    "fn": 0,
+    "precision": 0.8409090909090909,
+    "recall": 1.0,
+    "f1": 0.9135802469135802
+   },
+   "incorrect_context": {
+    "tp": 121,
+    "fp": 10,
+    "fn": 5,
+    "precision": 0.9236641221374046,
+    "recall": 0.9603174603174603,
+    "f1": 0.9416342412451362
+   },
+   "share_gold_not_in_inventory": 0.0,
+   "omission_incl_spurious": {
+    "tp": 74,
+    "fp": 14,
+    "fn": 0,
+    "precision": 0.8409090909090909,
+    "recall": 1.0,
+    "f1": 0.9135802469135802
+   },
+   "spurious_missing_flags": 0
+  },
+  "inventory": {
+   "n_eligible_findings": 382,
+   "share_gold_eligible_mapped": 1
+  },
+  "forward_flag_f1_ci": {
+   "point": 0.9509306260575296,
+   "lo": 0.9355371900826446,
+   "hi": 0.9645868465430016,
+   "n_units": 40,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  }
+ },
+ "cost": {
+  "n_notes": 40,
+  "n_items": 991,
+  "wall_seconds": 0.77,
+  "llm_calls": 0,
+  "llm_failures": 0,
+  "llm_retries": 0,
+  "llm_calls_per_item": 0.0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "share_items_llm": 0.0,
+  "routes": {
+   "rule": 991
+  },
+  "llm_latency": {
+   "n": 0
+  },
+  "note_seconds": {
+   "n": 40,
+   "mean": 0.019315,
+   "median": 0.0122,
+   "p90": 0.0462,
+   "p99": 0.0683,
+   "max": 0.0683
+  }
+ }
+}

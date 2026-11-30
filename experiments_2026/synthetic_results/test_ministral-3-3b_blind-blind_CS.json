@@ -1,0 +1,150 @@
+{
+ "system": "CS",
+ "mode": "blind",
+ "rmode": "blind",
+ "tag": "ministral-3-3b",
+ "split": "test",
+ "oracle_inventory": false,
+ "directions": "forward,reverse",
+ "batch_size": 0,
+ "metrics": {
+  "forward": {
+   "n": 1777,
+   "flag": {
+    "tp": 771,
+    "fp": 330,
+    "fn": 101,
+    "precision": 0.7002724795640327,
+    "recall": 0.8841743119266054,
+    "f1": 0.7815509376583882
+   },
+   "contradiction": {
+    "tp": 577,
+    "fp": 357,
+    "fn": 109,
+    "precision": 0.6177730192719486,
+    "recall": 0.8411078717201166,
+    "f1": 0.7123456790123457
+   },
+   "false_support_rate": 0.11662817551963048,
+   "abstention_rate": 0.0039392234102419805,
+   "specificity": 0.6353591160220995,
+   "by_error_type": {
+    "certainty_flip": {
+     "n": 24,
+     "rate_correct": 1.0
+    },
+    "conflict": {
+     "n": 6,
+     "rate_correct": 1.0
+    },
+    "dose_change": {
+     "n": 22,
+     "rate_correct": 0.9545454545454546
+    },
+    "experiencer_flip": {
+     "n": 26,
+     "rate_correct": 1.0
+    },
+    "hallucination": {
+     "n": 180,
+     "rate_correct": 0.9944444444444445
+    },
+    "med_status_flip": {
+     "n": 184,
+     "rate_correct": 0.9836956521739131
+    },
+    "negation_flip": {
+     "n": 210,
+     "rate_correct": 0.5571428571428572
+    },
+    "none": {
+     "n": 833,
+     "rate_correct": 0.6542617046818727
+    },
+    "synonym": {
+     "n": 72,
+     "rate_correct": 0.4166666666666667
+    },
+    "temporality_flip": {
+     "n": 220,
+     "rate_correct": 0.9863636363636363
+    }
+   }
+  },
+  "reverse": {
+   "n": 1157,
+   "omission": {
+    "tp": 80,
+    "fp": 17,
+    "fn": 182,
+    "precision": 0.8247422680412371,
+    "recall": 0.3053435114503817,
+    "f1": 0.4456824512534819
+   },
+   "incorrect_context": {
+    "tp": 273,
+    "fp": 144,
+    "fn": 118,
+    "precision": 0.6546762589928058,
+    "recall": 0.6982097186700768,
+    "f1": 0.6757425742574258
+   },
+   "share_gold_not_in_inventory": 0.07346585998271392,
+   "omission_incl_spurious": {
+    "tp": 80,
+    "fp": 19,
+    "fn": 182,
+    "precision": 0.8080808080808081,
+    "recall": 0.3053435114503817,
+    "f1": 0.44321329639889195
+   },
+   "spurious_missing_flags": 2
+  },
+  "inventory": {
+   "n_eligible_findings": 1253,
+   "share_gold_eligible_mapped": 0.9265341400172861
+  },
+  "forward_flag_f1_ci": {
+   "point": 0.7815509376583882,
+   "lo": 0.763199163617355,
+   "hi": 0.8004083716181726,
+   "n_units": 120,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  }
+ },
+ "cost": {
+  "n_notes": 120,
+  "n_items": 3030,
+  "wall_seconds": 59.1,
+  "llm_calls": 2066,
+  "llm_failures": 0,
+  "llm_retries": 0,
+  "llm_calls_per_item": 0.6818481848184819,
+  "prompt_tokens": 741306,
+  "completion_tokens": 190580,
+  "share_items_llm": 0.6818481848184819,
+  "routes": {
+   "router_accept": 964,
+   "llm": 2066
+  },
+  "llm_latency": {
+   "n": 2066,
+   "mean": 0.37946568247821877,
+   "median": 0.3684,
+   "p90": 0.4401,
+   "p99": 0.5733,
+   "max": 1.3655
+  },
+  "note_seconds": {
+   "n": 120,
+   "mean": 7.3967325,
+   "median": 7.2734000000000005,
+   "p90": 9.6248,
+   "p99": 10.5496,
+   "max": 12.2354
+  }
+ }
+}

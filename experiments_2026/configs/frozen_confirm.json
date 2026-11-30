@@ -1,0 +1,49 @@
+{
+ "frozen_on": "2026-11-29",
+ "purpose": "independent synthetic confirmation split, run once with the frozen design; no tuning on its results",
+ "dataset": {
+  "split": "confirm",
+  "n_notes": 120,
+  "seed": 2026,
+  "vocabulary": "test vocabulary (disjoint from dev)",
+  "templates": "families 4/5, written 2026-11-29 before any confirmation run"
+ },
+ "design": "as experiments_2026/configs/frozen_choices.json (verifier gemma-4-e4b-it, blind/blind, k=4, rules-v1)",
+ "planned_runs": [
+  "A",
+  "B",
+  "CS",
+  "C",
+  "D (Gemma 4 E4B)",
+  "CS and C with Ministral 3 8B",
+  "extraction by ministral-3-14b and gemma-4-12b-it + natural-error verification A,B,CS,C"
+ ],
+ "code_sha256_aggregate": "9025b7b37697b81dd2ecfa57bed975653696a95812ef0d4b21bf64bd57cf4842",
+ "files": {
+  "medistruct_rebuild/__init__.py": "78dc50cbd2a54eaf96171fdeb29ef16dbda5a989bb475d722ab80df8bfe6a15d",
+  "medistruct_rebuild/alignment.py": "6c097f3e583ab4d0f9c5a3c5f348d3d9e772b5565eb87e207cedbab6bf85830f",
+  "medistruct_rebuild/audit_agent.py": "9ab33176784df0a0040990af06018e3a538f9463452c8e6980f117e520394cd1",
+  "medistruct_rebuild/experiments.py": "7d8eb7156986d5256915833569466af0debe55fecbbe86d8b3a8e71609c136d7",
+  "medistruct_rebuild/extraction.py": "56a9bf2bd780bf964d517fc3a7232562076d96e6dd9d3b3130835c57fcd63f21",
+  "medistruct_rebuild/inventory.py": "7e026070f92455a237f8c4fa224b560a38651165a44da7953fd5f338f9b2c00a",
+  "medistruct_rebuild/lexicon.py": "7e6b54c1a28ca3934efd6a97503e928c1452ae7bd57d96d7c7c4917e66f8fe07",
+  "medistruct_rebuild/llm.py": "9c7c7cc4b2ff58ee61a6e187c247e884681e3ab48b0849d17badb079d0e25715",
+  "medistruct_rebuild/metrics.py": "7e8e85222c65521ac746762ecdc2196639c0f9d966346be23245fdace5e78565",
+  "medistruct_rebuild/pilot.py": "e7a2a66849471f2bf124299ca508e0d43764c5764c52b57bd0eade6ce0f7f94d",
+  "medistruct_rebuild/privacy.py": "a40703b026fbf530806a38e1f6d4b44a2a894fc2bf521ce6af3626bb4ae8457f",
+  "medistruct_rebuild/prompts.py": "22d1169c9ed055db9d568670043d808082a9dd61b6e79a200a4fd12860486681",
+  "medistruct_rebuild/recheck.py": "5c0226e5d685025e0a430acafd83b6fa3dc097e05c5a266f822da29c99c28c24",
+  "medistruct_rebuild/report.py": "cf095357ba83653ce0081fe6f548680c1bfda5a8c454978a2912457c67ae112f",
+  "medistruct_rebuild/report_main.py": "33d4c7c2b9cc3b6c1c65e321ec697904a80c75268fd7c4777e360365c5fc2906",
+  "medistruct_rebuild/restricted.py": "b1581d5bf259abc8f7a3d1c8fb9aa70acdd3c7d18cf9e0b95b95a34bdffcb424",
+  "medistruct_rebuild/rules.py": "8c664bad57353eda5a9b6557ee99a7278e26a12daec2e71040c1af01673d9b9a",
+  "medistruct_rebuild/schema.py": "e1ab8824468a1077a4c4337921c9f7ce714ac00d9a4f00592372f69dc7911524",
+  "medistruct_rebuild/serve_run.py": "e6e08647c93008fdd134c366fdeeb169f0ee21408262aba8e30e78d63b623978",
+  "medistruct_rebuild/serving.py": "630f0b543a6a5bacf7004111d7e807923c2833150d79cb18c6c9745c2ccfd06b",
+  "medistruct_rebuild/synthetic.py": "3056eae11f543019a759740f206f0d125eb2dc36cc203f6902267a854c9bff35",
+  "medistruct_rebuild/textproc.py": "3f3bd0eaaae8ef85763726670caa1c30ad5553f03bf2c628d8317eacc785d938",
+  "medistruct_rebuild/verifier.py": "a9d46ab30562e6de68ed5c9fb47ec19f6ef5c5a62aeabed9f12023a6a2cea077",
+  "experiments_2026/configs/models.json": "46fbc3ff705b2ef6b4f8be0f25994d6fbe4b20916944706fa65d62eff9fe65df",
+  "experiments_2026/configs/frozen_choices.json": "30e1e90f8e95e04188b7c2970aed7995ba132d2387a36e1edbcb32e939e980d1"
+ }
+}

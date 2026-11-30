@@ -1,0 +1,41 @@
+{
+ "attempt_error_classes": {
+  "malformed_json": 7,
+  "truncated": 561
+ },
+ "attempt_seconds": {
+  "max": 907.84,
+  "mean": 155.380774,
+  "median": 120.27,
+  "n": 5558,
+  "p90": 344.359,
+  "p99": 644.301
+ },
+ "completion_tokens": 41459587,
+ "cost": {
+  "gpu_hours_5000_notes": 5.889722,
+  "gpu_peak_mib": 72015,
+  "load_seconds": 51.0,
+  "notes_per_minute": 14.148941,
+  "wall_seconds": 10901.0
+ },
+ "extract_prompt": {
+  "prompt_sha256_prefix": "bcd986426091"
+ },
+ "model": "ministral-3-14b",
+ "n_assertions": 243088,
+ "n_evidence_located": 153430,
+ "n_invalid_items_dropped": 0,
+ "n_notes": 5000,
+ "n_resumed": 0,
+ "n_truncated_views_selected": 0,
+ "n_valid": 4990,
+ "prompt_tokens": 26759763,
+ "selected_attempt_counts": {
+  "1": 4453,
+  "2": 536,
+  "3": 1
+ },
+ "stage": "extract",
+ "valid_rate": 0.998
+}

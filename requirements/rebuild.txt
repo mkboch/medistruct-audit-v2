@@ -1,0 +1,6 @@
+# Runtime for medistruct_rebuild (client side; vLLM is installed separately, see docs/rebuild_2026)
+requests==2.32.5
+jsonschema==4.25.1
+numpy==2.3.5
+matplotlib==3.10.7
+pytest==8.4.2

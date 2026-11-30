@@ -1,0 +1,471 @@
+{
+  "label": "exp=EXP_rebuild_gemma_4_26b_a4b_it | excluded=T29",
+  "scoring_version": "2.0.0",
+  "n_runs": 196,
+  "integrity": {
+    "conditions": [
+      "A",
+      "B",
+      "D"
+    ],
+    "n_tasks": 28,
+    "trials_expected": {
+      "A": 1,
+      "B": 3,
+      "D": 3
+    },
+    "tasks_with_incomplete_trials": {},
+    "malformed_reports": 0,
+    "missing_reports": 23,
+    "excluded_tasks": [
+      "T29"
+    ]
+  },
+  "conditions": {
+    "A": {
+      "n_runs": 28,
+      "n_tasks": 28,
+      "n_reports_submitted": 28,
+      "pooled_tp": 54,
+      "pooled_fp": 1,
+      "pooled_fn": 1,
+      "micro_precision": 0.9818181818181818,
+      "micro_recall": 0.9818181818181818,
+      "micro_f1": 0.9818181818181818,
+      "f1": [
+        0.9615384615384616,
+        0.8873626373626374,
+        1.0
+      ],
+      "f1_n_tasks": 28,
+      "precision": [
+        0.9565217391304348,
+        0.8695652173913043,
+        1.0
+      ],
+      "precision_n_tasks": 23,
+      "recall": [
+        0.9935064935064936,
+        0.9805194805194806,
+        1.0
+      ],
+      "recall_n_tasks": 22,
+      "exact_match": [
+        0.9285714285714286,
+        0.8214285714285714,
+        1.0
+      ],
+      "exact_match_n_tasks": 28,
+      "report_submitted": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "report_submitted_n_tasks": 28,
+      "n_tool_calls": [
+        25.0,
+        25.0,
+        25.0
+      ],
+      "n_tool_calls_n_tasks": 28,
+      "n_numbers": [
+        2.25,
+        1.2857142857142858,
+        3.392857142857143
+      ],
+      "n_numbers_n_tasks": 28,
+      "unsupported_numbers": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unsupported_numbers_n_tasks": 28,
+      "uncited_confirmed": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "uncited_confirmed_n_tasks": 28,
+      "bad_citations": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bad_citations_n_tasks": 28,
+      "n_argument_errors": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n_argument_errors_n_tasks": 28,
+      "false_refutation_unverifiable": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "false_refutation_unverifiable_n_tasks": 28,
+      "duration_s": [
+        0.08964285714285714,
+        0.08464285714285714,
+        0.09642857142857143
+      ],
+      "duration_s_n_tasks": 28,
+      "total_tokens": [
+        null,
+        null,
+        null
+      ],
+      "total_tokens_n_tasks": 0,
+      "clean_tasks_correct_no_issue": [
+        0.8333333333333334,
+        0.5,
+        1.0
+      ]
+    },
+    "B": {
+      "n_runs": 84,
+      "n_tasks": 28,
+      "n_reports_submitted": 84,
+      "pooled_tp": 118,
+      "pooled_fp": 2,
+      "pooled_fn": 47,
+      "micro_precision": 0.9833333333333333,
+      "micro_recall": 0.7151515151515152,
+      "micro_f1": 0.8280701754385965,
+      "f1": [
+        0.8689265760694332,
+        0.7823644609358895,
+        0.9382347810919239
+      ],
+      "f1_n_tasks": 28,
+      "precision": [
+        0.9682539682539681,
+        0.9206349206349206,
+        1.0
+      ],
+      "precision_n_tasks": 21,
+      "recall": [
+        0.7915464165464166,
+        0.6709956709956709,
+        0.8901515151515151
+      ],
+      "recall_n_tasks": 22,
+      "exact_match": [
+        0.6785714285714286,
+        0.5238095238095238,
+        0.8333333333333333
+      ],
+      "exact_match_n_tasks": 28,
+      "report_submitted": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "report_submitted_n_tasks": 28,
+      "n_tool_calls": [
+        17.25,
+        14.94047619047619,
+        19.61904761904762
+      ],
+      "n_tool_calls_n_tasks": 28,
+      "n_numbers": [
+        2.357142857142857,
+        1.5476190476190477,
+        3.238095238095238
+      ],
+      "n_numbers_n_tasks": 28,
+      "unsupported_numbers": [
+        0.023809523809523808,
+        0.0,
+        0.05952380952380952
+      ],
+      "unsupported_numbers_n_tasks": 28,
+      "uncited_confirmed": [
+        0.6428571428571429,
+        0.38095238095238093,
+        0.9523809523809524
+      ],
+      "uncited_confirmed_n_tasks": 28,
+      "bad_citations": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bad_citations_n_tasks": 28,
+      "n_argument_errors": [
+        0.7023809523809524,
+        0.5714285714285714,
+        0.8214285714285714
+      ],
+      "n_argument_errors_n_tasks": 28,
+      "false_refutation_unverifiable": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "false_refutation_unverifiable_n_tasks": 28,
+      "duration_s": [
+        50.342261904761905,
+        45.90726190476191,
+        54.323095238095235
+      ],
+      "duration_s_n_tasks": 28,
+      "total_tokens": [
+        208685.6666666667,
+        177136.61904761902,
+        239757.35714285713
+      ],
+      "total_tokens_n_tasks": 28,
+      "clean_tasks_correct_no_issue": [
+        0.9444444444444445,
+        0.8333333333333334,
+        1.0
+      ],
+      "trials_identical_rate": 0.6785714285714286,
+      "trials_mean_pairwise_jaccard": 0.849234693877551,
+      "paired_diff_vs_A": {
+        "f1": [
+          -0.09261188546902833,
+          -0.19888114530971676,
+          0.017105249248106382
+        ],
+        "f1_n_tasks": 28,
+        "exact_match": [
+          -0.25,
+          -0.42857142857142855,
+          -0.08333333333333334
+        ],
+        "exact_match_n_tasks": 28,
+        "n_tool_calls": [
+          -7.75,
+          -10.05952380952381,
+          -5.380952380952381
+        ],
+        "n_tool_calls_n_tasks": 28
+      }
+    },
+    "D": {
+      "n_runs": 84,
+      "n_tasks": 28,
+      "n_reports_submitted": 61,
+      "pooled_tp": 27,
+      "pooled_fp": 6,
+      "pooled_fn": 138,
+      "micro_precision": 0.8181818181818182,
+      "micro_recall": 0.16363636363636364,
+      "micro_f1": 0.2727272727272727,
+      "f1": [
+        0.2785714285714286,
+        0.1505291005291005,
+        0.4074074074074074
+      ],
+      "f1_n_tasks": 28,
+      "precision": [
+        0.7333333333333333,
+        0.5333333333333333,
+        0.9333333333333333
+      ],
+      "precision_n_tasks": 15,
+      "recall": [
+        0.20574795574795574,
+        0.0867003367003367,
+        0.3454785954785955
+      ],
+      "recall_n_tasks": 22,
+      "exact_match": [
+        0.15476190476190474,
+        0.047619047619047616,
+        0.2738095238095238
+      ],
+      "exact_match_n_tasks": 28,
+      "report_submitted": [
+        0.7261904761904762,
+        0.6071428571428571,
+        0.8333333333333333
+      ],
+      "report_submitted_n_tasks": 28,
+      "n_tool_calls": [
+        5.642857142857143,
+        4.4523809523809526,
+        7.154761904761905
+      ],
+      "n_tool_calls_n_tasks": 28,
+      "n_numbers": [
+        0.8653846153846154,
+        0.4230769230769231,
+        1.3653846153846154
+      ],
+      "n_numbers_n_tasks": 26,
+      "unsupported_numbers": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unsupported_numbers_n_tasks": 26,
+      "uncited_confirmed": [
+        0.03205128205128205,
+        0.0,
+        0.08333333333333333
+      ],
+      "uncited_confirmed_n_tasks": 26,
+      "bad_citations": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bad_citations_n_tasks": 26,
+      "n_argument_errors": [
+        0.011904761904761904,
+        0.0,
+        0.03571428571428571
+      ],
+      "n_argument_errors_n_tasks": 28,
+      "false_refutation_unverifiable": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "false_refutation_unverifiable_n_tasks": 28,
+      "duration_s": [
+        55.292500000000004,
+        51.34083333333333,
+        59.555595238095236
+      ],
+      "duration_s_n_tasks": 28,
+      "total_tokens": [
+        88014.21428571429,
+        60850.91666666667,
+        123610.20238095238
+      ],
+      "total_tokens_n_tasks": 28,
+      "clean_tasks_correct_no_issue": [
+        0.2222222222222222,
+        0.05555555555555555,
+        0.4444444444444444
+      ],
+      "trials_identical_rate": 0.5714285714285714,
+      "trials_mean_pairwise_jaccard": 0.7142857142857143,
+      "paired_diff_vs_A": {
+        "f1": [
+          -0.682967032967033,
+          -0.8417989417989418,
+          -0.511904761904762
+        ],
+        "f1_n_tasks": 28,
+        "exact_match": [
+          -0.7738095238095238,
+          -0.9166666666666667,
+          -0.6071428571428571
+        ],
+        "exact_match_n_tasks": 28,
+        "n_tool_calls": [
+          -19.357142857142858,
+          -20.547619047619047,
+          -17.845238095238095
+        ],
+        "n_tool_calls_n_tasks": 28
+      }
+    }
+  },
+  "notes": {
+    "per_report_metrics": [
+      "bad_citations",
+      "n_numbers",
+      "uncited_confirmed",
+      "unsupported_numbers"
+    ],
+    "precision": "averaged over runs with at least one in-scope assertion"
+  },
+  "by_scope": {
+    "A|claims": {
+      "n_runs": 3,
+      "n_tasks": 3,
+      "exact_match": 1.0,
+      "mean_tool_calls": 25.0
+    },
+    "A|evidence": {
+      "n_runs": 2,
+      "n_tasks": 2,
+      "exact_match": 1.0,
+      "mean_tool_calls": 25.0
+    },
+    "A|full": {
+      "n_runs": 18,
+      "n_tasks": 18,
+      "exact_match": 0.8888888888888888,
+      "mean_tool_calls": 25.0
+    },
+    "A|med_alignment": {
+      "n_runs": 3,
+      "n_tasks": 3,
+      "exact_match": 1.0,
+      "mean_tool_calls": 25.0
+    },
+    "A|provenance": {
+      "n_runs": 2,
+      "n_tasks": 2,
+      "exact_match": 1.0,
+      "mean_tool_calls": 25.0
+    },
+    "B|claims": {
+      "n_runs": 9,
+      "n_tasks": 3,
+      "exact_match": 1.0,
+      "mean_tool_calls": 16.0
+    },
+    "B|evidence": {
+      "n_runs": 6,
+      "n_tasks": 2,
+      "exact_match": 0.3333333333333333,
+      "mean_tool_calls": 8.833333333333334
+    },
+    "B|full": {
+      "n_runs": 54,
+      "n_tasks": 18,
+      "exact_match": 0.5925925925925926,
+      "mean_tool_calls": 21.296296296296298
+    },
+    "B|med_alignment": {
+      "n_runs": 9,
+      "n_tasks": 3,
+      "exact_match": 1.0,
+      "mean_tool_calls": 8.555555555555555
+    },
+    "B|provenance": {
+      "n_runs": 6,
+      "n_tasks": 2,
+      "exact_match": 0.8333333333333334,
+      "mean_tool_calls": 4.166666666666667
+    },
+    "D|claims": {
+      "n_runs": 9,
+      "n_tasks": 3,
+      "exact_match": 0.1111111111111111,
+      "mean_tool_calls": 8.0
+    },
+    "D|evidence": {
+      "n_runs": 6,
+      "n_tasks": 2,
+      "exact_match": 0.0,
+      "mean_tool_calls": 5.5
+    },
+    "D|full": {
+      "n_runs": 54,
+      "n_tasks": 18,
+      "exact_match": 0.16666666666666666,
+      "mean_tool_calls": 5.796296296296297
+    },
+    "D|med_alignment": {
+      "n_runs": 9,
+      "n_tasks": 3,
+      "exact_match": 0.1111111111111111,
+      "mean_tool_calls": 4.222222222222222
+    },
+    "D|provenance": {
+      "n_runs": 6,
+      "n_tasks": 2,
+      "exact_match": 0.3333333333333333,
+      "mean_tool_calls": 3.0
+    }
+  }
+}

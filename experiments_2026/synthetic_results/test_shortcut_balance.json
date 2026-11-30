@@ -1,0 +1,126 @@
+{
+ "diagnosis|certainty|confirmed": {
+  "n": 562,
+  "share_supported": 0.418
+ },
+ "diagnosis|certainty|ruled_out": {
+  "n": 32,
+  "share_supported": 1.0
+ },
+ "diagnosis|certainty|suspected": {
+  "n": 27,
+  "share_supported": 1.0
+ },
+ "diagnosis|experiencer|family": {
+  "n": 34,
+  "share_supported": 1.0
+ },
+ "diagnosis|experiencer|patient": {
+  "n": 587,
+  "share_supported": 0.443
+ },
+ "diagnosis|medication_status|not_applicable": {
+  "n": 621,
+  "share_supported": 0.473
+ },
+ "diagnosis|polarity|absent": {
+  "n": 32,
+  "share_supported": 1.0
+ },
+ "diagnosis|polarity|present": {
+  "n": 562,
+  "share_supported": 0.418
+ },
+ "diagnosis|polarity|uncertain": {
+  "n": 27,
+  "share_supported": 1.0
+ },
+ "diagnosis|temporality|current": {
+  "n": 408,
+  "share_supported": 0.343
+ },
+ "diagnosis|temporality|historical": {
+  "n": 148,
+  "share_supported": 0.601
+ },
+ "diagnosis|temporality|resolved": {
+  "n": 31,
+  "share_supported": 1.0
+ },
+ "diagnosis|temporality|unknown": {
+  "n": 34,
+  "share_supported": 1.0
+ },
+ "medication|certainty|not_applicable": {
+  "n": 480,
+  "share_supported": 0.571
+ },
+ "medication|experiencer|patient": {
+  "n": 480,
+  "share_supported": 0.571
+ },
+ "medication|medication_status|changed": {
+  "n": 49,
+  "share_supported": 0.551
+ },
+ "medication|medication_status|continued": {
+  "n": 133,
+  "share_supported": 0.865
+ },
+ "medication|medication_status|discharge": {
+  "n": 26,
+  "share_supported": 0.0
+ },
+ "medication|medication_status|held": {
+  "n": 21,
+  "share_supported": 1.0
+ },
+ "medication|medication_status|started": {
+  "n": 78,
+  "share_supported": 1.0
+ },
+ "medication|medication_status|stopped": {
+  "n": 173,
+  "share_supported": 0.191
+ },
+ "medication|polarity|present": {
+  "n": 480,
+  "share_supported": 0.571
+ },
+ "medication|temporality|current": {
+  "n": 480,
+  "share_supported": 0.571
+ },
+ "symptom|certainty|unknown": {
+  "n": 676,
+  "share_supported": 0.499
+ },
+ "symptom|experiencer|patient": {
+  "n": 676,
+  "share_supported": 0.499
+ },
+ "symptom|medication_status|not_applicable": {
+  "n": 676,
+  "share_supported": 0.499
+ },
+ "symptom|polarity|absent": {
+  "n": 253,
+  "share_supported": 0.597
+ },
+ "symptom|polarity|present": {
+  "n": 359,
+  "share_supported": 0.34
+ },
+ "symptom|polarity|unknown": {
+  "n": 64,
+  "share_supported": 1.0
+ },
+ "symptom|temporality|current": {
+  "n": 612,
+  "share_supported": 0.446
+ },
+ "symptom|temporality|future": {
+  "n": 64,
+  "share_supported": 1.0
+ }
+}

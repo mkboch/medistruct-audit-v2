@@ -1,0 +1,11 @@
+Split,Verifier,System,Flag F1,95% CI,Omission F1,Wrong-context F1,Median s/call
+test,Gemma 4 E4B,CS,0.920,"[0.907, 0.932]",0.819,0.805,0.725
+test,Gemma 4 E4B,C,0.936,"[0.926, 0.947]",0.819,0.798,0.695
+test,Ministral 3 8B,CS,0.874,"[0.859, 0.889]",0.885,0.744,0.552
+test,Ministral 3 8B,C,0.832,"[0.816, 0.848]",0.837,0.756,0.548
+test,Ministral 3 3B,CS,0.782,"[0.763, 0.800]",0.443,0.676,0.368
+test,Ministral 3 3B,C,0.778,"[0.760, 0.797]",0.408,0.636,0.359
+confirm,Gemma 4 E4B,CS,0.910,"[0.895, 0.922]",0.807,0.890,0.725
+confirm,Gemma 4 E4B,C,0.943,"[0.932, 0.953]",0.810,0.915,0.713
+confirm,Ministral 3 8B,CS,0.843,"[0.826, 0.860]",0.930,0.832,0.548
+confirm,Ministral 3 8B,C,0.818,"[0.803, 0.832]",0.864,0.845,0.543

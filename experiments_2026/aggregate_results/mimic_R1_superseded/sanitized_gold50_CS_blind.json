@@ -1,0 +1,111 @@
+{
+ "filter_system": "CS",
+ "historical_qwen_recomputed": {
+  "diagnoses": {
+   "micro_f1": 0.261759,
+   "micro_precision": 0.237037,
+   "micro_recall": 0.292237,
+   "n_gold": 219,
+   "n_pred": 270,
+   "tp": 64
+  },
+  "medications": {
+   "micro_f1": 0.506388,
+   "micro_precision": 0.501149,
+   "micro_recall": 0.511737,
+   "n_gold": 426,
+   "n_pred": 435,
+   "tp": 218
+  },
+  "symptoms": {
+   "micro_f1": 0.327511,
+   "micro_precision": 0.327511,
+   "micro_recall": 0.327511,
+   "n_gold": 229,
+   "n_pred": 229,
+   "tp": 75
+  }
+ },
+ "mode": "blind",
+ "n_notes": 50,
+ "n_valid": 50,
+ "new_affirmed": {
+  "diagnoses": {
+   "micro_f1": 0.108747,
+   "micro_precision": 0.112745,
+   "micro_recall": 0.105023,
+   "n_gold": 219,
+   "n_pred": 204,
+   "tp": 23
+  },
+  "medications": {
+   "micro_f1": 0.485339,
+   "micro_precision": 0.426288,
+   "micro_recall": 0.56338,
+   "n_gold": 426,
+   "n_pred": 563,
+   "tp": 240
+  },
+  "symptoms": {
+   "micro_f1": 0.221219,
+   "micro_precision": 0.228972,
+   "micro_recall": 0.213974,
+   "n_gold": 229,
+   "n_pred": 214,
+   "tp": 49
+  }
+ },
+ "new_affirmed_verified": {
+  "diagnoses": {
+   "micro_f1": 0.116959,
+   "micro_precision": 0.162602,
+   "micro_recall": 0.091324,
+   "n_gold": 219,
+   "n_pred": 123,
+   "tp": 20
+  },
+  "medications": {
+   "micro_f1": 0.485106,
+   "micro_precision": 0.44358,
+   "micro_recall": 0.535211,
+   "n_gold": 426,
+   "n_pred": 514,
+   "tp": 228
+  },
+  "symptoms": {
+   "micro_f1": 0.222222,
+   "micro_precision": 0.255682,
+   "micro_recall": 0.196507,
+   "n_gold": 229,
+   "n_pred": 176,
+   "tp": 45
+  }
+ },
+ "new_mention": {
+  "diagnoses": {
+   "micro_f1": 0.099391,
+   "micro_precision": 0.063885,
+   "micro_recall": 0.223744,
+   "n_gold": 219,
+   "n_pred": 767,
+   "tp": 49
+  },
+  "medications": {
+   "micro_f1": 0.439201,
+   "micro_precision": 0.357988,
+   "micro_recall": 0.568075,
+   "n_gold": 426,
+   "n_pred": 676,
+   "tp": 242
+  },
+  "symptoms": {
+   "micro_f1": 0.175182,
+   "micro_precision": 0.115068,
+   "micro_recall": 0.366812,
+   "n_gold": 229,
+   "n_pred": 730,
+   "tp": 84
+  }
+ },
+ "stage": "gold50"
+}

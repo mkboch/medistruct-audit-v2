@@ -1,0 +1,156 @@
+{
+ "assertions_per_note": {
+  "max": 80,
+  "mean": 48.70026,
+  "median": 48,
+  "n": 4991,
+  "p90": 71,
+  "p99": 80
+ },
+ "assertions_per_receipts": 243063,
+ "attribute_distribution": {
+  "diagnosis": {
+   "certainty": {
+    "confirmed": 65360,
+    "ruled_out": 10428,
+    "suspected": 7864,
+    "unknown": 1795
+   },
+   "experiencer": {
+    "family": 5746,
+    "patient": 79699,
+    "unknown": 2
+   },
+   "medication_status": {
+    "not_applicable": 85447
+   },
+   "polarity": {
+    "absent": 11141,
+    "present": 72234,
+    "uncertain": 1149,
+    "unknown": 923
+   },
+   "temporality": {
+    "current": 32951,
+    "future": 613,
+    "historical": 51206,
+    "resolved": 353,
+    "unknown": 324
+   }
+  },
+  "medication": {
+   "certainty": {
+    "not_applicable": 72857
+   },
+   "experiencer": {
+    "family": 5,
+    "patient": 72849,
+    "unknown": 3
+   },
+   "medication_status": {
+    "active": 504,
+    "changed": 3341,
+    "continued": 31360,
+    "discharge": 4101,
+    "held": 2218,
+    "home": 1812,
+    "started": 17337,
+    "stopped": 10069,
+    "unknown": 2115
+   },
+   "polarity": {
+    "absent": 1463,
+    "present": 71339,
+    "uncertain": 3,
+    "unknown": 52
+   },
+   "temporality": {
+    "current": 38466,
+    "future": 14184,
+    "historical": 19813,
+    "resolved": 60,
+    "unknown": 334
+   }
+  },
+  "symptom": {
+   "certainty": {
+    "confirmed": 15,
+    "not_applicable": 84576,
+    "ruled_out": 101,
+    "suspected": 67
+   },
+   "experiencer": {
+    "family": 143,
+    "patient": 84589,
+    "unknown": 27
+   },
+   "medication_status": {
+    "not_applicable": 84759
+   },
+   "polarity": {
+    "absent": 40031,
+    "present": 41280,
+    "uncertain": 130,
+    "unknown": 3318
+   },
+   "temporality": {
+    "current": 52157,
+    "future": 9261,
+    "historical": 21301,
+    "resolved": 1189,
+    "unknown": 851
+   }
+  }
+ },
+ "by_category": {
+  "diagnosis": 85447,
+  "medication": 72857,
+  "symptom": 84759
+ },
+ "duplicate_assertions": 1839,
+ "evidence_quote_contains_concept": {
+  "all": 0.561562,
+  "diagnosis": 0.424778,
+  "medication": 0.677409,
+  "symptom": 0.599877
+ },
+ "evidence_quote_located": {
+  "all": 0.63105,
+  "diagnosis": 0.62269,
+  "medication": 0.581633,
+  "symptom": 0.681957
+ },
+ "historical_style_anchors": {
+  "anchors_capped": 57648,
+  "anchors_uncapped": 135746,
+  "coverage_capped": 0.247175,
+  "coverage_uncapped": 0.582034,
+  "items": 233227,
+  "notes_at_cap": 4301
+ },
+ "legacy_affirmed_items": {
+  "diagnoses": 25134,
+  "medications": 56117,
+  "symptoms": 21535
+ },
+ "legacy_mention_items": {
+  "diagnoses": 84235,
+  "medications": 66807,
+  "symptoms": 82185
+ },
+ "lexical_presence_source": {
+  "all": 0.588123,
+  "diagnosis": 0.443187,
+  "medication": 0.728345,
+  "symptom": 0.613705
+ },
+ "lexical_presence_view": {
+  "all": 0.588123,
+  "diagnosis": 0.443187,
+  "medication": 0.728345,
+  "symptom": 0.613705
+ },
+ "n_assertions": 243063,
+ "n_valid": 4991,
+ "stage": "stats"
+}

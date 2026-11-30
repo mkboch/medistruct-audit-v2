@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\caption{Structured-to-text-to-structured roundtrip on the 50 reference-set notes (49 completed; identical extraction prompt and constrained decoding in both extraction phases; plain-text regeneration).}
+\label{tab:roundtrip}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Field & Mention Jaccard & Attribute-aware Jaccard \\
+\midrule
+Symptoms & 0.647 & 0.582 \\
+Diagnoses & 0.614 & 0.502 \\
+Medications & 0.739 & 0.462 \\
+\bottomrule
+\end{tabular}}
+\end{table}

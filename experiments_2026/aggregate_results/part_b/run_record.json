@@ -1,0 +1,11 @@
+{
+ "model": "gemma-4-26b-a4b-it",
+ "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+ "exp": "EXP_rebuild_gemma_4_26b_a4b_it",
+ "load_seconds": 138.1,
+ "probe_passed": 40,
+ "probe_total": 40,
+ "run_seconds": 8877,
+ "status": "runs_complete",
+ "gpu_peak_mib": 75481
+}

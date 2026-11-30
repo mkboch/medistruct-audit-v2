@@ -1,0 +1,103 @@
+{
+ "model": "ministral-3-14b",
+ "repo": "mistralai/Ministral-3-14B-Instruct-2512",
+ "revision": "d5c22c88d8d86ab6a1eb7a0a804720a111810dee",
+ "split": "test",
+ "n_notes": 120,
+ "load_seconds": 48.0,
+ "compat": {
+  "json_schema_valid": 3,
+  "of": 3,
+  "retries": 0
+ },
+ "extract_wall_s": 116.7,
+ "extract_run": {
+  "n_notes": 120,
+  "n_valid": 120,
+  "valid_rate": 1.0,
+  "n_resumed": 0,
+  "selected_attempt_counts": {
+   "1": 120,
+   "2": 0,
+   "3": 0
+  },
+  "n_truncated_views_selected": 0,
+  "attempt_error_classes": {},
+  "n_assertions": 1805,
+  "n_invalid_items_dropped": 0,
+  "n_evidence_located": 1484,
+  "prompt_tokens": 125892,
+  "completion_tokens": 213415,
+  "attempt_seconds": {
+   "n": 120,
+   "mean": 14.698216666666667,
+   "median": 14.469,
+   "p90": 17.597,
+   "p99": 18.454,
+   "max": 18.847
+  }
+ },
+ "extract_scores": {
+  "lexical": {
+   "tp": 1144,
+   "fp": 62,
+   "fn": 13,
+   "precision": 0.9485903814262023,
+   "recall": 0.9887640449438202,
+   "f1": 0.9682606855691918
+  },
+  "lenient": {
+   "tp": 1022,
+   "fp": 242,
+   "fn": 135,
+   "precision": 0.8085443037974683,
+   "recall": 0.8833189282627485,
+   "f1": 0.8442792234613796
+  },
+  "strict": {
+   "tp": 1021,
+   "fp": 243,
+   "fn": 136,
+   "precision": 0.807753164556962,
+   "recall": 0.8824546240276577,
+   "f1": 0.8434531185460553
+  },
+  "strict_f1_ci": {
+   "point": 0.8434531185460553,
+   "lo": 0.8253833049403748,
+   "hi": 0.8602150537634409,
+   "n_units": 120,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  },
+  "attribute_accuracy": {
+   "certainty": {
+    "n": 564,
+    "accuracy": 0.973404255319149
+   },
+   "experiencer": {
+    "n": 1743,
+    "accuracy": 1.0
+   },
+   "medication_on_off": {
+    "n": 608,
+    "accuracy": 0.9983552631578947
+   },
+   "medication_status": {
+    "n": 608,
+    "accuracy": 0.9720394736842105
+   },
+   "polarity": {
+    "n": 1694,
+    "accuracy": 0.9563164108618654
+   },
+   "temporality": {
+    "n": 1692,
+    "accuracy": 0.8433806146572104
+   }
+  },
+  "n_extracted": 1805
+ },
+ "gpu_peak_mib": 72015
+}

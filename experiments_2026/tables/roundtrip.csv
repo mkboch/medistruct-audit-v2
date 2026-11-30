@@ -1,0 +1,4 @@
+Field,Mention Jaccard,Attribute-aware Jaccard
+Symptoms,0.647,0.582
+Diagnoses,0.614,0.502
+Medications,0.739,0.462

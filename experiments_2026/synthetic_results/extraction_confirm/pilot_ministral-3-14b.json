@@ -1,0 +1,98 @@
+{
+ "model": "ministral-3-14b",
+ "repo": "mistralai/Ministral-3-14B-Instruct-2512",
+ "revision": "d5c22c88d8d86ab6a1eb7a0a804720a111810dee",
+ "split": "confirm",
+ "n_notes": 120,
+ "load_seconds": 51.0,
+ "extract_wall_s": 117.4,
+ "extract_run": {
+  "n_notes": 120,
+  "n_valid": 120,
+  "valid_rate": 1.0,
+  "n_resumed": 0,
+  "selected_attempt_counts": {
+   "1": 120,
+   "2": 0,
+   "3": 0
+  },
+  "n_truncated_views_selected": 0,
+  "attempt_error_classes": {},
+  "n_assertions": 1836,
+  "n_invalid_items_dropped": 0,
+  "n_evidence_located": 1550,
+  "prompt_tokens": 115966,
+  "completion_tokens": 214579,
+  "attempt_seconds": {
+   "n": 120,
+   "mean": 14.809249999999999,
+   "median": 14.705,
+   "p90": 18.129,
+   "p99": 20.469,
+   "max": 21.537
+  }
+ },
+ "extract_scores": {
+  "lexical": {
+   "tp": 1127,
+   "fp": 116,
+   "fn": 22,
+   "precision": 0.9066773934030571,
+   "recall": 0.9808529155787642,
+   "f1": 0.9423076923076923
+  },
+  "lenient": {
+   "tp": 1059,
+   "fp": 249,
+   "fn": 90,
+   "precision": 0.8096330275229358,
+   "recall": 0.9216710182767625,
+   "f1": 0.8620268620268621
+  },
+  "strict": {
+   "tp": 1052,
+   "fp": 256,
+   "fn": 97,
+   "precision": 0.8042813455657493,
+   "recall": 0.9155787641427328,
+   "f1": 0.8563288563288564
+  },
+  "strict_f1_ci": {
+   "point": 0.8563288563288564,
+   "lo": 0.8401253918495298,
+   "hi": 0.8710341985990935,
+   "n_units": 120,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  },
+  "attribute_accuracy": {
+   "certainty": {
+    "n": 595,
+    "accuracy": 0.9092436974789916
+   },
+   "experiencer": {
+    "n": 1720,
+    "accuracy": 1.0
+   },
+   "medication_on_off": {
+    "n": 609,
+    "accuracy": 0.9885057471264368
+   },
+   "medication_status": {
+    "n": 609,
+    "accuracy": 0.9671592775041051
+   },
+   "polarity": {
+    "n": 1686,
+    "accuracy": 0.9661921708185054
+   },
+   "temporality": {
+    "n": 1668,
+    "accuracy": 0.8507194244604317
+   }
+  },
+  "n_extracted": 1836
+ },
+ "gpu_peak_mib": 72015
+}

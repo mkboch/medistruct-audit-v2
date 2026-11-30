@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\caption{Semantic error detection, independent confirmation split (120 notes, 1,830 extracted assertions, 1,149 required findings; run once with the frozen design).}
+\label{tab:synthetic_confirm}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+System & Flag P & Flag R & Flag F1 & 95\% CI & False support & Omission P & Omission R & Omission F1 & Wrong-context F1 & LLM calls/item & Tokens/item \\
+\midrule
+Lexical only (A) & 0.787 & 0.238 & 0.365 & [0.345, 0.385] & 0.758 & 0.866 & 0.978 & 0.919 & 0.000 & 0.00 & 0 \\
+Lexical + rules (B) & 0.787 & 0.887 & 0.834 & [0.818, 0.850] & 0.104 & 0.866 & 0.978 & 0.919 & 0.919 & 0.00 & 0 \\
+BCSV selective (CS) & 0.899 & 0.920 & 0.910 & [0.895, 0.922] & 0.080 & 0.975 & 0.689 & 0.807 & 0.890 & 0.68 & 325 \\
+BCSV comprehensive (C) & 0.896 & 0.994 & 0.943 & [0.932, 0.953] & 0.005 & 0.975 & 0.693 & 0.810 & 0.915 & 1.01 & 475 \\
+LLM, no alignment (D) & 0.870 & 0.978 & 0.921 & [0.907, 0.932] & 0.008 & 0.975 & 0.698 & 0.813 & 0.916 & 1.00 & 1460 \\
+\bottomrule
+\end{tabular}}
+\par\footnotesize Flag = assertion needs review (contradicted, not established or ambiguous). CI: 2,000 note-clustered bootstrap resamples. Verifier for C, CS, D: Gemma 4 E4B (blind reading, deterministic comparison).
+\end{table}

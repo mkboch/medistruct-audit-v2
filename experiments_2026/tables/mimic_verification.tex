@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering\small
+\caption{Descriptive verifier outputs on the 5,000-note MIMIC-IV-Note extraction. No assertion-level reference labels exist for these notes, so these proportions are not accuracy estimates. Supp., Contr., Not est., Amb.: share of assertions labelled supported, contradicted, not established, ambiguous. Tokens are prompt plus completion tokens. Wall-clock GPU-hours were measured under different host load (an unrelated job ran on the neighbouring GPU during the selective run only) and are not directly comparable between CS and C.}
+\label{tab:mimic_verification}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+System & Supp. & Contr. & Not est. & Amb. & Missing/note & Wrong ctx/note & Calls/item & Failed calls & Tokens (M) & s/call & GPU-h & Ratio to extr. \\
+\midrule
+Lexical only (A) & 0.588 & 0.000 & 0.412 & 0.000 & 15.03 & 0.00 & 0.00 & 0 & 0 & -- & -- & -- \\
+Lexical + rules (B) & 0.387 & 0.208 & 0.404 & 0.000 & 13.19 & 4.17 & 0.00 & 0 & 0 & -- & -- & -- \\
+BCSV selective (CS) & 0.644 & 0.276 & 0.061 & 0.020 & 3.50 & 4.70 & 0.73 & 1794 & 148.1 & 1.56 & 3.28 & 0.50 \\
+BCSV comprehensive (C) & 0.620 & 0.298 & 0.061 & 0.021 & 3.52 & 5.12 & 1.01 & 1843 & 202.5 & 1.05 & 2.72 & 0.41 \\
+\bottomrule
+\end{tabular}}
+\end{table}

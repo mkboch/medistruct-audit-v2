@@ -1,0 +1,137 @@
+{
+ "system": "A",
+ "extractor": "gemma-4-12b-it",
+ "verifier": null,
+ "mode": "blind",
+ "rmode": "blind",
+ "split": "test",
+ "label_source": "automatic_from_synthetic_gold",
+ "label_counts": {
+  "forward": {
+   "supported": 1600,
+   "not_established": 37,
+   "contradicted": 120,
+   "ambiguous": 6
+  },
+  "reverse": {
+   "covered_correctly": 1077,
+   "covered_incorrect_context": 75,
+   "missing": 5
+  }
+ },
+ "metrics": {
+  "forward": {
+   "n": 1763,
+   "flag": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 163,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "contradiction": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 120,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "false_support_rate": 1.0,
+   "abstention_rate": 0.0,
+   "specificity": 1.0,
+   "by_error_type": {
+    "conflict": {
+     "n": 6,
+     "rate_correct": 0.0
+    },
+    "none": {
+     "n": 1600,
+     "rate_correct": 1.0
+    },
+    "polarity_error": {
+     "n": 75,
+     "rate_correct": 0.0
+    },
+    "temporality_error": {
+     "n": 45,
+     "rate_correct": 0.0
+    },
+    "unsupported": {
+     "n": 37,
+     "rate_correct": 0.0
+    }
+   }
+  },
+  "reverse": {
+   "n": 1157,
+   "omission": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "incorrect_context": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 75,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "share_gold_not_in_inventory": 0.07346585998271392,
+   "omission_incl_spurious": {
+    "tp": 0,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "spurious_missing_flags": 5
+  },
+  "inventory": {
+   "n_eligible_findings": 1253,
+   "share_gold_eligible_mapped": 0.9265341400172861
+  },
+  "forward_flag_f1_ci": {
+   "point": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n_units": 120,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  }
+ },
+ "cost": {
+  "n_notes": 120,
+  "n_items": 3016,
+  "wall_seconds": 0.21,
+  "llm_calls": 0,
+  "llm_failures": 0,
+  "llm_retries": 0,
+  "llm_calls_per_item": 0.0,
+  "prompt_tokens": 0,
+  "completion_tokens": 0,
+  "share_items_llm": 0.0,
+  "routes": {
+   "lexical": 3011,
+   "rule": 5
+  },
+  "llm_latency": {
+   "n": 0
+  },
+  "note_seconds": {
+   "n": 120,
+   "mean": 0.0016816666666666668,
+   "median": 0.0015999999999999999,
+   "p90": 0.0025,
+   "p99": 0.0034999999999999996,
+   "max": 0.0036
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "frozen_on": "2026-11-26",
+  "frozen_before": "any evaluation on the synthetic TEST split with an LLM, and any MIMIC-IV-Note run",
+  "basis": "synthetic DEV split only (40 notes); results in experiments_2026/synthetic_results/dev_pilot/",
+  "extractor": {"primary": "ministral-3-14b", "alternative": "gemma-4-12b-it",
+                "rule": "highest strict (attribute-aware) semantic F1 on dev: 0.847 vs 0.760"},
+  "verifier": {"primary": "gemma-4-e4b-it", "alternatives": ["ministral-3-8b", "ministral-3-3b"],
+               "rule": "highest mean of dev forward-flag F1, omission F1 and incorrect-context F1"},
+  "forward_mode": "blind",
+  "reverse_mode": "blind",
+  "mode_rule": "mean of the three dev F1s: blind/blind 0.928, blind/combo 0.909, judge/judge 0.842 (Gemma 4 E4B)",
+  "primary_system": "CS (selective routing)",
+  "comprehensive_system": "C",
+  "retrieval_k": 4,
+  "rules_version": "rules-v1 (frozen before test template families were written)",
+  "audit_agent": {"primary": "gemma-4-26b-a4b-it", "fallback": "gpt-oss-120b",
+                  "fallback_rule": "use the fallback only if the 40-probe tool-calling suite passes < 90%"}
+}

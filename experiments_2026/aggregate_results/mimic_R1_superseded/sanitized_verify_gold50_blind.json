@@ -1,0 +1,488 @@
+{
+ "cost": {
+  "gpu_peak_mib": 73391,
+  "load_seconds": 81.1
+ },
+ "mode": "blind",
+ "n_notes": 50,
+ "stage": "verify",
+ "subset": "gold50",
+ "systems": {
+  "A": {
+   "completion_tokens": 0,
+   "forward": {
+    "by_category": {
+     "diagnosis": {
+      "not_established": 448,
+      "supported": 335
+     },
+     "medication": {
+      "not_established": 206,
+      "supported": 544
+     },
+     "symptom": {
+      "not_established": 261,
+      "supported": 493
+     }
+    },
+    "by_label": {
+     "not_established": 915,
+     "supported": 1372
+    },
+    "by_reason": {
+     "consistent": 1372,
+     "not_found": 915
+    },
+    "share_ambiguous": 0.0,
+    "share_contradicted": 0.0,
+    "share_not_established": 0.400087,
+    "share_supported": 0.599913
+   },
+   "llm_calls": 0,
+   "llm_calls_per_item": 0.0,
+   "llm_failures": 0,
+   "llm_latency": {
+    "n": 0
+   },
+   "note_seconds": {
+    "max": 0.0556,
+    "mean": 0.019666,
+    "median": 0.0162,
+    "n": 50,
+    "p90": 0.0372,
+    "p99": 0.0556
+   },
+   "prompt_tokens": 0,
+   "reverse": {
+    "by_category": {
+     "diagnosis": {
+      "covered_correctly": 89,
+      "missing": 95
+     },
+     "medication": {
+      "covered_correctly": 383,
+      "missing": 559
+     },
+     "symptom": {
+      "covered_correctly": 138,
+      "missing": 156
+     }
+    },
+    "by_label": {
+     "covered_correctly": 610,
+     "missing": 810
+    },
+    "eligible_findings_per_note": 28.4,
+    "incorrect_context_per_note": 0.0,
+    "missing_per_note": 16.2,
+    "n_eligible_findings": 1420
+   },
+   "routes": {
+    "lexical": 2897,
+    "rule": 810
+   },
+   "wall_seconds": 1.0
+  },
+  "B": {
+   "completion_tokens": 0,
+   "forward": {
+    "by_category": {
+     "diagnosis": {
+      "contradicted": 131,
+      "not_established": 448,
+      "supported": 204
+     },
+     "medication": {
+      "contradicted": 87,
+      "not_established": 191,
+      "supported": 472
+     },
+     "symptom": {
+      "contradicted": 311,
+      "not_established": 269,
+      "supported": 174
+     }
+    },
+    "by_label": {
+     "contradicted": 529,
+     "not_established": 908,
+     "supported": 850
+    },
+    "by_reason": {
+     "certainty_mismatch": 16,
+     "consistent": 850,
+     "dose_mismatch": 31,
+     "experiencer_mismatch": 1,
+     "medication_status_mismatch": 44,
+     "negation_mismatch": 180,
+     "not_found": 908,
+     "temporality_mismatch": 257
+    },
+    "share_ambiguous": 0.0,
+    "share_contradicted": 0.231307,
+    "share_not_established": 0.397027,
+    "share_supported": 0.371666
+   },
+   "llm_calls": 0,
+   "llm_calls_per_item": 0.0,
+   "llm_failures": 0,
+   "llm_latency": {
+    "n": 0
+   },
+   "note_seconds": {
+    "max": 0.4443,
+    "mean": 0.174366,
+    "median": 0.1404,
+    "n": 50,
+    "p90": 0.3274,
+    "p99": 0.4443
+   },
+   "prompt_tokens": 0,
+   "reverse": {
+    "by_category": {
+     "diagnosis": {
+      "covered_correctly": 54,
+      "covered_incorrect_context": 38,
+      "missing": 92
+     },
+     "medication": {
+      "covered_correctly": 422,
+      "covered_incorrect_context": 51,
+      "missing": 469
+     },
+     "symptom": {
+      "covered_correctly": 42,
+      "covered_incorrect_context": 96,
+      "missing": 156
+     }
+    },
+    "by_label": {
+     "covered_correctly": 518,
+     "covered_incorrect_context": 185,
+     "missing": 717
+    },
+    "eligible_findings_per_note": 28.4,
+    "incorrect_context_per_note": 3.7,
+    "missing_per_note": 14.34,
+    "n_eligible_findings": 1420
+   },
+   "routes": {
+    "rule": 3707
+   },
+   "wall_seconds": 8.7
+  },
+  "C": {
+   "completion_tokens": 383025,
+   "forward": {
+    "by_category": {
+     "diagnosis": {
+      "ambiguous": 19,
+      "contradicted": 276,
+      "not_established": 66,
+      "supported": 422
+     },
+     "medication": {
+      "ambiguous": 8,
+      "contradicted": 134,
+      "not_established": 17,
+      "supported": 591
+     },
+     "symptom": {
+      "ambiguous": 21,
+      "contradicted": 288,
+      "not_established": 52,
+      "supported": 393
+     }
+    },
+    "by_label": {
+     "ambiguous": 48,
+     "contradicted": 698,
+     "not_established": 135,
+     "supported": 1406
+    },
+    "by_reason": {
+     "certainty_mismatch": 39,
+     "conflicting_statements": 23,
+     "consistent": 1406,
+     "dose_mismatch": 43,
+     "experiencer_mismatch": 26,
+     "medication_status_mismatch": 59,
+     "negation_mismatch": 222,
+     "not_found": 135,
+     "other": 25,
+     "temporality_mismatch": 309
+    },
+    "share_ambiguous": 0.020988,
+    "share_contradicted": 0.305203,
+    "share_not_established": 0.059029,
+    "share_supported": 0.614779
+   },
+   "llm_calls": 3758,
+   "llm_calls_per_item": 1.013758,
+   "llm_failures": 25,
+   "llm_latency": {
+    "max": 2.6838,
+    "mean": 0.844585,
+    "median": 0.8299,
+    "n": 3758,
+    "p90": 0.9604,
+    "p99": 2.3851
+   },
+   "note_seconds": {
+    "max": 101.8139,
+    "mean": 67.219856,
+    "median": 69.1663,
+    "n": 50,
+    "p90": 92.8844,
+    "p99": 101.8139
+   },
+   "prompt_tokens": 1600887,
+   "reverse": {
+    "by_category": {
+     "diagnosis": {
+      "covered_correctly": 98,
+      "covered_incorrect_context": 79,
+      "missing": 6,
+      "out_of_scope": 1
+     },
+     "medication": {
+      "covered_correctly": 684,
+      "covered_incorrect_context": 96,
+      "missing": 148,
+      "out_of_scope": 14
+     },
+     "symptom": {
+      "covered_correctly": 108,
+      "covered_incorrect_context": 100,
+      "missing": 44,
+      "out_of_scope": 42
+     }
+    },
+    "by_label": {
+     "covered_correctly": 890,
+     "covered_incorrect_context": 275,
+     "missing": 198,
+     "out_of_scope": 57
+    },
+    "eligible_findings_per_note": 28.4,
+    "incorrect_context_per_note": 5.5,
+    "missing_per_note": 3.96,
+    "n_eligible_findings": 1420
+   },
+   "routes": {
+    "llm": 3682,
+    "llm_failed": 25
+   },
+   "wall_seconds": 157.0
+  },
+  "CS": {
+   "completion_tokens": 278261,
+   "forward": {
+    "by_category": {
+     "diagnosis": {
+      "ambiguous": 18,
+      "contradicted": 268,
+      "not_established": 66,
+      "supported": 431
+     },
+     "medication": {
+      "ambiguous": 4,
+      "contradicted": 103,
+      "not_established": 18,
+      "supported": 625
+     },
+     "symptom": {
+      "ambiguous": 22,
+      "contradicted": 272,
+      "not_established": 51,
+      "supported": 409
+     }
+    },
+    "by_label": {
+     "ambiguous": 44,
+     "contradicted": 643,
+     "not_established": 135,
+     "supported": 1465
+    },
+    "by_reason": {
+     "certainty_mismatch": 31,
+     "conflicting_statements": 20,
+     "consistent": 1465,
+     "dose_mismatch": 42,
+     "experiencer_mismatch": 14,
+     "medication_status_mismatch": 40,
+     "negation_mismatch": 213,
+     "not_found": 135,
+     "other": 24,
+     "temporality_mismatch": 303
+    },
+    "share_ambiguous": 0.019239,
+    "share_contradicted": 0.281154,
+    "share_not_established": 0.059029,
+    "share_supported": 0.640577
+   },
+   "llm_calls": 2697,
+   "llm_calls_per_item": 0.727542,
+   "llm_failures": 24,
+   "llm_latency": {
+    "max": 10.6195,
+    "mean": 0.920376,
+    "median": 0.8447,
+    "n": 2697,
+    "p90": 1.1335,
+    "p99": 2.4584
+   },
+   "note_seconds": {
+    "max": 116.2447,
+    "mean": 67.864324,
+    "median": 70.6078,
+    "n": 50,
+    "p90": 89.4377,
+    "p99": 116.2447
+   },
+   "prompt_tokens": 1175439,
+   "reverse": {
+    "by_category": {
+     "diagnosis": {
+      "covered_correctly": 99,
+      "covered_incorrect_context": 79,
+      "missing": 5,
+      "out_of_scope": 1
+     },
+     "medication": {
+      "covered_correctly": 714,
+      "covered_incorrect_context": 65,
+      "missing": 149,
+      "out_of_scope": 14
+     },
+     "symptom": {
+      "covered_correctly": 110,
+      "covered_incorrect_context": 97,
+      "missing": 45,
+      "out_of_scope": 42
+     }
+    },
+    "by_label": {
+     "covered_correctly": 923,
+     "covered_incorrect_context": 241,
+     "missing": 199,
+     "out_of_scope": 57
+    },
+    "eligible_findings_per_note": 28.4,
+    "incorrect_context_per_note": 4.82,
+    "missing_per_note": 3.98,
+    "n_eligible_findings": 1420
+   },
+   "routes": {
+    "llm": 2624,
+    "llm_failed": 24,
+    "router_accept": 1059
+   },
+   "wall_seconds": 154.1
+  },
+  "D": {
+   "completion_tokens": 448486,
+   "forward": {
+    "by_category": {
+     "diagnosis": {
+      "ambiguous": 47,
+      "contradicted": 244,
+      "not_established": 9,
+      "supported": 483
+     },
+     "medication": {
+      "ambiguous": 11,
+      "contradicted": 139,
+      "not_established": 9,
+      "supported": 591
+     },
+     "symptom": {
+      "ambiguous": 39,
+      "contradicted": 290,
+      "not_established": 26,
+      "supported": 399
+     }
+    },
+    "by_label": {
+     "ambiguous": 97,
+     "contradicted": 673,
+     "not_established": 44,
+     "supported": 1473
+    },
+    "by_reason": {
+     "certainty_mismatch": 53,
+     "consistent": 1473,
+     "dose_mismatch": 46,
+     "experiencer_mismatch": 11,
+     "medication_status_mismatch": 68,
+     "negation_mismatch": 197,
+     "not_found": 44,
+     "other": 97,
+     "temporality_mismatch": 298
+    },
+    "share_ambiguous": 0.042414,
+    "share_contradicted": 0.294272,
+    "share_not_established": 0.019239,
+    "share_supported": 0.644075
+   },
+   "llm_calls": 3916,
+   "llm_calls_per_item": 1.05638,
+   "llm_failures": 97,
+   "llm_latency": {
+    "max": 10.7404,
+    "mean": 2.815765,
+    "median": 2.7375,
+    "n": 3916,
+    "p90": 3.8338,
+    "p99": 8.651
+   },
+   "note_seconds": {
+    "max": 371.9182,
+    "mean": 221.570968,
+    "median": 212.3203,
+    "n": 50,
+    "p90": 305.5068,
+    "p99": 371.9182
+   },
+   "prompt_tokens": 19074837,
+   "reverse": {
+    "by_category": {
+     "diagnosis": {
+      "covered_correctly": 99,
+      "covered_incorrect_context": 79,
+      "missing": 5,
+      "out_of_scope": 1
+     },
+     "medication": {
+      "covered_correctly": 684,
+      "covered_incorrect_context": 95,
+      "missing": 149,
+      "out_of_scope": 14
+     },
+     "symptom": {
+      "covered_correctly": 108,
+      "covered_incorrect_context": 99,
+      "missing": 45,
+      "out_of_scope": 42
+     }
+    },
+    "by_label": {
+     "covered_correctly": 891,
+     "covered_incorrect_context": 273,
+     "missing": 199,
+     "out_of_scope": 57
+    },
+    "eligible_findings_per_note": 28.4,
+    "incorrect_context_per_note": 5.46,
+    "missing_per_note": 3.98,
+    "n_eligible_findings": 1420
+   },
+   "routes": {
+    "llm": 3610,
+    "llm_failed": 97
+   },
+   "wall_seconds": 485.5
+  }
+ },
+ "verifier_model": "gemma-4-e4b-it"
+}

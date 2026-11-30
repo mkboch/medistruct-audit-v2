@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\small
+\caption{Semantic error detection, synthetic test split (120 notes, 1,777 extracted assertions, 1,157 required findings).}
+\label{tab:synthetic_test}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}
+\toprule
+System & Flag P & Flag R & Flag F1 & 95\% CI & False support & Omission P & Omission R & Omission F1 & Wrong-context F1 & LLM calls/item & Tokens/item \\
+\midrule
+Lexical only (A) & 0.756 & 0.224 & 0.345 & [0.326, 0.365] & 0.775 & 0.882 & 0.912 & 0.897 & 0.000 & 0.00 & 0 \\
+Lexical + rules (B) & 0.708 & 0.813 & 0.757 & [0.742, 0.773] & 0.182 & 0.882 & 0.912 & 0.897 & 0.887 & 0.00 & 0 \\
+BCSV selective (CS) & 0.920 & 0.920 & 0.920 & [0.907, 0.932] & 0.081 & 0.989 & 0.698 & 0.819 & 0.805 & 0.69 & 332 \\
+BCSV comprehensive (C) & 0.884 & 0.995 & 0.936 & [0.926, 0.947] & 0.005 & 0.989 & 0.698 & 0.819 & 0.798 & 1.01 & 475 \\
+LLM, no alignment (D) & 0.857 & 0.981 & 0.914 & [0.900, 0.928] & 0.013 & 0.989 & 0.698 & 0.819 & 0.801 & 1.00 & 1551 \\
+\bottomrule
+\end{tabular}}
+\par\footnotesize Flag = assertion needs review (contradicted, not established or ambiguous). CI: 2,000 note-clustered bootstrap resamples. Verifier for C, CS, D: Gemma 4 E4B (blind reading, deterministic comparison).
+\end{table}

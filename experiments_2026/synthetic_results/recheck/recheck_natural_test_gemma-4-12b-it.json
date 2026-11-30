@@ -1,0 +1,263 @@
+{
+ "split": "test",
+ "label_source": "natural_automatic",
+ "systems": {
+  "A": {
+   "flag": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 163,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "contradiction_f1": 0.0,
+   "false_support_rate": 1.0,
+   "omission": {
+    "tp": 0,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "incorrect_context_f1": 0.0,
+   "forward_confusion": {
+    "ambiguous->supported": 6,
+    "contradicted->supported": 120,
+    "not_established->supported": 37,
+    "supported->supported": 1600
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 1001,
+    "covered_correctly->not_flagged": 76,
+    "covered_incorrect_context->covered_correctly": 71,
+    "covered_incorrect_context->not_flagged": 4,
+    "missing->not_flagged": 5
+   },
+   "spurious_missing_flags": 5,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  },
+  "B": {
+   "flag": {
+    "tp": 109,
+    "fp": 365,
+    "fn": 54,
+    "precision": 0.229957805907173,
+    "recall": 0.6687116564417178,
+    "f1": 0.34222919937205654
+   },
+   "contradiction_f1": 0.2962962962962963,
+   "false_support_rate": 0.3184713375796178,
+   "omission": {
+    "tp": 0,
+    "fp": 5,
+    "fn": 5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "incorrect_context_f1": 0.9726027397260274,
+   "forward_confusion": {
+    "ambiguous->contradicted": 2,
+    "ambiguous->supported": 4,
+    "contradicted->contradicted": 88,
+    "contradicted->supported": 32,
+    "not_established->contradicted": 19,
+    "not_established->supported": 18,
+    "supported->contradicted": 365,
+    "supported->supported": 1235
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 1001,
+    "covered_correctly->not_flagged": 76,
+    "covered_incorrect_context->covered_incorrect_context": 71,
+    "covered_incorrect_context->not_flagged": 4,
+    "missing->not_flagged": 5
+   },
+   "spurious_missing_flags": 5,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  },
+  "CS": {
+   "flag": {
+    "tp": 100,
+    "fp": 82,
+    "fn": 63,
+    "precision": 0.5494505494505495,
+    "recall": 0.6134969325153374,
+    "f1": 0.5797101449275363
+   },
+   "contradiction_f1": 0.6020761245674741,
+   "false_support_rate": 0.4012738853503185,
+   "omission": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "incorrect_context_f1": 0.8721804511278195,
+   "forward_confusion": {
+    "ambiguous->ambiguous": 6,
+    "contradicted->contradicted": 87,
+    "contradicted->supported": 33,
+    "not_established->ambiguous": 4,
+    "not_established->contradicted": 3,
+    "not_established->supported": 30,
+    "supported->ambiguous": 3,
+    "supported->contradicted": 79,
+    "supported->supported": 1518
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 1001,
+    "covered_correctly->not_flagged": 76,
+    "covered_incorrect_context->covered_correctly": 13,
+    "covered_incorrect_context->covered_incorrect_context": 58,
+    "covered_incorrect_context->not_flagged": 4,
+    "missing->not_flagged": 5
+   },
+   "spurious_missing_flags": 0,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  },
+  "C": {
+   "flag": {
+    "tp": 103,
+    "fp": 178,
+    "fn": 60,
+    "precision": 0.3665480427046263,
+    "recall": 0.6319018404907976,
+    "f1": 0.46396396396396394
+   },
+   "contradiction_f1": 0.5178571428571429,
+   "false_support_rate": 0.3821656050955414,
+   "omission": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "incorrect_context_f1": 0.5225225225225225,
+   "forward_confusion": {
+    "ambiguous->ambiguous": 6,
+    "contradicted->contradicted": 87,
+    "contradicted->supported": 33,
+    "not_established->ambiguous": 4,
+    "not_established->contradicted": 6,
+    "not_established->supported": 27,
+    "supported->ambiguous": 55,
+    "supported->contradicted": 123,
+    "supported->supported": 1422
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 912,
+    "covered_correctly->covered_incorrect_context": 89,
+    "covered_correctly->not_flagged": 76,
+    "covered_incorrect_context->covered_correctly": 13,
+    "covered_incorrect_context->covered_incorrect_context": 58,
+    "covered_incorrect_context->not_flagged": 4,
+    "missing->not_flagged": 5
+   },
+   "spurious_missing_flags": 0,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  }
+ },
+ "paired_differences": {
+  "CS-B": {
+   "flag_f1": {
+    "diff": 0.23748094555547972,
+    "lo": 0.1928618390156852,
+    "hi": 0.2800968380896486,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "omission_f1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "false_support_rate": {
+    "diff": 0.08280254777070067,
+    "lo": 0.04137931034482756,
+    "hi": 0.12658227848101267,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  },
+  "C-B": {
+   "flag_f1": {
+    "diff": 0.12173476459190741,
+    "lo": 0.08653388196163248,
+    "hi": 0.15820895522388062,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "omission_f1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "false_support_rate": {
+    "diff": 0.06369426751592361,
+    "lo": 0.01290322580645159,
+    "hi": 0.11392405063291139,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  },
+  "C-CS": {
+   "flag_f1": {
+    "diff": -0.11574618096357231,
+    "lo": -0.14567576681416838,
+    "hi": -0.08692398827710918,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "omission_f1": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "false_support_rate": {
+    "diff": -0.019108280254777066,
+    "lo": -0.041916167664670656,
+    "hi": 0.0,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  }
+ }
+}

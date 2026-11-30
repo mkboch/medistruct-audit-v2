@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering\small
+\caption{Detection rate by injected error type (test split; 'none' and 'synonym': correct acceptance).}
+\label{tab:error_types_test}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Error type & Lexical only (A) & Lexical + rules (B) & BCSV selective (CS) & BCSV comprehensive (C) \\
+\midrule
+certainty flip & 0.000 & 0.125 & 1.000 & 1.000 \\
+conflict & 0.000 & 0.167 & 1.000 & 1.000 \\
+dose change & 0.000 & 0.955 & 0.955 & 0.955 \\
+experiencer flip & 0.000 & 1.000 & 1.000 & 1.000 \\
+hallucination & 1.000 & 1.000 & 0.994 & 0.994 \\
+med status flip & 0.000 & 1.000 & 0.989 & 0.989 \\
+negation flip & 0.071 & 0.619 & 0.686 & 1.000 \\
+none & 0.990 & 0.690 & 0.929 & 0.878 \\
+synonym & 0.236 & 0.528 & 0.847 & 0.833 \\
+temporality flip & 0.000 & 0.745 & 1.000 & 1.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}

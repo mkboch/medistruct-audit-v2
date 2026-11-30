@@ -1,0 +1,38 @@
+{
+ "completion_tokens": 35436,
+ "cost": {
+  "gpu_peak_mib": 71407,
+  "load_seconds": 48.0
+ },
+ "extract_prompt": {
+  "prompt_sha256_prefix": "bcd986426091"
+ },
+ "jaccard_attribute_aware": {
+  "diagnoses": 0.506044,
+  "medications": 0.40937,
+  "symptoms": 0.569535
+ },
+ "jaccard_mention": {
+  "diagnoses": 0.627601,
+  "medications": 0.750994,
+  "symptoms": 0.628621
+ },
+ "model": "ministral-3-14b",
+ "n_notes": 50,
+ "prompt_tokens": 182440,
+ "reextract_failures": 1,
+ "regen_chars": {
+  "max": 5241,
+  "mean": 2826.2,
+  "median": 2892,
+  "n": 50,
+  "p90": 3833,
+  "p99": 5241
+ },
+ "regen_failures": 0,
+ "regen_prompt": {
+  "prompt_sha256_prefix": "ee21e843fadb"
+ },
+ "roundtrip_valid": 49,
+ "stage": "roundtrip"
+}

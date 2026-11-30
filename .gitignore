@@ -1,0 +1,49 @@
+# Restricted or generated data: never commit
+data/
+Data/
+Dataset/
+outputs/
+Outputs/
+logs/
+/runs/
+private_runs/
+data_local/
+work/
+receipts/
+*receipt*
+views/
+regen/
+reextract/
+*.log
+*.jsonl
+!synthetic_data/**/*.jsonl
+
+# Secrets and environment
+.env
+.env.*
+*.key
+*.pem
+*token*
+credentials*.json
+.claude/
+
+# Model weights and caches
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.pth
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+
+# Python environments
+venv*/
+.venv/
+
+# LaTeX build files
+*.aux
+*.out
+*.synctex.gz

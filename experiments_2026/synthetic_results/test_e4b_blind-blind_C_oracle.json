@@ -1,0 +1,80 @@
+{
+ "system": "C",
+ "mode": "blind",
+ "rmode": "blind",
+ "tag": "e4b",
+ "split": "test",
+ "oracle_inventory": true,
+ "directions": "reverse",
+ "batch_size": 0,
+ "metrics": {
+  "forward": null,
+  "reverse": {
+   "n": 1157,
+   "omission": {
+    "tp": 200,
+    "fp": 0,
+    "fn": 62,
+    "precision": 1.0,
+    "recall": 0.7633587786259542,
+    "f1": 0.8658008658008658
+   },
+   "incorrect_context": {
+    "tp": 378,
+    "fp": 83,
+    "fn": 13,
+    "precision": 0.8199566160520607,
+    "recall": 0.9667519181585678,
+    "f1": 0.8873239436619719
+   },
+   "share_gold_not_in_inventory": 0.0,
+   "omission_incl_spurious": {
+    "tp": 200,
+    "fp": 0,
+    "fn": 62,
+    "precision": 1.0,
+    "recall": 0.7633587786259542,
+    "f1": 0.8658008658008658
+   },
+   "spurious_missing_flags": 0
+  },
+  "forward_flag_f1_ci": {
+   "point": null,
+   "lo": null,
+   "hi": null,
+   "n_units": 120,
+   "unit": "note"
+  }
+ },
+ "cost": {
+  "n_notes": 120,
+  "n_items": 1157,
+  "wall_seconds": 52.72,
+  "llm_calls": 1157,
+  "llm_failures": 0,
+  "llm_retries": 0,
+  "llm_calls_per_item": 1.0,
+  "prompt_tokens": 395052,
+  "completion_tokens": 113759,
+  "share_items_llm": 1.0,
+  "routes": {
+   "llm": 1157
+  },
+  "llm_latency": {
+   "n": 1157,
+   "mean": 0.6738035436473638,
+   "median": 0.6842,
+   "p90": 0.7143,
+   "p99": 0.7566,
+   "max": 0.7854
+  },
+  "note_seconds": {
+   "n": 120,
+   "mean": 6.627555,
+   "median": 6.571400000000001,
+   "p90": 8.1075,
+   "p99": 8.866900000000001,
+   "max": 9.759599999999999
+  }
+ }
+}

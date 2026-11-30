@@ -1,0 +1,141 @@
+{
+ "system": "C",
+ "extractor": "gemma-4-12b-it",
+ "verifier": "gemma-4-e4b-it",
+ "mode": "blind",
+ "rmode": "blind",
+ "split": "test",
+ "label_source": "automatic_from_synthetic_gold",
+ "label_counts": {
+  "forward": {
+   "supported": 1600,
+   "not_established": 37,
+   "contradicted": 120,
+   "ambiguous": 6
+  },
+  "reverse": {
+   "covered_correctly": 1077,
+   "covered_incorrect_context": 75,
+   "missing": 5
+  }
+ },
+ "metrics": {
+  "forward": {
+   "n": 1763,
+   "flag": {
+    "tp": 103,
+    "fp": 178,
+    "fn": 60,
+    "precision": 0.3665480427046263,
+    "recall": 0.6319018404907976,
+    "f1": 0.46396396396396394
+   },
+   "contradiction": {
+    "tp": 87,
+    "fp": 129,
+    "fn": 33,
+    "precision": 0.4027777777777778,
+    "recall": 0.725,
+    "f1": 0.5178571428571429
+   },
+   "false_support_rate": 0.3821656050955414,
+   "abstention_rate": 0.0368689733408962,
+   "specificity": 0.88875,
+   "by_error_type": {
+    "conflict": {
+     "n": 6,
+     "rate_correct": 1.0
+    },
+    "none": {
+     "n": 1600,
+     "rate_correct": 0.88875
+    },
+    "polarity_error": {
+     "n": 75,
+     "rate_correct": 1.0
+    },
+    "temporality_error": {
+     "n": 45,
+     "rate_correct": 0.26666666666666666
+    },
+    "unsupported": {
+     "n": 37,
+     "rate_correct": 0.2702702702702703
+    }
+   }
+  },
+  "reverse": {
+   "n": 1157,
+   "omission": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "incorrect_context": {
+    "tp": 58,
+    "fp": 89,
+    "fn": 17,
+    "precision": 0.3945578231292517,
+    "recall": 0.7733333333333333,
+    "f1": 0.5225225225225225
+   },
+   "share_gold_not_in_inventory": 0.07346585998271392,
+   "omission_incl_spurious": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 5,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   },
+   "spurious_missing_flags": 0
+  },
+  "inventory": {
+   "n_eligible_findings": 1253,
+   "share_gold_eligible_mapped": 0.9265341400172861
+  },
+  "forward_flag_f1_ci": {
+   "point": 0.46396396396396394,
+   "lo": 0.4212962962962963,
+   "hi": 0.5084033613445378,
+   "n_units": 120,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  }
+ },
+ "cost": {
+  "n_notes": 120,
+  "n_items": 3016,
+  "wall_seconds": 142.8,
+  "llm_calls": 3016,
+  "llm_failures": 0,
+  "llm_retries": 0,
+  "llm_calls_per_item": 1.0,
+  "prompt_tokens": 1061592,
+  "completion_tokens": 293631,
+  "share_items_llm": 1.0,
+  "routes": {
+   "llm": 3016
+  },
+  "llm_latency": {
+   "n": 3016,
+   "mean": 0.6996476790450928,
+   "median": 0.7185,
+   "p90": 0.7653,
+   "p99": 0.8159,
+   "max": 0.9437
+  },
+  "note_seconds": {
+   "n": 120,
+   "mean": 17.99478,
+   "median": 17.956100000000003,
+   "p90": 21.269,
+   "p99": 23.6472,
+   "max": 24.7557
+  }
+ }
+}

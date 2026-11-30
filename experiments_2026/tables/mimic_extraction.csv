@@ -1,0 +1,21 @@
+Quantity,Value
+Notes attempted,5000
+Schema-valid outputs,4991 (99.82%)
+Selected attempt 1 / 2 / 3,4753 / 236 / 2
+Assertions (outputs; receipts cross-check),243063 ; 243063
+"Assertions per note, median (p90; max)",48 (71; 80)
+Exact duplicate assertions,1839
+Notes reaching the 80-assertion cap,257
+Symptom assertions,84759
+Diagnosis assertions,85447
+Medication assertions,72857
+Concept verbatim in model-visible text (symptom),0.614
+Concept verbatim in model-visible text (diagnosis),0.443
+Concept verbatim in model-visible text (medication),0.728
+Concept verbatim in model-visible text (all),0.588
+Model evidence quote located in model-visible text,0.631
+Historical-style post-hoc anchors: coverage capped (12/4),0.247
+Historical-style post-hoc anchors: coverage uncapped,0.582
+Notes reaching the 12-anchor cap,4301
+"Extraction throughput, notes/min per H100",12.73
+"Extraction GPU-hours per 5,000 notes",6.55

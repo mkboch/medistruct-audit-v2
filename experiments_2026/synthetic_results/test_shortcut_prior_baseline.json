@@ -1,0 +1,12 @@
+{
+ "description": "attribute-prior shortcut: flag every affirmative assertion (never reads the note)",
+ "flag": {
+  "tp": 571,
+  "fp": 423,
+  "fn": 301,
+  "precision": 0.5744466800804829,
+  "recall": 0.6548165137614679,
+  "f1": 0.6120042872454448
+ },
+ "false_support_rate": 0.34757505773672054
+}

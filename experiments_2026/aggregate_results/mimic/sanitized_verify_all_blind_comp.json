@@ -1,0 +1,119 @@
+{
+ "cost": {
+  "gpu_peak_mib": 69495,
+  "load_seconds": 81.1
+ },
+ "mode": "blind",
+ "n_notes": 4991,
+ "stage": "verify",
+ "subset": "all",
+ "systems": {
+  "C": {
+   "completion_tokens": 39068886,
+   "forward": {
+    "by_category": {
+     "diagnosis": {
+      "ambiguous": 1582,
+      "contradicted": 30360,
+      "not_established": 7796,
+      "supported": 45709
+     },
+     "medication": {
+      "ambiguous": 1159,
+      "contradicted": 10344,
+      "not_established": 1478,
+      "supported": 59876
+     },
+     "symptom": {
+      "ambiguous": 2436,
+      "contradicted": 31781,
+      "not_established": 5455,
+      "supported": 45087
+     }
+    },
+    "by_label": {
+     "ambiguous": 5177,
+     "contradicted": 72485,
+     "not_established": 14729,
+     "supported": 150672
+    },
+    "by_reason": {
+     "certainty_mismatch": 4494,
+     "conflicting_statements": 3336,
+     "consistent": 150672,
+     "dose_mismatch": 2805,
+     "experiencer_mismatch": 2407,
+     "medication_status_mismatch": 5036,
+     "negation_mismatch": 24786,
+     "not_found": 14729,
+     "other": 1841,
+     "temporality_mismatch": 32957
+    },
+    "share_ambiguous": 0.021299,
+    "share_contradicted": 0.298215,
+    "share_not_established": 0.060597,
+    "share_supported": 0.619889
+   },
+   "llm_calls": 387327,
+   "llm_calls_per_item": 1.010467,
+   "llm_failures": 1843,
+   "llm_latency": {
+    "max": 10.9996,
+    "mean": 1.054673,
+    "median": 1.0082,
+    "n": 387327,
+    "p90": 1.2856,
+    "p99": 2.5735
+   },
+   "note_seconds": {
+    "max": 228.745,
+    "mean": 93.592311,
+    "median": 90.7457,
+    "n": 4991,
+    "p90": 139.7776,
+    "p99": 179.2559
+   },
+   "prompt_tokens": 163393769,
+   "reverse": {
+    "by_category": {
+     "diagnosis": {
+      "covered_correctly": 10660,
+      "covered_incorrect_context": 6719,
+      "missing": 732,
+      "out_of_scope": 174
+     },
+     "medication": {
+      "ambiguous": 2,
+      "covered_correctly": 68950,
+      "covered_incorrect_context": 9139,
+      "missing": 15372,
+      "out_of_scope": 1542
+     },
+     "symptom": {
+      "covered_correctly": 10717,
+      "covered_incorrect_context": 9677,
+      "missing": 1465,
+      "out_of_scope": 5103
+     }
+    },
+    "by_label": {
+     "ambiguous": 2,
+     "covered_correctly": 90327,
+     "covered_incorrect_context": 25535,
+     "missing": 17569,
+     "out_of_scope": 6819
+    },
+    "eligible_findings_per_note": 28.100982,
+    "incorrect_context_per_note": 5.116209,
+    "missing_per_note": 3.520136,
+    "n_eligible_findings": 140252
+   },
+   "routes": {
+    "llm": 381472,
+    "llm_failed": 1843
+   },
+   "wall_seconds": 9779.6
+  }
+ },
+ "verifier_model": "gemma-4-e4b-it"
+}

@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering\small
+\caption{Paired differences recomputed independently from saved predictions (95\% CI from 2,000 note-clustered paired bootstrap resamples).}
+\label{tab:paired_differences}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Evaluation & Comparison & Delta flag F1 & Delta false support & Delta omission F1 \\
+\midrule
+Test, injected errors & CS - B & +0.163 [+0.149, +0.177] & -0.102 [-0.118, -0.086] & -0.078 [-0.125, -0.035] \\
+Test, injected errors & C - B & +0.179 [+0.166, +0.194] & -0.178 [-0.199, -0.158] & -0.078 [-0.126, -0.034] \\
+Test, injected errors & C - CS & +0.017 [+0.007, +0.026] & -0.076 [-0.092, -0.062] & +0.000 [-0.008, +0.008] \\
+Confirmation, injected errors & CS - B & +0.075 [+0.062, +0.091] & -0.024 [-0.036, -0.013] & -0.111 [-0.160, -0.063] \\
+Confirmation, injected errors & C - B & +0.109 [+0.094, +0.124] & -0.099 [-0.118, -0.081] & -0.108 [-0.157, -0.060] \\
+Confirmation, injected errors & C - CS & +0.033 [+0.024, +0.043] & -0.075 [-0.092, -0.060] & +0.003 [+0.000, +0.010] \\
+Test, natural errors (Ministral 3 14B) & CS - B & +0.225 [+0.179, +0.270] & +0.112 [+0.052, +0.171] & -0.450 [-0.718, -0.153] \\
+Test, natural errors (Ministral 3 14B) & C - B & +0.142 [+0.098, +0.187] & +0.100 [+0.037, +0.159] & -0.450 [-0.718, -0.153] \\
+Test, natural errors (Ministral 3 14B) & C - CS & -0.083 [-0.105, -0.061] & -0.012 [-0.028, +0.000] & +0.000 [+0.000, +0.000] \\
+Confirmation, natural errors (Ministral 3 14B) & CS - B & +0.101 [+0.047, +0.148] & +0.040 [-0.022, +0.111] & -0.381 [-0.560, -0.158] \\
+Confirmation, natural errors (Ministral 3 14B) & C - B & +0.087 [+0.034, +0.133] & +0.040 [-0.022, +0.110] & -0.381 [-0.560, -0.158] \\
+Confirmation, natural errors (Ministral 3 14B) & C - CS & -0.015 [-0.026, -0.003] & +0.000 [-0.012, +0.012] & +0.000 [+0.000, +0.000] \\
+Test, natural errors (Gemma 4 12B) & CS - B & +0.237 [+0.193, +0.280] & +0.083 [+0.041, +0.127] & +0.000 [+0.000, +0.000] \\
+Test, natural errors (Gemma 4 12B) & C - B & +0.122 [+0.087, +0.158] & +0.064 [+0.013, +0.114] & +0.000 [+0.000, +0.000] \\
+Test, natural errors (Gemma 4 12B) & C - CS & -0.116 [-0.146, -0.087] & -0.019 [-0.042, +0.000] & +0.000 [+0.000, +0.000] \\
+Confirmation, natural errors (Gemma 4 12B) & CS - B & +0.076 [+0.037, +0.114] & +0.024 [-0.021, +0.073] & +0.038 [+0.000, +0.133] \\
+Confirmation, natural errors (Gemma 4 12B) & C - B & +0.061 [+0.021, +0.099] & +0.024 [-0.024, +0.075] & +0.038 [+0.000, +0.133] \\
+Confirmation, natural errors (Gemma 4 12B) & C - CS & -0.015 [-0.029, -0.002] & +0.000 [-0.014, +0.014] & +0.000 [+0.000, +0.000] \\
+\bottomrule
+\end{tabular}}
+\end{table}

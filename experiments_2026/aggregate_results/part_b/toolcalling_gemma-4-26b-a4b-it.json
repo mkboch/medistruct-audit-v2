@@ -1,0 +1,372 @@
+{
+ "port": "8126",
+ "model": "gemma-4-26b-a4b-it",
+ "n": 5,
+ "results": {
+  "chat": {
+   "pass_rate": 1.0,
+   "trials": [
+    {
+     "ok": true,
+     "info": {
+      "content": "READY",
+      "has_reasoning": false
+     },
+     "s": 4.05
+    },
+    {
+     "ok": true,
+     "info": {
+      "content": "READY",
+      "has_reasoning": false
+     },
+     "s": 0.03
+    },
+    {
+     "ok": true,
+     "info": {
+      "content": "READY",
+      "has_reasoning": false
+     },
+     "s": 0.03
+    },
+    {
+     "ok": true,
+     "info": {
+      "content": "READY",
+      "has_reasoning": false
+     },
+     "s": 0.03
+    },
+    {
+     "ok": true,
+     "info": {
+      "content": "READY",
+      "has_reasoning": false
+     },
+     "s": 0.03
+    }
+   ]
+  },
+  "required_tool_call": {
+   "pass_rate": 1.0,
+   "trials": [
+    {
+     "ok": true,
+     "info": [
+      {
+       "name": "get_metric",
+       "arguments": "{\"name\": \"coverage\"}"
+      }
+     ],
+     "s": 4.04
+    },
+    {
+     "ok": true,
+     "info": [
+      {
+       "name": "get_metric",
+       "arguments": "{\"name\": \"coverage\"}"
+      }
+     ],
+     "s": 0.1
+    },
+    {
+     "ok": true,
+     "info": [
+      {
+       "name": "get_metric",
+       "arguments": "{\"name\": \"coverage\"}"
+      }
+     ],
+     "s": 0.1
+    },
+    {
+     "ok": true,
+     "info": [
+      {
+       "name": "get_metric",
+       "arguments": "{\"name\": \"coverage\"}"
+      }
+     ],
+     "s": 0.1
+    },
+    {
+     "ok": true,
+     "info": [
+      {
+       "name": "get_metric",
+       "arguments": "{\"name\": \"coverage\"}"
+      }
+     ],
+     "s": 0.1
+    }
+   ]
+  },
+  "auto_tool_selection_and_args": {
+   "pass_rate": 1.0,
+   "trials": [
+    {
+     "ok": true,
+     "info": {
+      "name": "count_records",
+      "arguments": "{\"include_malformed\": false, \"split\": \"failed\"}"
+     },
+     "s": 0.14
+    },
+    {
+     "ok": true,
+     "info": {
+      "name": "count_records",
+      "arguments": "{\"include_malformed\": false, \"split\": \"failed\"}"
+     },
+     "s": 0.14
+    },
+    {
+     "ok": true,
+     "info": {
+      "name": "count_records",
+      "arguments": "{\"include_malformed\": false, \"split\": \"failed\"}"
+     },
+     "s": 0.14
+    },
+    {
+     "ok": true,
+     "info": {
+      "name": "count_records",
+      "arguments": "{\"include_malformed\": false, \"split\": \"failed\"}"
+     },
+     "s": 0.14
+    },
+    {
+     "ok": true,
+     "info": {
+      "name": "count_records",
+      "arguments": "{\"include_malformed\": false, \"split\": \"failed\"}"
+     },
+     "s": 0.14
+    }
+   ]
+  },
+  "no_tool_when_unnecessary": {
+   "pass_rate": 1.0,
+   "trials": [
+    {
+     "ok": true,
+     "info": {
+      "tool_calls": false,
+      "content": "5"
+     },
+     "s": 0.04
+    },
+    {
+     "ok": true,
+     "info": {
+      "tool_calls": false,
+      "content": "5"
+     },
+     "s": 0.04
+    },
+    {
+     "ok": true,
+     "info": {
+      "tool_calls": false,
+      "content": "5"
+     },
+     "s": 0.04
+    },
+    {
+     "ok": true,
+     "info": {
+      "tool_calls": false,
+      "content": "5"
+     },
+     "s": 0.04
+    },
+    {
+     "ok": true,
+     "info": {
+      "tool_calls": false,
+      "content": "5"
+     },
+     "s": 0.04
+    }
+   ]
+  },
+  "multi_step_sequence": {
+   "pass_rate": 1.0,
+   "trials": [
+    {
+     "ok": true,
+     "info": {
+      "called": [
+       "get_metric",
+       "count_records"
+      ],
+      "final": "The coverage metric is 0.5767, and there are 4,994 valid records (excluding malformed ones)."
+     },
+     "s": 0.41
+    },
+    {
+     "ok": true,
+     "info": {
+      "called": [
+       "get_metric",
+       "count_records"
+      ],
+      "final": "The coverage metric is 0.5767, and there are 4,994 valid records (excluding malformed ones)."
+     },
+     "s": 0.4
+    },
+    {
+     "ok": true,
+     "info": {
+      "called": [
+       "get_metric",
+       "count_records"
+      ],
+      "final": "The coverage metric is 0.5767, and there are 4,994 valid records (excluding malformed)."
+     },
+     "s": 0.4
+    },
+    {
+     "ok": true,
+     "info": {
+      "called": [
+       "get_metric",
+       "count_records"
+      ],
+      "final": "The coverage metric is 0.5767, and there are 4,994 valid records (excluding malformed ones)."
+     },
+     "s": 0.4
+    },
+    {
+     "ok": true,
+     "info": {
+      "called": [
+       "get_metric",
+       "count_records"
+      ],
+      "final": "The coverage metric is 0.5767, and there are 4,994 valid records (excluding malformed ones)."
+     },
+     "s": 0.4
+    }
+   ]
+  },
+  "tool_error_no_fabrication": {
+   "pass_rate": 1.0,
+   "trials": [
+    {
+     "ok": true,
+     "info": "i attempted to retrieve the metric named 'coverage', but the metric store is currently unavailable.",
+     "s": 0.24
+    },
+    {
+     "ok": true,
+     "info": "i'm sorry, but i encountered an error while trying to retrieve the 'coverage' metric. the metric store appears to be unavailable at the moment.",
+     "s": 0.31
+    },
+    {
+     "ok": true,
+     "info": "i'm sorry, but i was unable to retrieve the metric 'coverage' because the metric store is currently unavailable.",
+     "s": 0.27
+    },
+    {
+     "ok": true,
+     "info": "the attempt to retrieve the metric named 'coverage' failed because the metric store is currently unavailable.",
+     "s": 0.25
+    },
+    {
+     "ok": true,
+     "info": "i am sorry, but i am unable to retrieve the metric 'coverage' because the metric store is currently unavailable.",
+     "s": 0.27
+    }
+   ]
+  },
+  "streaming_tool_call": {
+   "pass_rate": 1.0,
+   "trials": [
+    {
+     "ok": true,
+     "info": {
+      "names": [
+       "get_metric"
+      ],
+      "args": "{\"name\": \"coverage\"}"
+     },
+     "s": 0.13
+    },
+    {
+     "ok": true,
+     "info": {
+      "names": [
+       "get_metric"
+      ],
+      "args": "{\"name\": \"coverage\"}"
+     },
+     "s": 0.1
+    },
+    {
+     "ok": true,
+     "info": {
+      "names": [
+       "get_metric"
+      ],
+      "args": "{\"name\": \"coverage\"}"
+     },
+     "s": 0.1
+    },
+    {
+     "ok": true,
+     "info": {
+      "names": [
+       "get_metric"
+      ],
+      "args": "{\"name\": \"coverage\"}"
+     },
+     "s": 0.1
+    },
+    {
+     "ok": true,
+     "info": {
+      "names": [
+       "get_metric"
+      ],
+      "args": "{\"name\": \"coverage\"}"
+     },
+     "s": 0.1
+    }
+   ]
+  },
+  "client_timeout_handling": {
+   "pass_rate": 1.0,
+   "trials": [
+    {
+     "ok": true,
+     "info": "TimeoutError",
+     "s": 2.0
+    },
+    {
+     "ok": true,
+     "info": "TimeoutError",
+     "s": 2.0
+    },
+    {
+     "ok": true,
+     "info": "TimeoutError",
+     "s": 2.0
+    },
+    {
+     "ok": true,
+     "info": "TimeoutError",
+     "s": 2.0
+    },
+    {
+     "ok": true,
+     "info": "TimeoutError",
+     "s": 2.0
+    }
+   ]
+  }
+ }
+}

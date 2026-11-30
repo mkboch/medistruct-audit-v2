@@ -1,0 +1,18 @@
+{
+ "confirm": {
+  "notes": 120,
+  "gold": 1869,
+  "extracted": 1830,
+  "fwd": {
+   "contradicted": 654,
+   "supported": 977,
+   "not_established": 186,
+   "ambiguous": 13
+  },
+  "rev": {
+   "covered_incorrect_context": 367,
+   "missing": 225,
+   "covered_correctly": 557
+  }
+ }
+}

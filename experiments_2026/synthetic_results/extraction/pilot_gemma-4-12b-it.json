@@ -1,0 +1,103 @@
+{
+ "model": "gemma-4-12b-it",
+ "repo": "google/gemma-4-12B-it",
+ "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+ "split": "test",
+ "n_notes": 120,
+ "load_seconds": 93.1,
+ "compat": {
+  "json_schema_valid": 3,
+  "of": 3,
+  "retries": 0
+ },
+ "extract_wall_s": 189.6,
+ "extract_run": {
+  "n_notes": 120,
+  "n_valid": 120,
+  "valid_rate": 1.0,
+  "n_resumed": 0,
+  "selected_attempt_counts": {
+   "1": 120,
+   "2": 0,
+   "3": 0
+  },
+  "n_truncated_views_selected": 0,
+  "attempt_error_classes": {},
+  "n_assertions": 1763,
+  "n_invalid_items_dropped": 0,
+  "n_evidence_located": 1741,
+  "prompt_tokens": 127000,
+  "completion_tokens": 209274,
+  "attempt_seconds": {
+   "n": 120,
+   "mean": 23.73529166666667,
+   "median": 23.509,
+   "p90": 28.022,
+   "p99": 32.83,
+   "max": 34.125
+  }
+ },
+ "extract_scores": {
+  "lexical": {
+   "tp": 1152,
+   "fp": 37,
+   "fn": 5,
+   "precision": 0.9688814129520605,
+   "recall": 0.9956784788245462,
+   "f1": 0.9820971867007673
+  },
+  "lenient": {
+   "tp": 1077,
+   "fp": 157,
+   "fn": 80,
+   "precision": 0.8727714748784441,
+   "recall": 0.9308556611927399,
+   "f1": 0.9008782936010038
+  },
+  "strict": {
+   "tp": 931,
+   "fp": 303,
+   "fn": 226,
+   "precision": 0.7544570502431118,
+   "recall": 0.8046672428694901,
+   "f1": 0.7787536595566709
+  },
+  "strict_f1_ci": {
+   "point": 0.7787536595566709,
+   "lo": 0.7463677874636778,
+   "hi": 0.8097438051238975,
+   "n_units": 120,
+   "unit": "note",
+   "n_boot": 2000,
+   "seed": 0
+  },
+  "attribute_accuracy": {
+   "certainty": {
+    "n": 576,
+    "accuracy": 1.0
+   },
+   "experiencer": {
+    "n": 1726,
+    "accuracy": 1.0
+   },
+   "medication_on_off": {
+    "n": 611,
+    "accuracy": 0.7610474631751227
+   },
+   "medication_status": {
+    "n": 611,
+    "accuracy": 0.7512274959083469
+   },
+   "polarity": {
+    "n": 1711,
+    "accuracy": 0.9561659848042081
+   },
+   "temporality": {
+    "n": 1668,
+    "accuracy": 0.9286570743405276
+   }
+  },
+  "n_extracted": 1763
+ },
+ "gpu_peak_mib": 73715
+}

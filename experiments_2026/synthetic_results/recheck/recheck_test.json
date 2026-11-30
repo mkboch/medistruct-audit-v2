@@ -1,0 +1,391 @@
+{
+ "split": "test",
+ "label_source": "synthetic_ground_truth",
+ "systems": {
+  "A": {
+   "flag": {
+    "tp": 195,
+    "fp": 63,
+    "fn": 677,
+    "precision": 0.7558139534883721,
+    "recall": 0.22362385321100917,
+    "f1": 0.34513274336283184
+   },
+   "contradiction_f1": 0.0,
+   "false_support_rate": 0.7748267898383372,
+   "omission": {
+    "tp": 239,
+    "fp": 32,
+    "fn": 23,
+    "precision": 0.8819188191881919,
+    "recall": 0.9122137404580153,
+    "f1": 0.8968105065666041
+   },
+   "incorrect_context_f1": 0.0,
+   "forward_confusion": {
+    "ambiguous->supported": 6,
+    "contradicted->not_established": 15,
+    "contradicted->supported": 671,
+    "not_established->not_established": 180,
+    "supported->not_established": 63,
+    "supported->supported": 842
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 467,
+    "covered_correctly->missing": 8,
+    "covered_correctly->not_flagged": 29,
+    "covered_incorrect_context->covered_correctly": 358,
+    "covered_incorrect_context->not_flagged": 33,
+    "missing->missing": 239,
+    "missing->not_flagged": 23
+   },
+   "spurious_missing_flags": 24,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  },
+  "B": {
+   "flag": {
+    "tp": 709,
+    "fp": 292,
+    "fn": 163,
+    "precision": 0.7082917082917083,
+    "recall": 0.8130733944954128,
+    "f1": 0.7570742124933262
+   },
+   "contradiction_f1": 0.7042062415196744,
+   "false_support_rate": 0.18244803695150116,
+   "omission": {
+    "tp": 239,
+    "fp": 32,
+    "fn": 23,
+    "precision": 0.8819188191881919,
+    "recall": 0.9122137404580153,
+    "f1": 0.8968105065666041
+   },
+   "incorrect_context_f1": 0.8868175765645806,
+   "forward_confusion": {
+    "ambiguous->contradicted": 1,
+    "ambiguous->supported": 5,
+    "contradicted->contradicted": 519,
+    "contradicted->not_established": 9,
+    "contradicted->supported": 158,
+    "not_established->not_established": 180,
+    "supported->contradicted": 268,
+    "supported->not_established": 24,
+    "supported->supported": 613
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 440,
+    "covered_correctly->covered_incorrect_context": 27,
+    "covered_correctly->missing": 8,
+    "covered_correctly->not_flagged": 29,
+    "covered_incorrect_context->covered_correctly": 25,
+    "covered_incorrect_context->covered_incorrect_context": 333,
+    "covered_incorrect_context->not_flagged": 33,
+    "missing->missing": 239,
+    "missing->not_flagged": 23
+   },
+   "spurious_missing_flags": 24,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  },
+  "CS": {
+   "flag": {
+    "tp": 802,
+    "fp": 70,
+    "fn": 70,
+    "precision": 0.9197247706422018,
+    "recall": 0.9197247706422018,
+    "f1": 0.9197247706422018
+   },
+   "contradiction_f1": 0.8882309400444115,
+   "false_support_rate": 0.08083140877598152,
+   "omission": {
+    "tp": 183,
+    "fp": 2,
+    "fn": 79,
+    "precision": 0.9891891891891892,
+    "recall": 0.6984732824427481,
+    "f1": 0.8187919463087249
+   },
+   "incorrect_context_f1": 0.8049792531120332,
+   "forward_confusion": {
+    "ambiguous->ambiguous": 6,
+    "contradicted->ambiguous": 16,
+    "contradicted->contradicted": 600,
+    "contradicted->not_established": 1,
+    "contradicted->supported": 69,
+    "not_established->ambiguous": 12,
+    "not_established->contradicted": 2,
+    "not_established->not_established": 165,
+    "not_established->supported": 1,
+    "supported->ambiguous": 3,
+    "supported->contradicted": 63,
+    "supported->not_established": 4,
+    "supported->supported": 835
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 470,
+    "covered_correctly->covered_incorrect_context": 5,
+    "covered_correctly->not_flagged": 29,
+    "covered_incorrect_context->covered_correctly": 67,
+    "covered_incorrect_context->covered_incorrect_context": 291,
+    "covered_incorrect_context->not_flagged": 33,
+    "missing->covered_correctly": 20,
+    "missing->covered_incorrect_context": 36,
+    "missing->missing": 183,
+    "missing->not_flagged": 23
+   },
+   "spurious_missing_flags": 2,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  },
+  "C": {
+   "flag": {
+    "tp": 868,
+    "fp": 114,
+    "fn": 4,
+    "precision": 0.8839103869653768,
+    "recall": 0.9954128440366973,
+    "f1": 0.9363538295577131
+   },
+   "contradiction_f1": 0.9261838440111421,
+   "false_support_rate": 0.004618937644341801,
+   "omission": {
+    "tp": 183,
+    "fp": 2,
+    "fn": 79,
+    "precision": 0.9891891891891892,
+    "recall": 0.6984732824427481,
+    "f1": 0.8187919463087249
+   },
+   "incorrect_context_f1": 0.7984790874524715,
+   "forward_confusion": {
+    "ambiguous->ambiguous": 6,
+    "contradicted->ambiguous": 17,
+    "contradicted->contradicted": 665,
+    "contradicted->not_established": 1,
+    "contradicted->supported": 3,
+    "not_established->ambiguous": 13,
+    "not_established->contradicted": 2,
+    "not_established->not_established": 164,
+    "not_established->supported": 1,
+    "supported->ambiguous": 27,
+    "supported->contradicted": 83,
+    "supported->not_established": 4,
+    "supported->supported": 791
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 428,
+    "covered_correctly->covered_incorrect_context": 47,
+    "covered_correctly->not_flagged": 29,
+    "covered_incorrect_context->covered_correctly": 43,
+    "covered_incorrect_context->covered_incorrect_context": 315,
+    "covered_incorrect_context->not_flagged": 33,
+    "missing->covered_correctly": 20,
+    "missing->covered_incorrect_context": 36,
+    "missing->missing": 183,
+    "missing->not_flagged": 23
+   },
+   "spurious_missing_flags": 2,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  },
+  "D": {
+   "flag": {
+    "tp": 855,
+    "fp": 143,
+    "fn": 17,
+    "precision": 0.8567134268537074,
+    "recall": 0.9805045871559633,
+    "f1": 0.9144385026737968
+   },
+   "contradiction_f1": 0.9041835357624831,
+   "false_support_rate": 0.012702078521939953,
+   "omission": {
+    "tp": 183,
+    "fp": 2,
+    "fn": 79,
+    "precision": 0.9891891891891892,
+    "recall": 0.6984732824427481,
+    "f1": 0.8187919463087249
+   },
+   "incorrect_context_f1": 0.8010139416983524,
+   "forward_confusion": {
+    "ambiguous->supported": 6,
+    "contradicted->contradicted": 670,
+    "contradicted->not_established": 9,
+    "contradicted->supported": 7,
+    "not_established->ambiguous": 1,
+    "not_established->contradicted": 7,
+    "not_established->not_established": 168,
+    "not_established->supported": 4,
+    "supported->contradicted": 119,
+    "supported->not_established": 24,
+    "supported->supported": 762
+   },
+   "reverse_confusion": {
+    "covered_correctly->covered_correctly": 429,
+    "covered_correctly->covered_incorrect_context": 46,
+    "covered_correctly->not_flagged": 29,
+    "covered_incorrect_context->covered_correctly": 42,
+    "covered_incorrect_context->covered_incorrect_context": 316,
+    "covered_incorrect_context->not_flagged": 33,
+    "missing->covered_correctly": 20,
+    "missing->covered_incorrect_context": 36,
+    "missing->missing": 183,
+    "missing->not_flagged": 23
+   },
+   "spurious_missing_flags": 2,
+   "matches_stored": {
+    "flag_f1": true,
+    "omission_f1": true,
+    "context_f1": true
+   }
+  }
+ },
+ "paired_differences": {
+  "CS-B": {
+   "flag_f1": {
+    "diff": 0.16265055814887563,
+    "lo": 0.14933126395673302,
+    "hi": 0.17715574253943844,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "omission_f1": {
+    "diff": -0.07801856025787923,
+    "lo": -0.12456431535269707,
+    "hi": -0.03533745344411254,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "false_support_rate": {
+    "diff": -0.10161662817551964,
+    "lo": -0.11824324324324323,
+    "hi": -0.08581644815256259,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  },
+  "C-B": {
+   "flag_f1": {
+    "diff": 0.1792796170643869,
+    "lo": 0.1656318836036973,
+    "hi": 0.19415102783797744,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "omission_f1": {
+    "diff": -0.07801856025787923,
+    "lo": -0.12605633802816896,
+    "hi": -0.03419673347474961,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "false_support_rate": {
+    "diff": -0.17782909930715937,
+    "lo": -0.19929660023446658,
+    "hi": -0.15795724465558195,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  },
+  "C-CS": {
+   "flag_f1": {
+    "diff": 0.016629058915511252,
+    "lo": 0.007304882737408702,
+    "hi": 0.02634809223915513,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "omission_f1": {
+    "diff": 0.0,
+    "lo": -0.008029802151267917,
+    "hi": 0.00778089013383132,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "false_support_rate": {
+    "diff": -0.07621247113163972,
+    "lo": -0.09175377468060396,
+    "hi": -0.06177156177156177,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  },
+  "CS-A": {
+   "flag_f1": {
+    "diff": 0.57459202727937,
+    "lo": 0.5509132736015498,
+    "hi": 0.5951953648115589,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "omission_f1": {
+    "diff": -0.07801856025787923,
+    "lo": -0.12456431535269707,
+    "hi": -0.03533745344411254,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "false_support_rate": {
+    "diff": -0.6939953810623557,
+    "lo": -0.7122969837587007,
+    "hi": -0.6737089201877934,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  },
+  "D-C": {
+   "flag_f1": {
+    "diff": -0.021915326883916286,
+    "lo": -0.03369202046193842,
+    "hi": -0.010165464653294265,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "omission_f1": {
+    "diff": 0.0,
+    "lo": -0.007789555577166096,
+    "hi": 0.008023862788963387,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   },
+   "false_support_rate": {
+    "diff": 0.008083140877598153,
+    "lo": 0.0,
+    "hi": 0.016375545851528388,
+    "n_notes": 120,
+    "n_boot": 2000,
+    "seed": 0
+   }
+  }
+ }
+}

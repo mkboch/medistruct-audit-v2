@@ -1,0 +1,11 @@
+Error type,Lexical only (A),Lexical + rules (B),BCSV selective (CS),BCSV comprehensive (C)
+certainty flip,0.000,0.524,1.000,1.000
+conflict,0.000,0.308,0.923,0.923
+dose change,0.000,1.000,1.000,1.000
+experiencer flip,0.000,1.000,1.000,1.000
+hallucination,1.000,1.000,0.989,0.989
+med status flip,0.000,1.000,0.983,0.989
+negation flip,0.078,0.717,0.717,1.000
+none,0.988,0.809,0.916,0.906
+synonym,0.353,0.544,0.824,0.809
+temporality flip,0.000,0.923,1.000,1.000
