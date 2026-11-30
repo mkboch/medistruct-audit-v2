@@ -32,7 +32,7 @@ def _fake_run(tmp_path, n=6):
 def test_restricted_stats_and_verify_are_sanitised(tmp_path, capsys):
     run, inputs = _fake_run(tmp_path)
     restricted.main(["stats", "--run", str(run), "--inputs", str(inputs)])
-    restricted.main(["verify", "--run", str(run), "--systems", "A,B", "--subset", "all"])
+    restricted.main(["verify", "--run", str(run), "--systems", "A,B"])
     out = capsys.readouterr().out
     lines = [json.loads(l) for l in out.strip().splitlines()]
     assert [l["stage"] for l in lines] == ["stats", "verify"]

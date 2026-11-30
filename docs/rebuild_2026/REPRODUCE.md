@@ -36,18 +36,15 @@ venv_rt/bin/python -m medistruct_rebuild.serve_run --model gemma-4-e4b-it --gpu 
 The full queue used for the reported runs is described in `FINAL_EXECUTION_REPORT.md`.
 
 ## 4. Restricted experiments (authorised MIMIC-IV-Note copy, local server only)
-The input is the first 5,000 rows of the `discharge` table, produced by `part_a_extraction/Codes/mimic_discharge_loader.py --limit 5000`.
+The input is the first 5,000 rows of the `discharge` table, produced by `medistruct_rebuild/mimic_discharge_loader.py --limit 5000`.
 ```bash
-R=private_runs/R2; IN=data_local/inputs_5k.jsonl; G=data_local/gold50.csv
+R=private_runs/R2; IN=data_local/inputs_5k.jsonl; I=data_local/roundtrip_ids.csv   # note_id column: the fixed 50-note roundtrip subset
 venv_rt/bin/python -m medistruct_rebuild.restricted extract --run $R --inputs $IN --model ministral-3-14b --gpu 0   # default attempt plan 60000:9000,60000:14000,30000:12000
 venv_rt/bin/python -m medistruct_rebuild.restricted extract_summary --run $R --model ministral-3-14b
 venv_rt/bin/python -m medistruct_rebuild.restricted stats   --run $R --inputs $IN
 venv_rt/bin/python -m medistruct_rebuild.restricted verify  --run $R --systems A,B,CS --mode blind --rmode blind --model gemma-4-e4b-it --gpu 0 --tag _sel
 venv_rt/bin/python -m medistruct_rebuild.restricted verify  --run $R --systems C --mode blind --rmode blind --model gemma-4-e4b-it --gpu 1 --tag _comp
-venv_rt/bin/python -m medistruct_rebuild.restricted verify  --run $R --subset gold50 --gold-csv $G --systems A,B,CS,C,D --mode blind --rmode blind --model gemma-4-e4b-it --gpu 0
-venv_rt/bin/python -m medistruct_rebuild.restricted gold50  --run $R --gold-csv $G --hist-normalized <historical normalized dir> --filter-system CS --mode blind
-PYTHONPATH=part_a_extraction/reconstructed venv_rt/bin/python medistruct_rebuild/gold50_reference_diagnostic.py $G
-venv_rt/bin/python -m medistruct_rebuild.restricted roundtrip --run $R --gold-csv $G --model ministral-3-14b --gpu 0
+venv_rt/bin/python -m medistruct_rebuild.restricted roundtrip --run $R --ids-csv $I --model ministral-3-14b --gpu 0
 ```
 **Outputs:** each stage writes private files under `$R` (mode 700) and prints a sanitised aggregate (`sanitized_<stage>.json`). Only the sanitised files may leave the restricted environment.
 

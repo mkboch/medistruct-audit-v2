@@ -1,9 +1,0 @@
-Output,Symptoms F1 (pred/ref items),Diagnoses F1,Medications F1
-"Historical Qwen2.5 outputs (archived), lexical",0.328 (229/229),0.262 (270/219),0.506 (435/426)
-"New extractor, affirmed items, lexical",0.221 (214/229),0.109 (204/219),0.487 (563/426)
-"New extractor, all mentions, lexical",0.175 (730/229),0.099 (767/219),0.439 (676/426)
-"New extractor, affirmed + BCSV filter, lexical",0.218 (175/229),0.122 (124/219),0.485 (515/426)
-"Historical Qwen2.5 outputs (archived), normalised",0.336 (229/229),0.331 (270/219),0.892 (439/426)
-"New extractor, affirmed items, normalised",0.230 (214/229),0.137 (204/219),0.720 (563/426)
-"New extractor, all mentions, normalised",0.181 (730/229),0.144 (767/219),0.653 (676/426)
-Reference lists vs predictions displayed to annotators,0.328 (229/229),0.262 (270/219),0.506 (435/426)

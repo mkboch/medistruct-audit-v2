@@ -1,4 +1,4 @@
-"""medistruct_rebuild: modern-model rebuild of the MediStruct study with Bilateral Clinical
+"""medistruct_rebuild: modern-model rebuild of the MediStruct study with Bidirectional Clinical
 Semantic Verification (BCSV).
 
 Sub-modules

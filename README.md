@@ -1,13 +1,13 @@
 # medistruct-audit-v2
 
-Code for **bidirectional semantic verification of extracted clinical assertions** (Bilateral Clinical Semantic Verification, BCSV).
+Code for **bidirectional semantic verification of extracted clinical assertions** (Bidirectional Clinical Semantic Verification, BCSV).
 
 A local language model extracts attribute-aware assertions (symptoms, diagnoses, medications, each with polarity, timing, certainty, experiencer and medication status) from discharge summaries. BCSV then checks the extraction in two directions:
 
 - **Forward (faithfulness).** Lexical retrieval selects passages. A small local verifier model reads what they say about the concept *without seeing the extracted claim*, and a deterministic comparison labels each assertion supported, contradicted, not established or ambiguous.
 - **Reverse (completeness).** An independent, rule-built inventory of source findings is matched against the extraction to flag missing or wrongly contextualised findings.
 
-BCSV is compared with lexical-only and lexical-plus-rule baselines on semantic precision, recall and F1, and on measured computational cost (model calls, tokens, latency, GPU time). The repository also contains the code of the earlier extraction study (Part A) and agentic audit benchmark (Part B), which the 2026 rebuild re-runs with non-Qwen local models.
+BCSV is compared with lexical-only and lexical-plus-rule baselines on semantic precision, recall and F1, and on measured computational cost (model calls, tokens, latency, GPU time). The repository also contains the agentic audit benchmark of the earlier study (Part B), which the rebuild re-runs with a different local audit model.
 
 ## Repository layout
 
@@ -20,9 +20,7 @@ BCSV is compared with lexical-only and lexical-plus-rule baselines on semantic p
 | `experiments_2026/aggregate_results/` | Allowlist-sanitised aggregate results of the MIMIC-IV-Note runs (no text, no identifiers) and Part B scores |
 | `experiments_2026/tables/`, `experiments_2026/figures/` | Tables (LaTeX and CSV) and figures generated from the result files; `tables/SOURCES.md` maps each table to its inputs |
 | `docs/rebuild_2026/` | Methods, synthetic-set audit, reproduction commands, execution report |
-| `part_a_extraction/` | Extraction, evidence and roundtrip code of the earlier study (Part A), including the reference-set scorer |
 | `part_b_agentic_audit/` | Agentic audit benchmark (Part B): audit tools, sandbox, protocol, synthetic tasks, scoring |
-| `tests/` | Part A smoke tests on synthetic text |
 | `requirements/` | Python requirements |
 
 ## Environment
@@ -74,12 +72,11 @@ For the confirmation split, use `--data synthetic_data/confirm --split confirm`.
 
 ## MIMIC-IV-Note experiments
 
-The real-note experiments use the first 5,000 discharge summaries of MIMIC-IV-Note v2.2 (`medistruct_rebuild/restricted.py`):
+The real-note experiments use the first 5,000 discharge summaries of MIMIC-IV-Note v2.2 (selected with `medistruct_rebuild/mimic_discharge_loader.py --limit 5000`; runner `medistruct_rebuild/restricted.py`):
 
 - extraction;
 - lexical evidence;
 - descriptive verification;
-- agreement with the collaborator-supplied 50-note reference set;
-- roundtrip consistency.
+- roundtrip consistency (a fixed 50-note subset of the cohort).
 
-They require credentialed access to MIMIC-IV-Note through PhysioNet under its data use agreement, and must be run on infrastructure you control. No MIMIC-IV-Note text, note- or patient-level outputs, identifiers or reference annotations are included in this repository. Only allowlist-sanitised aggregate results are provided.
+They require credentialed access to MIMIC-IV-Note through PhysioNet under its data use agreement, and must be run on infrastructure you control. No MIMIC-IV-Note text, note- or patient-level outputs, or identifiers are included in this repository. Only allowlist-sanitised aggregate results are provided.

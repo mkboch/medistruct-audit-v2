@@ -1,4 +1,4 @@
-# Methods: Bilateral Clinical Semantic Verification (BCSV) rebuild
+# Methods: Bidirectional Clinical Semantic Verification (BCSV) rebuild
 
 This document describes the method and evaluation as implemented in `medistruct_rebuild/`. Numerical results are
 reported only in `FINAL_EXECUTION_REPORT.md` and the machine-readable files under `experiments_2026/`.
@@ -158,12 +158,6 @@ Projected GPU-hours for 5,000 notes assume the same hardware and schedule. No do
 - evidence-quote location;
 - verifier label distributions;
 - cost.
-
-**Gold50 comparisons report agreement, not accuracy.** The only real-note reference is the existing non-blind, collaborator-supplied 50-note set of plain item lists. It has no assertion-level attributes, so it cannot establish semantic precision or recall.
-- Scored with the historical lexical rules (`gold50_micro_summary.micro`) and with a normalised one-to-one matcher (`concept_match` ≥ 0.9).
-- The archived historical Qwen outputs, recomputed, are identical to the predictions displayed to annotators (`model_*` columns).
-- `gold50_reference_diagnostic.py` reports, as counts only, how far the reference lists repeat the displayed predictions (`aggregate_results/mimic/sanitized_gold50_reference_edit_diagnostic.json`).
-- Because the reference was produced by editing the Qwen output, agreement favours the historical model and is not a fair test of extraction accuracy.
 
 **Assertion count.** The count of extracted assertions is computed from the per-note outputs and independently from the per-note receipts (both 243,063 in the reported run), and broken down by category and context; 257 notes reach the 80-assertion cap.
 

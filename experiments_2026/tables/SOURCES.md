@@ -9,6 +9,5 @@
 - `synthetic_natural_errors`: `synthetic_results/{,confirm/}natural_*.json`
 - `mimic_extraction`: `aggregate_results/mimic/sanitized_extract.json`, `aggregate_results/mimic/sanitized_stats.json`
 - `mimic_verification`: `aggregate_results/mimic/sanitized_verify_all_blind_{sel,comp}.json`
-- `gold50`: `aggregate_results/mimic/sanitized_gold50_CS_blind.json`
 - `roundtrip`: `aggregate_results/mimic/sanitized_roundtrip.json`
 - `partb_rebuild`: `aggregate_results/part_b/scores_summary.json`

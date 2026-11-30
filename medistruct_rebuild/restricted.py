@@ -8,9 +8,8 @@ Rules enforced here
 
   python -m medistruct_rebuild.restricted extract  --run R --inputs <first-5000 JSONL> --model gemma-4-12b-it --gpu 6
   python -m medistruct_rebuild.restricted stats    --run R
-  python -m medistruct_rebuild.restricted verify   --run R --systems A,B,CS --mode blind --model ministral-3-8b --gpu 7 [--subset gold50 --gold-csv G]
-  python -m medistruct_rebuild.restricted gold50   --run R --gold-csv G [--hist-normalized DIR]
-  python -m medistruct_rebuild.restricted roundtrip --run R --gold-csv G --model gemma-4-12b-it --gpu 6
+  python -m medistruct_rebuild.restricted verify   --run R --systems A,B,CS --mode blind --model ministral-3-8b --gpu 7
+  python -m medistruct_rebuild.restricted roundtrip --run R --ids-csv I --model gemma-4-12b-it --gpu 6
   python -m medistruct_rebuild.restricted export   --run R
 """
 from __future__ import annotations
@@ -42,10 +41,9 @@ from .verifier import PROMPT_VERSION, run_many
 
 VLLM = str(Path.home() / "medistruct_rebuild/venv_vllm/bin/vllm")
 REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO / "part_a_extraction" / "reconstructed"))
 
 MODELS = set(load_models())
-ALLOWED_STRINGS = MODELS | {"A", "B", "C", "CS", "D", "judge", "hybrid", "blind", "combo", "all", "gold50", "note", "ok",
+ALLOWED_STRINGS = MODELS | {"A", "B", "C", "CS", "D", "judge", "hybrid", "blind", "combo", "all", "note", "ok",
                             "extract", "stats", "verify", "roundtrip",
                             PROMPT_VERSION, "assertion-v1", EXTRACT_PROMPT_SHA[:12], REGEN_PROMPT_SHA[:12]} | set(CATEGORIES) | set(FORWARD_LABELS) | set(REVERSE_LABELS)
 ALLOWED_KEYS = {
@@ -61,14 +59,14 @@ ALLOWED_KEYS = {
     "assertions_per_note", "legacy_mention_items", "legacy_affirmed_items", "attribute_distribution",
     "share_supported", "share_contradicted", "share_not_established", "share_ambiguous", "missing_per_note",
     "incorrect_context_per_note", "eligible_findings_per_note", "n_eligible_findings", "symptoms", "diagnoses",
-    "medications", "tp", "n_pred", "n_gold", "micro_precision", "micro_recall", "micro_f1", "new_mention",
-    "new_affirmed", "new_affirmed_verified", "historical_qwen_recomputed", "jaccard_mention", "jaccard_attribute_aware",
+    "medications",
+    "jaccard_mention", "jaccard_attribute_aware",
     "roundtrip_valid", "regen_failures", "reextract_failures", "forward_supported_vs_source", "schema_valid",
     "prompt_sha256_prefix", "extract_prompt", "regen_prompt", "schema", "errors", "error_class", "verification_overhead_ratio",
-    "extraction_gpu_seconds", "verification_gpu_seconds", "n_with_verification", "filter_system", "all", "regen_chars", "assertions_per_receipts", "duplicate_assertions",
+    "extraction_gpu_seconds", "verification_gpu_seconds", "n_with_verification", "all", "regen_chars", "assertions_per_receipts", "duplicate_assertions",
     "historical_style_anchors", "items", "anchors_capped", "anchors_uncapped", "notes_at_cap", "coverage_capped",
-    "coverage_uncapped", "new_affirmed_normalized", "new_mention_normalized", "historical_qwen_normalized",
-    "reference_vs_displayed_predictions", "extract_shard0", "extract_shard1",
+    "coverage_uncapped",
+    "extract_shard0", "extract_shard1",
 } | set(CATEGORIES) | set(FORWARD_LABELS) | set(REVERSE_LABELS) | set(REASON_CODES) | set(ATTRIBUTES) \
   | set(POLARITY) | set(TEMPORALITY) | set(CERTAINTY) | set(EXPERIENCER) | set(MED_STATUS) \
   | {"lexical", "rule", "llm", "llm_failed", "llm_batch", "llm_batch_missing", "router_accept", "malformed_json",
@@ -94,9 +92,10 @@ def load_inputs(path: str, limit: int = 0, only: set | None = None):
                 yield str(r["note_id"]), r.get("text") or ""
 
 
-def gold_ids(gold_csv: str) -> set:
+def note_ids(ids_csv: str) -> set:
+    """Note-ID list (column `note_id`) defining a fixed note subset."""
     csv.field_size_limit(10 ** 9)
-    return {r["note_id"] for r in csv.DictReader(open(gold_csv, encoding="utf-8", errors="replace"))}
+    return {r["note_id"] for r in csv.DictReader(open(ids_csv, encoding="utf-8", errors="replace"))}
 
 
 def _server(model: str, gpu: int, port: int, run: Path, tag: str, tools: bool = False) -> VLLMServer:
@@ -213,8 +212,7 @@ def stage_stats(a) -> None:
             leg_a[f] += len(o["legacy_affirmed"][f])
     # historical-style post-hoc first-occurrence anchoring of the legacy mention lists (cap 12 / 4 medications),
     # computed on the same model-visible view, for comparability with the historical lexical evidence analysis
-    sys.path.insert(0, str(REPO / "part_a_extraction" / "Codes"))
-    from run_extract import generate_evidence_spans
+    from .legacy_anchors import generate_evidence_spans
     anch_items = anch_capped = anch_uncapped = notes_at_cap = 0
     dup = 0
     for nid, o in outs.items():
@@ -253,8 +251,7 @@ def stage_stats(a) -> None:
 
 def stage_verify(a) -> None:
     run = Path(a.run)
-    ids = gold_ids(a.gold_csv) if a.subset == "gold50" else None
-    outs = _load_outputs(run, ids)
+    outs = _load_outputs(run)
     items = []
     for nid, o in sorted(outs.items()):
         view = _selected_view(run, nid, o)
@@ -266,7 +263,7 @@ def stage_verify(a) -> None:
     srv = _server(a.model, a.gpu, a.port, run, f"verify_{a.model}") if llm_needed else None
     pdir = run / "verify"
     pdir.mkdir(exist_ok=True)
-    summary = {"stage": "verify", "subset": a.subset, "mode": a.mode, "verifier_model": a.model if llm_needed else None,
+    summary = {"stage": "verify", "subset": "all", "mode": a.mode, "verifier_model": a.model if llm_needed else None,
                "n_notes": len(items), "systems": {}}
     with GpuMonitor(a.gpu) as mon:
         llm = None
@@ -280,7 +277,7 @@ def stage_verify(a) -> None:
                 res = run_many(system, items, llm if system in ("C", "CS", "D") else None, workers=a.workers,
                                mode=a.mode, rmode=a.rmode)
                 wall = time.time() - t0
-                with open(pdir / f"{a.subset}_{system}_{a.mode}{a.tag}.jsonl", "w") as f:
+                with open(pdir / f"all_{system}_{a.mode}{a.tag}.jsonl", "w") as f:
                     for r in res:
                         f.write(json.dumps(r) + "\n")
                 summary["systems"][system] = _verify_summary(res, items, wall)
@@ -288,7 +285,7 @@ def stage_verify(a) -> None:
             if srv:
                 srv.stop()
     summary["cost"] = {"load_seconds": srv.load_seconds if srv else None, "gpu_peak_mib": mon.peak if srv else None}
-    emit(summary, run, f"verify_{a.subset}_{a.mode}{a.tag}")
+    emit(summary, run, f"verify_all_{a.mode}{a.tag}")
 
 
 def _verify_summary(res, items, wall) -> dict:
@@ -338,73 +335,6 @@ def _verify_summary(res, items, wall) -> dict:
                                                      for r in res])}
 
 
-def stage_gold50(a) -> None:
-    from gold50_micro_summary import micro, split_cell
-    run = Path(a.run)
-    csv.field_size_limit(10 ** 9)
-    rows = list(csv.DictReader(open(a.gold_csv, encoding="utf-8", errors="replace")))
-    outs = _load_outputs(run, {r["note_id"] for r in rows})
-    F = ("symptoms", "diagnoses", "medications")
-    res = {"stage": "gold50", "n_notes": len(rows), "n_valid": len(outs)}
-    gold = {r["note_id"]: {f: split_cell(r[f"gold_{f}"]) for f in F} for r in rows}
-
-    def score(pred_by_note):
-        return {f: micro([(gold[n][f], pred_by_note.get(n, {}).get(f, [])) for n in gold], f) for f in F}
-    res["new_mention"] = score({n: o["legacy_mention"] for n, o in outs.items()})
-    res["new_affirmed"] = score({n: o["legacy_affirmed"] for n, o in outs.items()})
-    if a.filter_system:
-        p = run / "verify" / f"gold50_{a.filter_system}_{a.mode}.jsonl"
-        if p.exists():
-            bad = {}
-            for r in map(json.loads, open(p)):
-                bad[r["note_id"]] = {x["assertion_id"] for x in r["forward"] if x["label"] in ("contradicted", "not_established")}
-            filt = {}
-            for n, o in outs.items():
-                keep = [Assertion.from_dict(x) for x in o["assertions"] if x["assertion_id"] not in bad.get(n, set())]
-                filt[n] = assertions_to_legacy(keep, "affirmed")
-            res["new_affirmed_verified"] = score(filt)
-            res["filter_system"] = a.filter_system
-            res["mode"] = a.mode
-    hist = {}
-    if a.hist_normalized:
-        for n in gold:
-            p = Path(a.hist_normalized) / f"{n}.json"
-            if p.exists():
-                hist[n] = json.loads(p.read_text())
-        res["historical_qwen_recomputed"] = score(hist)
-
-    # normalised (concept-level) matching: abbreviation expansion, alias and medication base name, one-to-one
-    cat1 = {"symptoms": "symptom", "diagnoses": "diagnosis", "medications": "medication"}
-
-    def score_norm(pred_by_note):
-        out = {}
-        for f in F:
-            tp = npred = ngold = 0
-            for n in gold:
-                G = list(dict.fromkeys(x.strip() for x in gold[n][f] if x.strip()))
-                P = list(dict.fromkeys(str(x).strip() for x in pred_by_note.get(n, {}).get(f, []) if str(x).strip()))
-                pairs = sorted(((concept_match(g, p_, cat1[f]), i, j) for i, g in enumerate(G) for j, p_ in enumerate(P)),
-                               reverse=True)
-                ug, up = set(), set()
-                for s_, i, j in pairs:
-                    if s_ >= 0.9 and i not in ug and j not in up:
-                        ug.add(i)
-                        up.add(j)
-                tp, npred, ngold = tp + len(ug), npred + len(P), ngold + len(G)
-            pr, rc = (tp / npred if npred else 0.0), (tp / ngold if ngold else 0.0)
-            out[f] = {"tp": tp, "n_pred": npred, "n_gold": ngold, "micro_precision": pr, "micro_recall": rc,
-                      "micro_f1": 2 * pr * rc / (pr + rc) if pr + rc else 0.0}
-        return out
-    res["new_affirmed_normalized"] = score_norm({n: o["legacy_affirmed"] for n, o in outs.items()})
-    res["new_mention_normalized"] = score_norm({n: o["legacy_mention"] for n, o in outs.items()})
-    if hist:
-        res["historical_qwen_normalized"] = score_norm(hist)
-    # anchoring: how much of each reference list repeats the model predictions displayed to the annotators
-    disp = {r["note_id"]: {f: split_cell(r.get(f"model_{f}", "")) for f in F} for r in rows}
-    res["reference_vs_displayed_predictions"] = score(disp)
-    emit(res, run, "gold50" + (f"_{a.filter_system}_{a.mode}" if a.filter_system else ""))
-
-
 def _strip_for_regen(o: dict) -> list[dict]:
     keep = ("category", "concept", "polarity", "temporality", "certainty", "experiencer", "medication_status", "dose",
             "route", "frequency")
@@ -413,7 +343,7 @@ def _strip_for_regen(o: dict) -> list[dict]:
 
 def stage_roundtrip(a) -> None:
     run = Path(a.run)
-    ids = gold_ids(a.gold_csv)
+    ids = note_ids(a.ids_csv)
     outs = _load_outputs(run, ids)
     rdir = run / "roundtrip"
     for sub in ("regen", "reextract"):
@@ -497,7 +427,7 @@ def stage_roundtrip(a) -> None:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["extract", "extract_summary", "resanitize", "stats", "verify", "gold50", "roundtrip"])
+    ap.add_argument("stage", choices=["extract", "extract_summary", "resanitize", "stats", "verify", "roundtrip"])
     ap.add_argument("--run", required=True)
     ap.add_argument("--inputs")
     ap.add_argument("--limit", type=int, default=0)
@@ -513,17 +443,14 @@ def main(argv=None):
     ap.add_argument("--nshards", type=int, default=1)
     ap.add_argument("--attempt-plan", default="60000:9000,60000:14000,30000:12000",
                     help="view_chars:max_tokens per attempt, comma-separated")
-    ap.add_argument("--subset", default="all", choices=["all", "gold50"])
-    ap.add_argument("--gold-csv")
-    ap.add_argument("--filter-system", default=None)
-    ap.add_argument("--hist-normalized", default=None)
+    ap.add_argument("--ids-csv")
     a = ap.parse_args(argv)
     run = Path(a.run)
     run.mkdir(parents=True, exist_ok=True)
     os.chmod(run, 0o700)
     (run / "logs").mkdir(exist_ok=True)
     try:
-        {"extract": stage_extract, "extract_summary": stage_extract_summary, "resanitize": stage_resanitize, "stats": stage_stats, "verify": stage_verify, "gold50": stage_gold50,
+        {"extract": stage_extract, "extract_summary": stage_extract_summary, "resanitize": stage_resanitize, "stats": stage_stats, "verify": stage_verify,
          "roundtrip": stage_roundtrip}[a.stage](a)
     except privacy.SanitizationError as e:
         print(json.dumps({"stage": a.stage, "errors": 1, "error_class": "SanitizationError"}))

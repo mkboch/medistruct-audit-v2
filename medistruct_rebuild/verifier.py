@@ -1,4 +1,4 @@
-"""Bilateral Clinical Semantic Verification (BCSV).
+"""Bidirectional Clinical Semantic Verification (BCSV).
 
 Forward  (faithfulness): is each extracted assertion supported by the source note?
 Reverse  (completeness): is each eligible source finding represented in the extraction?

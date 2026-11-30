@@ -1,4 +1,4 @@
-# Final execution report: 2026 rebuild with Bilateral Clinical Semantic Verification
+# Final execution report: 2026 rebuild with Bidirectional Clinical Semantic Verification
 
 **Code base:** derived from the `medistruct-audit` code release (commit `3baa2ef`), with the 2026 rebuild added.
 
@@ -118,20 +118,7 @@ R1 (budget raised part-way through) is superseded and kept only in `aggregate_re
 - Wall time is therefore not compared, and no wall-clock saving is claimed.
 - Verification cost 0.50 (CS) and 0.41 (C) of the extraction GPU time.
 
-**Gold50 agreement** (existing non-blind, collaborator-supplied reference), micro-F1 for symptoms / diagnoses / medications:
-
-| Output | Lexical | Normalised |
-|---|---|---|
-| Archived historical Qwen2.5 outputs | 0.328 / 0.262 / 0.506 | 0.336 / 0.331 / 0.892 |
-| New extractor, affirmed | 0.221 / 0.109 / 0.487 | 0.230 / 0.137 / 0.720 |
-| New extractor, affirmed + CS filter | 0.218 / 0.122 / 0.485 | – |
-
-**Fairness check:**
-- The archived Qwen outputs are identical to the predictions shown to annotators.
-- The reference lists were heavily edited: 75 / 229, 64 / 219 and 53 / 426 items repeat a displayed item verbatim, and 0 / 1 / 2 notes have an unchanged list.
-- Agreement therefore favours the historical model and is not an accuracy comparison.
-
-**Roundtrip** (50 notes, 49 completed):
+**Roundtrip** (fixed 50-note subset of the cohort, 49 completed):
 - mention Jaccard 0.647 / 0.614 / 0.739;
 - attribute-aware Jaccard 0.582 / 0.502 / 0.462.
 
@@ -152,7 +139,6 @@ Run on 2026-11-29 on a clean copy of the working tree (no `.git`) on the study s
 |---|---|
 | `medistruct_rebuild/tests` (34 tests) | **pass**. Covers schema, coercion, legacy conversion, view provenance, quote offsets, sections, context rules, medication status, retrieval, synthetic offsets and determinism, disjoint vocabulary, label consistency, error injection, inventory, rule verification, metrics and zero denominators, bootstrap, latency, both sanitisers, the local-only endpoint, LLM retries and invalid responses, extraction resume and failure recording, router safety, and an end-to-end restricted-runner check on synthetic notes. |
 | Part B audit-core and scoring regression tests | 21/21 pass |
-| Part A smoke tests | 6/7 in the rebuild environment. The failing CLI-parsing test needs the `openai` package used by the historical Part A scripts, which this environment does not install. Part A code is unchanged from `3baa2ef`, where 7/7 passed. |
 | Independent recomputation (`recheck.py`) | all stored synthetic metrics reproduced exactly |
 | Manuscript | compiles without errors or undefined references (12 pages); every number in the text was matched against a result file or table, and the six derived values (attempt-plan settings, two sums, two rounded per-call token counts, the cohort patient count from the earlier release) were checked by hand |
 
@@ -187,7 +173,7 @@ Run on 2026-11-29 on the same clean copy.
 - per-run agent traces.
 
 ## 6. Scope, limitations and open items
-- **Real-note semantic validity:** assertion-level clinical semantic validation on real notes is outside the scope of this study and a potential future extension. MIMIC verifier proportions are descriptive. Gold50 is reported as agreement with the existing non-blind reference.
+- **Real-note semantic validity:** assertion-level clinical semantic validation on real notes is outside the scope of this study and a potential future extension. MIMIC verifier proportions are descriptive.
 - **Completeness:** BCSV omission detection underperformed lexical coverage. A hybrid design (lexical omissions plus model-based context checks) is suggested but **not evaluated**.
 - **Synthetic set:**
   - template-based and written by the project;

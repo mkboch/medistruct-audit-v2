@@ -11,19 +11,17 @@
 ## What exists and is reusable
 | Component | Location | Reuse |
 |---|---|---|
-| Historical extraction runner | `part_a_extraction/Codes/run_extract.py` | Reference only; replaced by the model-agnostic `medistruct_rebuild/extraction.py`. Its retry path computed evidence against the first-attempt view, not the retry view (documented limitation). |
-| MIMIC loader (first N rows in file order) | `part_a_extraction/Codes/mimic_discharge_loader.py` | Reused unchanged to define the cohort (the historical 5,000-row input file is reused on the restricted server). |
-| JSON normalisation / schema validation | `part_a_extraction/Codes/utils.py` | Legacy string schema kept for comparison; the rebuild uses an attribute-aware assertion schema. |
-| Post-hoc evidence anchors | `run_extract.generate_evidence_spans` | Historical behaviour only; the rebuild asks the model for an evidence quote and locates it in the exact model-visible view. |
-| Reference-set scoring | `part_a_extraction/reconstructed/gold50_micro_summary.py` | Reused (same matching rules) for exploratory Gold50 comparisons. |
-| Roundtrip | `run_roundtrip_vllm.py`, `roundtrip_eval.py` | Historical; re-implemented with pinned prompts and identical decoding constraints in both extraction phases. |
+| Historical extraction runner | earlier study | Not reused; replaced by the model-agnostic `medistruct_rebuild/extraction.py`. |
+| MIMIC loader (first N rows in file order) | `medistruct_rebuild/mimic_discharge_loader.py` | Reused unchanged to define the cohort (the historical 5,000-row input file is reused on the restricted server). |
+| Post-hoc evidence anchors | `medistruct_rebuild/legacy_anchors.py` (copied unchanged) | Used only for the historical-style anchoring comparison; the rebuild asks the model for an evidence quote and locates it in the exact model-visible view. |
+| Roundtrip | earlier study | Re-implemented with pinned prompts and identical decoding constraints in both extraction phases. |
 | OpenClaw harness, 12 audit tools, Landlock sandbox | `part_b_agentic_audit/` | Reused unchanged except two environment overrides in `agents/run_agent.py` (audit-model config and sampling). |
 | Corrected scoring v2, 28-task primary analysis | `part_b_agentic_audit/evaluation/scoring/`, `manuscript/corrected_28_tasks/` | Reused unchanged; historical Qwen-era results kept as provenance. |
-| Tests | `tests/`, `part_b_agentic_audit/tests/` | Reused; new tests in `medistruct_rebuild/tests/`. |
+| Tests | `part_b_agentic_audit/tests/` | Reused; new tests in `medistruct_rebuild/tests/`. |
 
 ## What is missing
 - The latest manuscript source: not in the repository or found locally; only a compiled PDF of the current version was provided. A new manuscript draft is therefore written separately.
-- Assertion-level semantic annotations on real notes: the only real-note reference is the non-blind 50-note set (plain item lists, no polarity, temporality or medication-status labels). It supports exploratory comparisons only.
+- Assertion-level semantic annotations on real notes: none exist, so real-note results are descriptive.
 
 ## Environment (non-sensitive summary)
 - Study server: 8 x NVIDIA H100 80GB. Six GPUs are occupied by an existing (historical, idle) model server that the team chose to keep; two GPUs are used for this rebuild, one model per GPU.

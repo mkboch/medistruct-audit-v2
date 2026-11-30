@@ -212,30 +212,12 @@ def main(argv=None):
                     "(an unrelated job ran on the neighbouring GPU during the selective run only) and are not directly "
                     "comparable between CS and C.",
                     ["aggregate_results/mimic/sanitized_verify_all_blind_{sel,comp}.json"])
-    g = load(M / "sanitized_gold50_CS_blind.json")
-    if g:
-        rows = []
-        for key, name in (("historical_qwen_recomputed", "Historical Qwen2.5 outputs (archived), lexical"),
-                          ("new_affirmed", "New extractor, affirmed items, lexical"),
-                          ("new_mention", "New extractor, all mentions, lexical"),
-                          ("new_affirmed_verified", "New extractor, affirmed + BCSV filter, lexical"),
-                          ("historical_qwen_normalized", "Historical Qwen2.5 outputs (archived), normalised"),
-                          ("new_affirmed_normalized", "New extractor, affirmed items, normalised"),
-                          ("new_mention_normalized", "New extractor, all mentions, normalised"),
-                          ("reference_vs_displayed_predictions", "Reference lists vs predictions displayed to annotators")):
-            if key in g:
-                rows.append([name] + [f"{_fmt(g[key][f]['micro_f1'])} ({g[key][f]['n_pred']}/{g[key][f]['n_gold']})"
-                                      for f in ("symptoms", "diagnoses", "medications")])
-        write_table(rows, ["Output", "Symptoms F1 (pred/ref items)", "Diagnoses F1", "Medications F1"], T, "gold50",
-                    "Agreement with the existing non-blind, collaborator-supplied 50-note reference set (micro-F1). Lexical: "
-                    "historical matching rules; normalised: abbreviation, alias and medication base-name matching.",
-                    ["aggregate_results/mimic/sanitized_gold50_CS_blind.json"])
     rt = load(M / "sanitized_roundtrip.json")
     if rt:
         write_table([[f.capitalize(), _fmt(rt["jaccard_mention"][f]), _fmt(rt["jaccard_attribute_aware"][f])]
                      for f in ("symptoms", "diagnoses", "medications")],
                     ["Field", "Mention Jaccard", "Attribute-aware Jaccard"], T, "roundtrip",
-                    f"Structured-to-text-to-structured roundtrip on the 50 reference-set notes ({rt['roundtrip_valid']} "
+                    f"Structured-to-text-to-structured roundtrip on a fixed 50-note subset ({rt['roundtrip_valid']} "
                     "completed; identical extraction prompt and constrained decoding in both extraction phases; plain-text "
                     "regeneration).", ["aggregate_results/mimic/sanitized_roundtrip.json"])
 
