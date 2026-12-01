@@ -1,5 +1,25 @@
 # medistruct-audit-v2
 
+**Cost-Aware Bidirectional Verification of Clinical Assertions Extracted from Discharge Summaries by Local Language Models**
+
+**Status:** Manuscript in preparation; preprint forthcoming.
+
+## Authors
+
+- Md Motaleb Hossen Manik¹
+- Mannudeep K. Kalra³
+- Ana Lucia Guzman Botero³
+- Pingkun Yan²
+- Ge Wang²\* (corresponding author)
+
+¹ Department of Computer Science, Rensselaer Polytechnic Institute, Troy, NY, USA  
+² Department of Biomedical Engineering, Rensselaer Polytechnic Institute, Troy, NY, USA  
+³ Department of Radiology, Massachusetts General Hospital, Boston, MA, USA
+
+\*Correspondence: wangg6@rpi.edu
+
+## Overview
+
 Code for **bidirectional semantic verification of extracted clinical assertions** (Bidirectional Clinical Semantic Verification, BCSV).
 
 A local language model extracts attribute-aware assertions (symptoms, diagnoses, medications, each with polarity, timing, certainty, experiencer and medication status) from discharge summaries. BCSV then checks the extraction in two directions:
@@ -79,4 +99,6 @@ The real-note experiments use the first 5,000 discharge summaries of MIMIC-IV-No
 - descriptive verification;
 - roundtrip consistency (a fixed 50-note subset of the cohort).
 
-They require credentialed access to MIMIC-IV-Note through PhysioNet under its data use agreement, and must be run on infrastructure you control. No MIMIC-IV-Note text, note- or patient-level outputs, or identifiers are included in this repository. Only allowlist-sanitised aggregate results are provided.
+### Data
+
+These experiments require credentialed access to MIMIC-IV-Note through PhysioNet under its data use agreement, and must be run on infrastructure you control. No clinical note text, note- or patient-level derived outputs, or identifiers are included in this repository. Only allowlist-sanitised aggregate results are provided.
