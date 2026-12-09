@@ -1,0 +1,825 @@
+{
+ "original_scoring_reverified": {
+  "gpt-oss-120b_medium": {
+   "flag_rate_identical": true,
+   "supported_rate_identical": true,
+   "by_label_identical": true,
+   "by_category_identical": true,
+   "by_route_identical": true
+  },
+  "llama-3.3-70b-instruct": {
+   "flag_rate_identical": true,
+   "supported_rate_identical": true,
+   "by_label_identical": true,
+   "by_category_identical": true,
+   "by_route_identical": true
+  },
+  "kappa_identical": true,
+  "both_disagree_identical": true
+ },
+ "bcsv_label_changes_on_review_items": {},
+ "composition_original": {
+  "flagged": 150,
+  "supported": 50
+ },
+ "composition_corrected": {
+  "flagged": 150,
+  "supported": 50
+ },
+ "verifier_call_failures_among_flagged": 3,
+ "passes": {
+  "gpt-oss-120b|pass1": {
+   "n": 200,
+   "n_scored": 200,
+   "failures": 0,
+   "verdicts": {
+    "Supported": 71,
+    "Contradicted": 86,
+    "Not in passages": 35,
+    "Unclear": 8
+   },
+   "verdicts_on_flagged": {
+    "Supported": 30,
+    "Contradicted": 78,
+    "Not in passages": 35,
+    "Unclear": 7
+   },
+   "verdicts_on_supported": {
+    "Supported": 41,
+    "Contradicted": 8,
+    "Not in passages": 0,
+    "Unclear": 1
+   },
+   "judge_confirmed_flags": {
+    "k": 120,
+    "n": 150,
+    "p": 0.8,
+    "lo": 0.7288586692020037,
+    "hi": 0.8561591841771504
+   },
+   "judge_confirmed_flags_by_label": {
+    "contradicted": {
+     "k": 87,
+     "n": 116,
+     "p": 0.75,
+     "lo": 0.6640476911924558,
+     "hi": 0.8199250555577249
+    },
+    "not_established": {
+     "k": 26,
+     "n": 26,
+     "p": 1.0,
+     "lo": 0.8712710781407846,
+     "hi": 1.0
+    },
+    "ambiguous": {
+     "k": 7,
+     "n": 8,
+     "p": 0.875,
+     "lo": 0.5291118177871464,
+     "hi": 0.9775825085499433
+    }
+   },
+   "judge_confirmed_flags_by_category": {
+    "symptom": {
+     "k": 44,
+     "n": 50,
+     "p": 0.88,
+     "lo": 0.7619518261679701,
+     "hi": 0.9438239984906773
+    },
+    "diagnosis": {
+     "k": 35,
+     "n": 50,
+     "p": 0.7,
+     "lo": 0.562496495355466,
+     "hi": 0.8089644649911906
+    },
+    "medication": {
+     "k": 41,
+     "n": 50,
+     "p": 0.82,
+     "lo": 0.6920394632569922,
+     "hi": 0.9022980732976582
+    }
+   },
+   "exact_reason_concordance_on_flagged": {
+    "contradicted": {
+     "k": 75,
+     "n": 116,
+     "p": 0.646551724137931,
+     "lo": 0.5561379986313376,
+     "hi": 0.7275701632566994
+    },
+    "not_established": {
+     "k": 26,
+     "n": 26,
+     "p": 1.0,
+     "lo": 0.8712710781407846,
+     "hi": 1.0
+    },
+    "ambiguous": {
+     "k": 1,
+     "n": 8,
+     "p": 0.125,
+     "lo": 0.02241749145005667,
+     "hi": 0.4708881822128535
+    }
+   },
+   "judge_disagreement_on_supported": {
+    "k": 9,
+    "n": 50,
+    "p": 0.18,
+    "lo": 0.09770192670234178,
+    "hi": 0.30796053674300783
+   },
+   "judge_disagreement_on_supported_by_route": {
+    "routed": {
+     "k": 8,
+     "n": 30,
+     "p": 0.26666666666666666,
+     "lo": 0.1418266331959632,
+     "hi": 0.44447961695188876
+    },
+    "bypassed": {
+     "k": 1,
+     "n": 20,
+     "p": 0.05,
+     "lo": 0.008881448800795402,
+     "hi": 0.23613119344674205
+    }
+   },
+   "judge_disagreement_on_supported_by_category": {
+    "symptom": {
+     "k": 4,
+     "n": 17,
+     "p": 0.23529411764705882,
+     "lo": 0.0955504432208012,
+     "hi": 0.4726179811956498
+    },
+    "diagnosis": {
+     "k": 1,
+     "n": 16,
+     "p": 0.0625,
+     "lo": 0.01111934476464252,
+     "hi": 0.28328737570298945
+    },
+    "medication": {
+     "k": 4,
+     "n": 17,
+     "p": 0.23529411764705882,
+     "lo": 0.0955504432208012,
+     "hi": 0.4726179811956498
+    }
+   },
+   "wrong_attribute_when_contradicted": {
+    "polarity": 22,
+    "medication status": 14,
+    "dose": 7,
+    "temporality": 40,
+    "concept": 1,
+    "certainty": 2
+   },
+   "judge_confirmed_flags_excl_verifier_call_failures": {
+    "k": 117,
+    "n": 147,
+    "p": 0.7959183673469388,
+    "lo": 0.7236255200226551,
+    "hi": 0.8531389894177983
+   },
+   "run": {
+    "tag": "gpt-oss-120b_medium_tp2_pass1",
+    "gpus": [
+     6,
+     7
+    ],
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "tensor_parallel": 2,
+    "order_seed": 1101,
+    "item_order_sha256": "5c4dcdb16fc0689897c7d7805cfc916b60dfdce285ea372ea34d1832fc45e11f",
+    "wall_seconds": 40.8,
+    "load_seconds": 165.1,
+    "calls": 200,
+    "retries": 0,
+    "parse_failures": 0,
+    "call_failures": 0,
+    "prompt_tokens": 205571,
+    "completion_tokens": 66278,
+    "unloaded": {
+     "6": 0,
+     "7": 0
+    },
+    "started_utc": "2026-12-09T02:38:01Z"
+   }
+  },
+  "gpt-oss-120b|pass2": {
+   "n": 200,
+   "n_scored": 200,
+   "failures": 0,
+   "verdicts": {
+    "Supported": 71,
+    "Contradicted": 84,
+    "Not in passages": 38,
+    "Unclear": 7
+   },
+   "verdicts_on_flagged": {
+    "Supported": 29,
+    "Contradicted": 78,
+    "Not in passages": 37,
+    "Unclear": 6
+   },
+   "verdicts_on_supported": {
+    "Supported": 42,
+    "Contradicted": 6,
+    "Not in passages": 1,
+    "Unclear": 1
+   },
+   "judge_confirmed_flags": {
+    "k": 121,
+    "n": 150,
+    "p": 0.8066666666666666,
+    "lo": 0.7361371418228314,
+    "hi": 0.8618811082980816
+   },
+   "judge_confirmed_flags_by_label": {
+    "contradicted": {
+     "k": 87,
+     "n": 116,
+     "p": 0.75,
+     "lo": 0.6640476911924558,
+     "hi": 0.8199250555577249
+    },
+    "not_established": {
+     "k": 26,
+     "n": 26,
+     "p": 1.0,
+     "lo": 0.8712710781407846,
+     "hi": 1.0
+    },
+    "ambiguous": {
+     "k": 8,
+     "n": 8,
+     "p": 1.0,
+     "lo": 0.6755924351161198,
+     "hi": 1.0
+    }
+   },
+   "judge_confirmed_flags_by_category": {
+    "symptom": {
+     "k": 45,
+     "n": 50,
+     "p": 0.9,
+     "lo": 0.7863976856252035,
+     "hi": 0.9565242350681096
+    },
+    "diagnosis": {
+     "k": 34,
+     "n": 50,
+     "p": 0.68,
+     "lo": 0.5418970269185592,
+     "hi": 0.7924178373934316
+    },
+    "medication": {
+     "k": 42,
+     "n": 50,
+     "p": 0.84,
+     "lo": 0.7148578393696501,
+     "hi": 0.916625793219666
+    }
+   },
+   "exact_reason_concordance_on_flagged": {
+    "contradicted": {
+     "k": 74,
+     "n": 116,
+     "p": 0.6379310344827587,
+     "lo": 0.5473509245919844,
+     "hi": 0.7196685218908739
+    },
+    "not_established": {
+     "k": 26,
+     "n": 26,
+     "p": 1.0,
+     "lo": 0.8712710781407846,
+     "hi": 1.0
+    },
+    "ambiguous": {
+     "k": 1,
+     "n": 8,
+     "p": 0.125,
+     "lo": 0.02241749145005667,
+     "hi": 0.4708881822128535
+    }
+   },
+   "judge_disagreement_on_supported": {
+    "k": 8,
+    "n": 50,
+    "p": 0.16,
+    "lo": 0.08337420678033405,
+    "hi": 0.2851421606303499
+   },
+   "judge_disagreement_on_supported_by_route": {
+    "routed": {
+     "k": 7,
+     "n": 30,
+     "p": 0.23333333333333334,
+     "lo": 0.11792388144489496,
+     "hi": 0.40928326158122164
+    },
+    "bypassed": {
+     "k": 1,
+     "n": 20,
+     "p": 0.05,
+     "lo": 0.008881448800795402,
+     "hi": 0.23613119344674205
+    }
+   },
+   "judge_disagreement_on_supported_by_category": {
+    "symptom": {
+     "k": 3,
+     "n": 17,
+     "p": 0.17647058823529413,
+     "lo": 0.06191126637621,
+     "hi": 0.4102945856883412
+    },
+    "diagnosis": {
+     "k": 2,
+     "n": 16,
+     "p": 0.125,
+     "lo": 0.03497748774324047,
+     "hi": 0.36022827265758695
+    },
+    "medication": {
+     "k": 3,
+     "n": 17,
+     "p": 0.17647058823529413,
+     "lo": 0.06191126637621,
+     "hi": 0.4102945856883412
+    }
+   },
+   "wrong_attribute_when_contradicted": {
+    "polarity": 23,
+    "medication status": 16,
+    "dose": 5,
+    "temporality": 35,
+    "concept": 2,
+    "certainty": 3
+   },
+   "judge_confirmed_flags_excl_verifier_call_failures": {
+    "k": 118,
+    "n": 147,
+    "p": 0.8027210884353742,
+    "lo": 0.7310401350233504,
+    "hi": 0.8589833286571136
+   },
+   "run": {
+    "tag": "gpt-oss-120b_medium_tp2_pass2",
+    "gpus": [
+     6,
+     7
+    ],
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "tensor_parallel": 2,
+    "order_seed": 1102,
+    "item_order_sha256": "2ac88fa3d8d2d224f50a8ba8e9b4c8ba2ec90a9e56f9d37fba2b23f873ca5291",
+    "wall_seconds": 38.0,
+    "load_seconds": 102.1,
+    "calls": 200,
+    "retries": 0,
+    "parse_failures": 0,
+    "call_failures": 0,
+    "prompt_tokens": 205571,
+    "completion_tokens": 66302,
+    "unloaded": {
+     "6": 0,
+     "7": 0
+    },
+    "started_utc": "2026-12-09T02:43:43Z"
+   }
+  },
+  "llama-3.3-70b-instruct|pass1": {
+   "n": 200,
+   "n_scored": 200,
+   "failures": 0,
+   "verdicts": {
+    "Supported": 108,
+    "Contradicted": 55,
+    "Not in passages": 37,
+    "Unclear": 0
+   },
+   "verdicts_on_flagged": {
+    "Supported": 62,
+    "Contradicted": 52,
+    "Not in passages": 36,
+    "Unclear": 0
+   },
+   "verdicts_on_supported": {
+    "Supported": 46,
+    "Contradicted": 3,
+    "Not in passages": 1,
+    "Unclear": 0
+   },
+   "judge_confirmed_flags": {
+    "k": 88,
+    "n": 150,
+    "p": 0.5866666666666667,
+    "lo": 0.5066585675662263,
+    "hi": 0.6623465900766405
+   },
+   "judge_confirmed_flags_by_label": {
+    "contradicted": {
+     "k": 56,
+     "n": 116,
+     "p": 0.4827586206896552,
+     "lo": 0.39384395327057964,
+     "hi": 0.5727786159190631
+    },
+    "not_established": {
+     "k": 26,
+     "n": 26,
+     "p": 1.0,
+     "lo": 0.8712710781407846,
+     "hi": 1.0
+    },
+    "ambiguous": {
+     "k": 6,
+     "n": 8,
+     "p": 0.75,
+     "lo": 0.40927543031016883,
+     "hi": 0.9285207872478909
+    }
+   },
+   "judge_confirmed_flags_by_category": {
+    "symptom": {
+     "k": 34,
+     "n": 50,
+     "p": 0.68,
+     "lo": 0.5418970269185592,
+     "hi": 0.7924178373934316
+    },
+    "diagnosis": {
+     "k": 19,
+     "n": 50,
+     "p": 0.38,
+     "lo": 0.25862789310193596,
+     "hi": 0.5184955306900703
+    },
+    "medication": {
+     "k": 35,
+     "n": 50,
+     "p": 0.7,
+     "lo": 0.562496495355466,
+     "hi": 0.8089644649911906
+    }
+   },
+   "exact_reason_concordance_on_flagged": {
+    "contradicted": {
+     "k": 48,
+     "n": 116,
+     "p": 0.41379310344827586,
+     "lo": 0.328334853280472,
+     "hi": 0.5047779926677415
+    },
+    "not_established": {
+     "k": 25,
+     "n": 26,
+     "p": 0.9615384615384616,
+     "lo": 0.8110722109696524,
+     "hi": 0.9931780150064564
+    },
+    "ambiguous": {
+     "k": 0,
+     "n": 8,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.32440756488388023
+    }
+   },
+   "judge_disagreement_on_supported": {
+    "k": 4,
+    "n": 50,
+    "p": 0.08,
+    "lo": 0.03154951408859298,
+    "hi": 0.18838246918342838
+   },
+   "judge_disagreement_on_supported_by_route": {
+    "routed": {
+     "k": 3,
+     "n": 30,
+     "p": 0.1,
+     "lo": 0.03459988874733419,
+     "hi": 0.25621082579184085
+    },
+    "bypassed": {
+     "k": 1,
+     "n": 20,
+     "p": 0.05,
+     "lo": 0.008881448800795402,
+     "hi": 0.23613119344674205
+    }
+   },
+   "judge_disagreement_on_supported_by_category": {
+    "symptom": {
+     "k": 0,
+     "n": 17,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.1843181350088518
+    },
+    "diagnosis": {
+     "k": 0,
+     "n": 16,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.1936076805344365
+    },
+    "medication": {
+     "k": 4,
+     "n": 17,
+     "p": 0.23529411764705882,
+     "lo": 0.0955504432208012,
+     "hi": 0.4726179811956498
+    }
+   },
+   "wrong_attribute_when_contradicted": {
+    "polarity": 24,
+    "medication status": 8,
+    "temporality": 14,
+    "dose": 8,
+    "concept": 1
+   },
+   "judge_confirmed_flags_excl_verifier_call_failures": {
+    "k": 85,
+    "n": 147,
+    "p": 0.5782312925170068,
+    "lo": 0.4974048288234648,
+    "hi": 0.655073144936655
+   },
+   "run": {
+    "tag": "llama-3.3-70b-instruct_tp2_pass1",
+    "gpus": [
+     6,
+     7
+    ],
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "tensor_parallel": 2,
+    "order_seed": 1201,
+    "item_order_sha256": "274909700218dfd0c2b50b33d39c605fa1172668b29e1eec71b08691557cfa9a",
+    "wall_seconds": 23.5,
+    "load_seconds": 90.1,
+    "calls": 200,
+    "retries": 0,
+    "parse_failures": 0,
+    "call_failures": 0,
+    "prompt_tokens": 198229,
+    "completion_tokens": 10784,
+    "unloaded": {
+     "6": 0,
+     "7": 0
+    },
+    "started_utc": "2026-12-09T02:41:38Z"
+   }
+  },
+  "llama-3.3-70b-instruct|pass2": {
+   "n": 200,
+   "n_scored": 200,
+   "failures": 0,
+   "verdicts": {
+    "Supported": 108,
+    "Contradicted": 55,
+    "Not in passages": 37,
+    "Unclear": 0
+   },
+   "verdicts_on_flagged": {
+    "Supported": 62,
+    "Contradicted": 52,
+    "Not in passages": 36,
+    "Unclear": 0
+   },
+   "verdicts_on_supported": {
+    "Supported": 46,
+    "Contradicted": 3,
+    "Not in passages": 1,
+    "Unclear": 0
+   },
+   "judge_confirmed_flags": {
+    "k": 88,
+    "n": 150,
+    "p": 0.5866666666666667,
+    "lo": 0.5066585675662263,
+    "hi": 0.6623465900766405
+   },
+   "judge_confirmed_flags_by_label": {
+    "contradicted": {
+     "k": 56,
+     "n": 116,
+     "p": 0.4827586206896552,
+     "lo": 0.39384395327057964,
+     "hi": 0.5727786159190631
+    },
+    "not_established": {
+     "k": 26,
+     "n": 26,
+     "p": 1.0,
+     "lo": 0.8712710781407846,
+     "hi": 1.0
+    },
+    "ambiguous": {
+     "k": 6,
+     "n": 8,
+     "p": 0.75,
+     "lo": 0.40927543031016883,
+     "hi": 0.9285207872478909
+    }
+   },
+   "judge_confirmed_flags_by_category": {
+    "symptom": {
+     "k": 34,
+     "n": 50,
+     "p": 0.68,
+     "lo": 0.5418970269185592,
+     "hi": 0.7924178373934316
+    },
+    "diagnosis": {
+     "k": 19,
+     "n": 50,
+     "p": 0.38,
+     "lo": 0.25862789310193596,
+     "hi": 0.5184955306900703
+    },
+    "medication": {
+     "k": 35,
+     "n": 50,
+     "p": 0.7,
+     "lo": 0.562496495355466,
+     "hi": 0.8089644649911906
+    }
+   },
+   "exact_reason_concordance_on_flagged": {
+    "contradicted": {
+     "k": 48,
+     "n": 116,
+     "p": 0.41379310344827586,
+     "lo": 0.328334853280472,
+     "hi": 0.5047779926677415
+    },
+    "not_established": {
+     "k": 25,
+     "n": 26,
+     "p": 0.9615384615384616,
+     "lo": 0.8110722109696524,
+     "hi": 0.9931780150064564
+    },
+    "ambiguous": {
+     "k": 0,
+     "n": 8,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.32440756488388023
+    }
+   },
+   "judge_disagreement_on_supported": {
+    "k": 4,
+    "n": 50,
+    "p": 0.08,
+    "lo": 0.03154951408859298,
+    "hi": 0.18838246918342838
+   },
+   "judge_disagreement_on_supported_by_route": {
+    "routed": {
+     "k": 3,
+     "n": 30,
+     "p": 0.1,
+     "lo": 0.03459988874733419,
+     "hi": 0.25621082579184085
+    },
+    "bypassed": {
+     "k": 1,
+     "n": 20,
+     "p": 0.05,
+     "lo": 0.008881448800795402,
+     "hi": 0.23613119344674205
+    }
+   },
+   "judge_disagreement_on_supported_by_category": {
+    "symptom": {
+     "k": 0,
+     "n": 17,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.1843181350088518
+    },
+    "diagnosis": {
+     "k": 0,
+     "n": 16,
+     "p": 0.0,
+     "lo": 0.0,
+     "hi": 0.1936076805344365
+    },
+    "medication": {
+     "k": 4,
+     "n": 17,
+     "p": 0.23529411764705882,
+     "lo": 0.0955504432208012,
+     "hi": 0.4726179811956498
+    }
+   },
+   "wrong_attribute_when_contradicted": {
+    "polarity": 24,
+    "medication status": 8,
+    "temporality": 14,
+    "dose": 8,
+    "concept": 1
+   },
+   "judge_confirmed_flags_excl_verifier_call_failures": {
+    "k": 85,
+    "n": 147,
+    "p": 0.5782312925170068,
+    "lo": 0.4974048288234648,
+    "hi": 0.655073144936655
+   },
+   "run": {
+    "tag": "llama-3.3-70b-instruct_tp2_pass2",
+    "gpus": [
+     6,
+     7
+    ],
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "tensor_parallel": 2,
+    "order_seed": 1202,
+    "item_order_sha256": "e1fb9ecaea2f6593f0fe0ef7e3feba11119cebd3f0da89d3dc822c6658a4f8ab",
+    "wall_seconds": 24.5,
+    "load_seconds": 90.1,
+    "calls": 201,
+    "retries": 1,
+    "parse_failures": 0,
+    "call_failures": 0,
+    "prompt_tokens": 199204,
+    "completion_tokens": 11180,
+    "unloaded": {
+     "6": 0,
+     "7": 0
+    },
+    "started_utc": "2026-12-09T02:46:15Z"
+   }
+  }
+ },
+ "between_judges_pass1": {
+  "n": 200,
+  "kappa_4class": 0.5438476451134678,
+  "agreement_4class": 0.7,
+  "kappa_binary": 0.5211102423768569,
+  "agreement_binary": 0.755,
+  "n_verdict_changed": 60,
+  "both_disagree_with_bcsv": 28
+ },
+ "between_judges_pass2": {
+  "n": 200,
+  "kappa_4class": 0.5210218201170836,
+  "agreement_4class": 0.685,
+  "kappa_binary": 0.5211102423768569,
+  "agreement_binary": 0.755,
+  "n_verdict_changed": 63,
+  "both_disagree_with_bcsv": 27
+ },
+ "within_gpt-oss-120b_pass1_vs_pass2": {
+  "n": 200,
+  "kappa_4class": 0.7798777942236896,
+  "agreement_4class": 0.855,
+  "kappa_binary": 0.8253084397860029,
+  "agreement_binary": 0.92,
+  "n_verdict_changed": 29
+ },
+ "original_vs_pass1_gpt-oss-120b": {
+  "n": 200,
+  "kappa_4class": 0.7935779816513762,
+  "agreement_4class": 0.865,
+  "kappa_binary": 0.7788344575915073,
+  "agreement_binary": 0.9,
+  "n_verdict_changed": 27
+ },
+ "within_llama-3.3-70b-instruct_pass1_vs_pass2": {
+  "n": 200,
+  "kappa_4class": 1.0,
+  "agreement_4class": 1.0,
+  "kappa_binary": 1.0,
+  "agreement_binary": 1.0,
+  "n_verdict_changed": 0
+ },
+ "original_vs_pass1_llama-3.3-70b-instruct": {
+  "n": 200,
+  "kappa_4class": 1.0,
+  "agreement_4class": 1.0,
+  "kappa_binary": 1.0,
+  "agreement_binary": 1.0,
+  "n_verdict_changed": 0
+ },
+ "original_between_judges": {
+  "n": 200,
+  "kappa_4class": 0.5159765551143884,
+  "agreement_4class": 0.68,
+  "kappa_binary": 0.48363211223694463,
+  "agreement_binary": 0.735,
+  "n_verdict_changed": 64,
+  "both_disagree_with_bcsv": 27
+ }
+}

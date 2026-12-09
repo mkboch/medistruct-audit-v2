@@ -1,0 +1,164 @@
+{
+ "design": "1,000-note random subset (seed 2026) of the 4,991 schema-valid MIMIC-IV-Note extractions; same GPU, model revision and server flags; neighbouring GPU idle and monitored; order C, CS, CS, C; 50-call warm-up on notes outside the subset excluded",
+ "runs": [
+  {
+   "tag": "C_1",
+   "system": "C",
+   "model": "gemma-4-e4b-it",
+   "workers": 32,
+   "mode": "blind",
+   "rmode": "blind",
+   "n_notes": 1000,
+   "n_items": 77075,
+   "n_forward": 48786,
+   "n_reverse": 28289,
+   "wall_seconds": 2336.4,
+   "gpu_hours": 0.649,
+   "warmup_calls": 50,
+   "calls": 77807,
+   "calls_per_item": 1.0094972429451832,
+   "failed_calls": 333,
+   "retries": 732,
+   "prompt_tokens": 32872021,
+   "completion_tokens": 7834641,
+   "s_per_call_mean": 0.8837482694359119,
+   "s_per_call_median": 0.8692,
+   "started_utc": "2026-12-08T20:24:35Z",
+   "finished_utc": "2026-12-08T21:05:46Z",
+   "label_agreement_with_full_cohort_run": {
+    "forward": 0.9944246300168081,
+    "reverse": 0.9919403301636679
+   },
+   "neighbouring_gpu_max_seen": {
+    "mib": 0,
+    "util": 0,
+    "samples": 42
+   },
+   "server_load_seconds": 81.0
+  },
+  {
+   "tag": "CS_1",
+   "system": "CS",
+   "model": "gemma-4-e4b-it",
+   "workers": 32,
+   "mode": "blind",
+   "rmode": "blind",
+   "n_notes": 1000,
+   "n_items": 77075,
+   "n_forward": 48786,
+   "n_reverse": 28289,
+   "wall_seconds": 2372.8,
+   "gpu_hours": 0.6591,
+   "warmup_calls": 50,
+   "calls": 55576,
+   "calls_per_item": 0.7210638987998702,
+   "failed_calls": 315,
+   "retries": 683,
+   "prompt_tokens": 23957588,
+   "completion_tokens": 5630923,
+   "s_per_call_mean": 1.014085416366777,
+   "s_per_call_median": 0.927,
+   "started_utc": "2026-12-08T21:05:47Z",
+   "finished_utc": "2026-12-08T21:47:34Z",
+   "label_agreement_with_full_cohort_run": {
+    "forward": 0.997212315008404,
+    "reverse": 0.996853900809502
+   },
+   "neighbouring_gpu_max_seen": {
+    "mib": 0,
+    "util": 0,
+    "samples": 42
+   },
+   "server_load_seconds": 81.0
+  },
+  {
+   "tag": "CS_2",
+   "system": "CS",
+   "model": "gemma-4-e4b-it",
+   "workers": 32,
+   "mode": "blind",
+   "rmode": "blind",
+   "n_notes": 1000,
+   "n_items": 77075,
+   "n_forward": 48786,
+   "n_reverse": 28289,
+   "wall_seconds": 2399.0,
+   "gpu_hours": 0.6664,
+   "warmup_calls": 50,
+   "calls": 55604,
+   "calls_per_item": 0.7214271813168991,
+   "failed_calls": 325,
+   "retries": 711,
+   "prompt_tokens": 23970555,
+   "completion_tokens": 5653321,
+   "s_per_call_mean": 1.0169623822027192,
+   "s_per_call_median": 0.9399,
+   "started_utc": "2026-12-08T21:47:35Z",
+   "finished_utc": "2026-12-08T22:29:48Z",
+   "label_agreement_with_full_cohort_run": {
+    "forward": 0.9954085188373714,
+    "reverse": 0.9920110290218813
+   },
+   "neighbouring_gpu_max_seen": {
+    "mib": 0,
+    "util": 0,
+    "samples": 43
+   },
+   "server_load_seconds": 81.0
+  },
+  {
+   "tag": "C_2",
+   "system": "C",
+   "model": "gemma-4-e4b-it",
+   "workers": 32,
+   "mode": "blind",
+   "rmode": "blind",
+   "n_notes": 1000,
+   "n_items": 77075,
+   "n_forward": 48786,
+   "n_reverse": 28289,
+   "wall_seconds": 2299.6,
+   "gpu_hours": 0.6388,
+   "warmup_calls": 50,
+   "calls": 77804,
+   "calls_per_item": 1.0094583198183587,
+   "failed_calls": 334,
+   "retries": 729,
+   "prompt_tokens": 32866367,
+   "completion_tokens": 7812474,
+   "s_per_call_mean": 0.86489285512313,
+   "s_per_call_median": 0.8496,
+   "started_utc": "2026-12-08T22:29:49Z",
+   "finished_utc": "2026-12-08T23:10:23Z",
+   "label_agreement_with_full_cohort_run": {
+    "forward": 0.9952240396835158,
+    "reverse": 0.9927180176040157
+   },
+   "neighbouring_gpu_max_seen": {
+    "mib": 4,
+    "util": 0,
+    "samples": 42
+   },
+   "server_load_seconds": 81.1
+  }
+ ],
+ "comparison": {
+  "wall_ratio_pairs": [
+   1.0155795240541003,
+   1.0432249086797705
+  ],
+  "wall_ratio_mean": 1.0294022163669354,
+  "gpu_ratio_pairs": [
+   1.0155624036979969,
+   1.0432060112711332
+  ],
+  "gpu_ratio_mean": 1.029384207484565,
+  "calls_CS": 55590.0,
+  "calls_C": 77805.5,
+  "calls_reduction": 0.2855260874873884,
+  "prompt_reduction": 0.27092609876591434,
+  "completion_reduction": 0.278829100444395,
+  "total_tok_reduction": 0.2724455238668243,
+  "rep_calls_reduction": 0.2851558984249437
+ }
+}

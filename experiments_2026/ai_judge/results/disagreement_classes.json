@@ -1,0 +1,162 @@
+{
+ "rerun_pass1_both_judges_disagree": {
+  "n": 28,
+  "class": {
+   "indeterminate": 10,
+   "differing_interpretation": 18
+  },
+  "detail": {
+   "indeterminate|non_boundary:experiencer": 2,
+   "indeterminate|non_boundary:polarity": 2,
+   "differing_interpretation|boundary:certainty": 5,
+   "indeterminate|bcsv_conflicting_statements": 1,
+   "differing_interpretation|boundary:temporality": 6,
+   "differing_interpretation|boundary:polarity": 4,
+   "indeterminate|non_boundary:certainty": 1,
+   "differing_interpretation|boundary:certainty+temporality": 1,
+   "indeterminate|dose_mismatch_(reader_dose_differs)": 1,
+   "differing_interpretation|judge_names_dose_or_med_status_(coarse_or_uncompared_in_BCSV)": 2,
+   "indeterminate|non_boundary:certainty+polarity": 1,
+   "indeterminate|non_boundary:polarity+temporality": 1,
+   "indeterminate|non_boundary:medication_status": 1
+  },
+  "by_bcsv_label_category": {
+   "contradicted|diagnosis": 15,
+   "contradicted|medication": 5,
+   "ambiguous|medication": 1,
+   "contradicted|symptom": 5,
+   "supported|medication": 2
+  },
+  "rule_signal": {
+   "rule_unavailable": 13,
+   "rule_sides_bcsv_reader": 3,
+   "rule_contradicted": 1,
+   "rule_sides_extractor": 5,
+   "rule_sides_bcsv_reader+extractor": 2,
+   "rule_supported": 2,
+   "rule_sides_neither": 2
+  },
+  "overlap_with_original_27": 23
+ },
+ "both_judges_disagree": {
+  "n": 27,
+  "class": {
+   "indeterminate": 10,
+   "differing_interpretation": 17
+  },
+  "detail": {
+   "indeterminate|non_boundary:experiencer": 2,
+   "indeterminate|bcsv_conflicting_statements": 2,
+   "differing_interpretation|boundary:certainty": 4,
+   "differing_interpretation|boundary:temporality": 6,
+   "differing_interpretation|boundary:polarity": 3,
+   "indeterminate|non_boundary:certainty": 1,
+   "differing_interpretation|boundary:certainty+temporality": 1,
+   "differing_interpretation|judge_names_dose_or_med_status_(coarse_or_uncompared_in_BCSV)": 3,
+   "indeterminate|non_boundary:certainty+polarity": 1,
+   "indeterminate|non_boundary:polarity+temporality": 1,
+   "indeterminate|non_boundary:polarity": 1,
+   "indeterminate|supported_judge_polarity+temporality": 1,
+   "indeterminate|non_boundary:medication_status": 1
+  },
+  "by_bcsv_label_category": {
+   "contradicted|diagnosis": 13,
+   "ambiguous|medication": 2,
+   "contradicted|symptom": 6,
+   "supported|medication": 4,
+   "contradicted|medication": 2
+  },
+  "rule_signal": {
+   "rule_unavailable": 11,
+   "rule_supported": 3,
+   "rule_contradicted": 3,
+   "rule_sides_bcsv_reader": 2,
+   "rule_sides_extractor": 4,
+   "rule_sides_bcsv_reader+extractor": 2,
+   "rule_sides_neither": 2
+  }
+ },
+ "any_judge_disagrees": {
+  "n": 80,
+  "class": {
+   "indeterminate": 39,
+   "differing_interpretation": 41
+  },
+  "detail": {
+   "indeterminate|non_boundary:medication_status": 5,
+   "differing_interpretation|boundary:temporality": 20,
+   "indeterminate|non_boundary:experiencer": 2,
+   "indeterminate|bcsv_conflicting_statements": 2,
+   "indeterminate|non_boundary:polarity": 7,
+   "differing_interpretation|boundary:certainty": 6,
+   "indeterminate|supported_no_attr_named": 3,
+   "indeterminate|supported_judge_temporality": 4,
+   "indeterminate|non_boundary:polarity+temporality": 2,
+   "differing_interpretation|boundary:polarity+temporality": 2,
+   "differing_interpretation|boundary:certainty+temporality": 4,
+   "indeterminate|non_boundary:medication_status+polarity": 1,
+   "differing_interpretation|boundary:polarity": 5,
+   "indeterminate|non_boundary:certainty": 1,
+   "indeterminate|dose_mismatch_(reader_dose_differs)": 5,
+   "indeterminate|non_boundary:temporality": 3,
+   "indeterminate|non_boundary:experiencer+polarity+temporality": 1,
+   "differing_interpretation|judge_names_dose_or_med_status_(coarse_or_uncompared_in_BCSV)": 3,
+   "indeterminate|non_boundary:certainty+polarity": 1,
+   "differing_interpretation|boundary:certainty+polarity+temporality": 1,
+   "indeterminate|supported_judge_polarity+temporality": 1,
+   "indeterminate|supported_judge_polarity": 1
+  },
+  "by_bcsv_label_category": {
+   "contradicted|medication": 17,
+   "contradicted|diagnosis": 32,
+   "contradicted|symptom": 17,
+   "ambiguous|medication": 2,
+   "supported|medication": 7,
+   "supported|symptom": 4,
+   "supported|diagnosis": 1
+  },
+  "rule_signal": {
+   "rule_sides_neither": 6,
+   "rule_sides_extractor": 9,
+   "rule_sides_bcsv_reader": 14,
+   "rule_unavailable": 31,
+   "rule_supported": 6,
+   "rule_contradicted": 6,
+   "rule_sides_bcsv_reader+extractor": 5,
+   "rule_sides_none": 3
+  }
+ },
+ "contradicted_diagnosis_any_judge_supported": {
+  "n": 32,
+  "class": {
+   "differing_interpretation": 25,
+   "indeterminate": 7
+  },
+  "detail": {
+   "differing_interpretation|boundary:temporality": 10,
+   "indeterminate|non_boundary:experiencer": 1,
+   "differing_interpretation|boundary:certainty": 6,
+   "indeterminate|non_boundary:polarity+temporality": 1,
+   "differing_interpretation|boundary:polarity+temporality": 1,
+   "differing_interpretation|boundary:certainty+temporality": 4,
+   "differing_interpretation|boundary:polarity": 3,
+   "indeterminate|non_boundary:certainty": 1,
+   "indeterminate|non_boundary:experiencer+polarity+temporality": 1,
+   "indeterminate|non_boundary:certainty+polarity": 1,
+   "differing_interpretation|boundary:certainty+polarity+temporality": 1,
+   "indeterminate|non_boundary:temporality": 2
+  },
+  "by_bcsv_label_category": {
+   "contradicted|diagnosis": 32
+  },
+  "rule_signal": {
+   "rule_sides_bcsv_reader": 5,
+   "rule_unavailable": 16,
+   "rule_sides_bcsv_reader+extractor": 4,
+   "rule_sides_extractor": 5,
+   "rule_sides_neither": 2
+  }
+ },
+ "all_checks_pass": true,
+ "dose_reread_available": true
+}

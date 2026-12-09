@@ -11,3 +11,5 @@
 - `mimic_verification`: `aggregate_results/mimic/sanitized_verify_all_blind_{sel,comp}.json`
 - `roundtrip`: `aggregate_results/mimic/sanitized_roundtrip.json`
 - `partb_rebuild`: `aggregate_results/part_b/scores_summary.json`
+
+**Note on `mimic_verification`.** This table is generated from the sanitised aggregates of the original full-cohort runs, which used the dose comparison as it was before the correction. The labels after the correction, with exact bounds, are in `experiments_2026/dose_correction/results/reconcile_v6.json`. They are summarised in `experiments_2026/dose_correction/README.md` and used in manuscript version 6.

@@ -94,12 +94,44 @@ def any_context_cue(sentence: str, s: int, e: int, category: str) -> bool:
     return False
 
 
-_DOSE_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(mg|mcg|g|units?|ml|meq)\b", re.IGNORECASE)
+# A dose is a number followed by a unit. The number may carry thousands separators ("1,000 mg"); the look-behind
+# stops a match from starting inside a number (e.g. at the "000" of "1,000 mg").
+_DOSE_RE = re.compile(r"(?<![\d.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\s*(mg|mcg|g|units?|ml|meq)\b",
+                      re.IGNORECASE)
+_TO_MG = {"mg": 1.0, "mcg": 0.001, "g": 1000.0}
+
+
+def _dose_parts(s: str) -> tuple[float, str] | None:
+    m = _DOSE_RE.search(s or "")
+    return (float(m.group(1).replace(",", "")), m.group(2).lower().rstrip("s")) if m else None
 
 
 def dose_value(s: str) -> str:
-    m = _DOSE_RE.search(s or "")
-    return f"{float(m.group(1)):g} {m.group(2).lower().rstrip('s')}" if m else ""
+    """First stated dose as '<value> <unit>' in the unit as written (e.g. '1,000 mg' -> '1000 mg')."""
+    p = _dose_parts(s)
+    if not p:
+        return ""
+    v = f"{p[0]:g}"
+    if "e" in v:   # never use exponent notation: the string must re-parse to the same dose
+        v = f"{p[0]:.6f}".rstrip("0").rstrip(".")
+    return f"{v} {p[1]}"
+
+
+def dose_canonical(s: str) -> tuple[float, str] | None:
+    """Dose for comparison: mass units in mg (g and mcg converted), other units as written."""
+    p = _dose_parts(s)
+    if not p:
+        return None
+    v, u = p
+    if u in _TO_MG:
+        return round(v * _TO_MG[u], 6), "mg"
+    return round(v, 6), u
+
+
+def same_dose(x: str, y: str) -> bool | None:
+    """True/False when both strings state a dose; None when either does not."""
+    a, b = dose_canonical(x), dose_canonical(y)
+    return None if a is None or b is None else a == b
 
 
 def material_mismatches(asserted: dict, reference: dict, category: str) -> list[str]:
@@ -131,8 +163,7 @@ def material_mismatches(asserted: dict, reference: dict, category: str) -> list[
         sa, sr = coarse(a.get("medication_status")), coarse(r.get("medication_status"))
         if sa and sr and sa != sr:
             out.append("medication_status")
-        da, dr = dose_value(a.get("dose", "")), dose_value(r.get("dose", ""))
-        if da and dr and da != dr:
+        if same_dose(a.get("dose", ""), r.get("dose", "")) is False:
             out.append("dose")
     return out
 

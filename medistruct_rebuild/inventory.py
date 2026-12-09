@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import lexicon as L
-from .rules import dose_value, infer_context, med_status_from_sentence
+from .rules import dose_value, infer_context, med_status_from_sentence, same_dose
 from .textproc import Sentence, sections, sentences
 
 _LIST_PREFIX = re.compile(r"^\s*(?:\d+[.)]|[-*•])\s*")
@@ -88,7 +88,7 @@ def medication_inventory(text: str, sents: list[Sentence], secs) -> list[dict]:
         cue = course_cues.get(base, (None, None))[0]
         in_a, in_d = base in adm, base in dis
         if in_d and in_a:
-            changed = adm[base]["dose"] and dis[base]["dose"] and adm[base]["dose"] != dis[base]["dose"]
+            changed = same_dose(adm[base]["dose"], dis[base]["dose"]) is False
             status = "changed" if (changed or cue == "changed") else "continued"
         elif in_d:
             status = "started"

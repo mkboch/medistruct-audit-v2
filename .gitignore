@@ -17,6 +17,12 @@ reextract/
 *.log
 *.jsonl
 !synthetic_data/**/*.jsonl
+restricted/
+review_package/
+review_key*/
+*.xlsx
+*judgments*
+*rationale*
 
 # Secrets and environment
 .env

@@ -2,7 +2,7 @@
 
 **Cost-Aware Bidirectional Verification of Clinical Assertions Extracted from Discharge Summaries by Local Language Models**
 
-**Status:** Manuscript in preparation; preprint forthcoming.
+**Status:** Preprint (version 6).
 
 ## Authors
 
@@ -102,3 +102,22 @@ The real-note experiments use the first 5,000 discharge summaries of MIMIC-IV-No
 ### Data
 
 These experiments require credentialed access to MIMIC-IV-Note through PhysioNet under its data use agreement, and must be run on infrastructure you control. No clinical note text, note- or patient-level derived outputs, or identifiers are included in this repository. Only allowlist-sanitised aggregate results are provided.
+
+### Later analyses
+
+- **`experiments_2026/dose_correction/`:** the dose-comparison correction and its measured effect on all reported results. In short:
+  - doses with thousands separators are now parsed correctly;
+  - gram and microgram doses are compared in milligrams;
+  - no synthetic result changed.
+- **`experiments_2026/timing_rerun/`:** selective vs comprehensive verification under identical load. Selective routing used 28.6% fewer calls and 27.2% fewer tokens, but its wall-clock time was 1.03 times that of comprehensive verification.
+- **`experiments_2026/ai_judge/`:** a blinded assessment of 200 real-note BCSV labels by two locally hosted judge models (gpt-oss-120b and Llama 3.3 70B Instruct). The directory holds the protocol, code and aggregate results only. The results measure agreement with model judgments, not clinical accuracy.
+
+The review items, the reference key, item-level judgments and rationales are restricted data and are not published.
+
+## Note on the `ambiguous` label
+
+The forward label `ambiguous` covers two cases:
+- the source passages make conflicting statements;
+- the verifier call returned no valid structured output after retries (route `llm_failed`).
+
+Real-note summaries report the two separately.

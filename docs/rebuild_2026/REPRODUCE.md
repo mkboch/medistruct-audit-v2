@@ -60,3 +60,9 @@ cd part_b_agentic_audit && ../venv_agentic/bin/python evaluation/scoring/aggrega
 ```bash
 venv_rt/bin/python -m medistruct_rebuild.report_main --root experiments_2026
 ```
+
+## 7. Post-publication analyses (restricted server; aggregate outputs only)
+Each directory below has its own README with the design and aggregate results.
+- `experiments_2026/dose_correction/`: effect of the dose-comparison correction. The scripts are `det_dump.py` (run once with the pre-correction code and once with the corrected code), `det_compare.py`, `reread_v6.py` (targeted re-reads with the reported verifier models) and `reconcile_v6.py`.
+- `experiments_2026/timing_rerun/`: controlled CS vs C timing on a 1,000-note subset (`make_subset.py`, `timing_verify.py`).
+- `experiments_2026/ai_judge/`: blinded assessment of 200 real-note review items by two local judge models (`freeze_inputs.py`, `run_judge_rr.py`, `score_rr.py`). Its statistics tests run without data: `python -m pytest -q experiments_2026/ai_judge/tests`.

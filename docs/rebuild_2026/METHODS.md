@@ -26,7 +26,14 @@ For comparison with string-level references, assertions are projected back to st
 - on at discharge: started, continued, changed, discharge, active;
 - off at discharge: stopped, held.
 
-`home` (admission list only) and `unknown` have no coarse state. A dose mismatch counts only when both doses are stated.
+`home` (admission list only) and `unknown` have no coarse state.
+
+**Dose.** A dose mismatch counts only when both doses are stated. Doses are compared as numbers:
+- thousands separators are accepted ("1,000 mg" = 1000 mg);
+- gram and microgram amounts are converted to milligrams ("1 g" = "1000 mg", "500 mcg" = "0.5 mg");
+- other units (unit, ml, meq) are compared as written.
+
+The same comparison decides whether a medication's dose changed between the admission and discharge lists in the source-finding inventory. This corrects an earlier parser that read "1,000 mg" as "0 mg" and treated equivalent mass units as different; `experiments_2026/dose_correction/` documents its effect on the reported results.
 
 ## 2. Text provenance (`textproc.py`, `extraction.py`)
 Three texts are kept distinct:
@@ -52,7 +59,7 @@ The same plan is used for every note (`restricted.py --attempt-plan` default). A
   - **supported:** no material mismatch;
   - **contradicted:** a material mismatch, with a reason code;
   - **not_established:** the concept is not mentioned;
-  - **ambiguous:** conflicting statements.
+  - **ambiguous:** conflicting statements, **or** a verifier call that returned no valid structured output after retries (route `llm_failed`). On real notes these two causes are reported separately.
 
 Two alternative decision designs were compared on the development split:
 - **judge:** the model sees the assertion and assigns the label;
@@ -146,7 +153,13 @@ Each prompt contains one note only; concurrency is across notes.
 - peak GPU memory;
 - wall time and notes per minute.
 
-Projected GPU-hours for 5,000 notes assume the same hardware and schedule. No dollar costs are stated. Token and call counts are the primary cost comparison between verification configurations; wall-clock time depends on host load (on the real notes, the selective run overlapped an unrelated job on the neighbouring GPU, raising mean latency per call from 1.05 s to 1.56 s at similar prompt length).
+Projected GPU-hours for 5,000 notes assume the same hardware and schedule. No dollar costs are stated. Token and call counts are the primary cost comparison between verification configurations.
+
+Wall-clock time depends on host load. On the full real-note cohort, the selective run overlapped an unrelated job on the neighbouring GPU. A controlled rerun on a 1,000-note subset under identical load (`experiments_2026/timing_rerun/`) gave:
+- a CS/C wall-clock ratio of 1.03;
+- 28.6% fewer calls and 27.2% fewer tokens for CS.
+
+The saving from selective routing is therefore in calls and tokens, not in elapsed GPU time.
 
 ## 6. Real notes (MIMIC-IV-Note)
 **Cohort.** The same first 5,000 discharge-summary rows in local file order as the historical study (not random).
@@ -160,6 +173,8 @@ Projected GPU-hours for 5,000 notes assume the same hardware and schedule. No do
 - cost.
 
 **Assertion count.** The count of extracted assertions is computed from the per-note outputs and independently from the per-note receipts (both 243,063 in the reported run), and broken down by category and context; 257 notes reach the 80-assertion cap.
+
+**Model-based assessment.** A fixed, enriched sample of 200 CS forward labels (150 flagged, 50 supported) was assessed by two locally hosted judge models, gpt-oss-120b and Llama 3.3 70B Instruct. The judges saw the assertion and its passages but not the BCSV label. Protocol and aggregate results are in `experiments_2026/ai_judge/`. The results measure agreement with model judgments, not clinical accuracy.
 
 ## 7. Part B agentic audit rebuild (`audit_agent.py`)
 **Unchanged from the historical study:**
