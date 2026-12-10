@@ -1,0 +1,23 @@
+{
+  "_note": "Judge models and serving settings of the model-based assessment of 200 real-note review items (manuscript Section 3.7; round robin of 2026-12-09, pass 1 primary). Documentation of the settings used by experiments_2026/ai_judge/scripts/run_judge_rr.py, which holds the authoritative values (JUDGES dict and command-line defaults); tests/test_published_results.py checks that the two agree. models.json is a frozen configuration (hashed in frozen_confirm.json) and is deliberately left unchanged; its gpt-oss-120b entry describes the alternative audit agent of Part B, not the judge configuration.",
+  "vllm_version": "0.33.0",
+  "hardware": "2 x NVIDIA H100 80GB HBM3, tensor parallel 2 (NCCL_NVLS_ENABLE=0), loopback only, offline",
+  "decoding": {"temperature": 0.0, "top_p": 1.0, "seed": 0, "max_tokens": 8192, "json_schema": true, "json_retries": 1,
+               "concurrent_requests": 16},
+  "design": {"order": ["gpt-oss-120b pass 1", "llama-3.3-70b-instruct pass 1", "gpt-oss-120b pass 2",
+                       "llama-3.3-70b-instruct pass 2"],
+             "item_order_seeds": {"gpt-oss-120b": [1101, 1102], "llama-3.3-70b-instruct": [1201, 1202]},
+             "unload_between_models": true, "primary_pass": 1,
+             "judge_prompt_sha256": "e1b475837d336c832c25f1dbab53794124a6f86154b47a2b0ae71649a9093950"},
+  "judges": {
+    "gpt-oss-120b": {"repo": "openai/gpt-oss-120b", "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+                     "weights": "MXFP4 (as released)", "license": "apache-2.0 (plus gpt-oss usage policy)", "gated": false,
+                     "max_model_len": 32768, "gpu_memory_utilization": 0.88, "reasoning_effort": "medium",
+                     "extra_args": ["--reasoning-parser", "openai_gptoss"]},
+    "llama-3.3-70b-instruct": {"repo": "meta-llama/Llama-3.3-70B-Instruct",
+                               "revision": "6f6073b423013f6a7d4d9f39144961bfbfbc386b",
+                               "weights": "bfloat16", "license": "Llama 3.3 Community License", "gated": true,
+                               "max_model_len": 8192, "gpu_memory_utilization": 0.94, "reasoning_effort": null,
+                               "extra_args": ["--dtype", "bfloat16"]}
+  }
+}

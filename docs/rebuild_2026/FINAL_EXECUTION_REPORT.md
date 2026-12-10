@@ -4,6 +4,11 @@
 
 **Status:** published code release. The manuscript draft is under coauthor review and is not included.
 
+> **Addendum (manuscript version 6, December 2026).** This report records the original execution and is kept unchanged as a historical record. Three later analyses are documented in `experiments_2026/`:
+> - **`dose_correction/`:** the dose-comparison correction. The MIMIC verification shares in Section 3 below are the values as originally measured; the corrected values are in that directory and in `tables/mimic_verification`.
+> - **`timing_rerun/`:** a controlled timing rerun, made before the correction.
+> - **`ai_judge/`:** an AI-judge assessment that uses two further models: gpt-oss-120b, used as a judge rather than as the audit agent, and Llama 3.3 70B Instruct, which is gated under the Llama 3.3 Community License. Their settings are in `experiments_2026/configs/judge_models.json`. The statement in Section 2 that all models are Apache-2.0 and not gated applies to the models of the original execution only.
+
 All numbers below are read from the machine-readable files cited after each result.
 
 ## 1. What was implemented (`medistruct_rebuild/`)

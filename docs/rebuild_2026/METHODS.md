@@ -155,7 +155,7 @@ Each prompt contains one note only; concurrency is across notes.
 
 Projected GPU-hours for 5,000 notes assume the same hardware and schedule. No dollar costs are stated. Token and call counts are the primary cost comparison between verification configurations.
 
-Wall-clock time depends on host load. On the full real-note cohort, the selective run overlapped an unrelated job on the neighbouring GPU. A controlled rerun on a 1,000-note subset under identical load (`experiments_2026/timing_rerun/`) gave:
+Wall-clock time depends on host load. On the full real-note cohort, the selective run overlapped an unrelated job on the neighbouring GPU. A controlled rerun on a 1,000-note subset under identical load (`experiments_2026/timing_rerun/`; made before the dose-comparison correction and not repeated afterwards) gave:
 - a CS/C wall-clock ratio of 1.03;
 - 28.6% fewer calls and 27.2% fewer tokens for CS.
 

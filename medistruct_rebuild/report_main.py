@@ -47,6 +47,180 @@ def detection_table(S, split, T, F, name, caption, figs=True):
                  split=split)
 
 
+MIMIC_HEADER = ["System", "Supp.", "Contr.", "Not est.", "Amb.", "Missing/note", "Wrong ctx/note", "Calls/item",
+                "Failed calls", "Tokens (M)", "s/call", "GPU-h", "Ratio to extr."]
+LABELS = ("supported", "contradicted", "not_established", "ambiguous")
+
+
+def _shares_from_counts(by_label: dict) -> list[float]:
+    n = sum(by_label.values())
+    return [by_label.get(k, 0) / n for k in LABELS]
+
+
+def mimic_verification_tables(sel, comp, rec, ex, T):
+    """Two tables from the 5,000-note runs.
+
+    mimic_verification_original: the labels as measured in the full-cohort runs (before the dose-comparison
+    correction), from the sanitised run aggregates. Kept for provenance.
+    mimic_verification: the final labels after the correction (manuscript Table 8). Label shares and reverse rates of
+    B, CS and C come from dose_correction/results/reconcile_v6.json; system A does not compare doses and is unchanged.
+    Cost columns are as measured in the full-cohort runs for both tables."""
+    ext_h = ex["cost"]["gpu_hours_5000_notes"] if ex else None
+    runs = {"A": sel, "B": sel, "CS": sel, "C": comp}
+
+    def cost_cols(s, v):
+        gh = v["wall_seconds"] / 3600
+        llm = s in ("CS", "C")
+        return [_fmt(v["llm_calls_per_item"], 2), str(v.get("llm_failures", 0)),
+                _fmt((v.get("prompt_tokens", 0) + v.get("completion_tokens", 0)) / 1e6, 1) if llm else "0",
+                _fmt(v["llm_latency"]["mean"], 2) if llm else "--", _fmt(gh, 2) if llm else "--",
+                _fmt(gh / ext_h, 2) if (llm and ext_h) else "--"]
+
+    orig_rows, final_rows, failed_fwd = [], [], {}
+    for s, src in runs.items():
+        v = (src or {}).get("systems", {}).get(s)
+        if not v:
+            continue
+        fw, rv = v["forward"], v["reverse"]
+        orig = [_fmt(fw["share_supported"]), _fmt(fw["share_contradicted"]), _fmt(fw["share_not_established"]),
+                _fmt(fw["share_ambiguous"]), _fmt(rv["missing_per_note"], 2), _fmt(rv["incorrect_context_per_note"], 2)]
+        orig_rows.append([SYS_NAME[s]] + orig + cost_cols(s, v))
+        if s in ("CS", "C"):   # reverse 'ambiguous' arises only from failed calls
+            failed_fwd[s] = v.get("llm_failures", 0) - rv["by_label"].get("ambiguous", 0)
+        r = (rec or {}).get("R2", {}).get(s)
+        if s == "A":
+            final_rows.append(orig_rows[-1])
+            continue
+        if not r:
+            continue
+        o, c = r["original"], r["corrected"]
+        # provenance check: the reconciliation's "original" must equal the sanitised run aggregates
+        # (label counts exactly; per-note rates to the 6 decimals kept by the sanitiser)
+        if o["forward_by_label"] != fw["by_label"] or o["reverse_by_label"] != rv["by_label"] or \
+                abs(o["incorrect_context_per_note"] - rv["incorrect_context_per_note"]) > 5e-7:
+            raise ValueError(f"reconcile_v6.json 'original' for {s} does not match the sanitised run aggregates")
+        sh = _shares_from_counts(c["forward_by_label"])
+        final_rows.append([SYS_NAME[s]] + [_fmt(x) for x in sh] +
+                          [_fmt(c["missing_per_note"], 2), _fmt(c["incorrect_context_per_note"], 2)] + cost_cols(s, v))
+        if s in failed_fwd:
+            failed_fwd[s] = (failed_fwd[s], c["forward_by_label"].get("ambiguous", 0))
+    write_table(orig_rows, MIMIC_HEADER, T, "mimic_verification_original",
+                "Descriptive verifier outputs on the 5,000-note MIMIC-IV-Note extraction as measured in the full-cohort "
+                "runs, before the dose-comparison correction (historical; superseded by Table mimic_verification). No "
+                "assertion-level reference labels exist for these notes, so these proportions are not accuracy estimates.",
+                ["aggregate_results/mimic/sanitized_verify_all_blind_{sel,comp}.json"])
+    if len(final_rows) < 4:
+        return
+    amb = "; ".join(f"{s}: {failed_fwd[s][0]:,} of {failed_fwd[s][1]:,}" for s in ("CS", "C") if isinstance(failed_fwd.get(s), tuple))
+    write_table(final_rows, MIMIC_HEADER, T, "mimic_verification",
+                "Descriptive verifier outputs on the 5,000-note MIMIC-IV-Note extraction, with the corrected dose "
+                "comparison. No assertion-level reference labels exist for these notes, so these proportions are not "
+                "accuracy estimates. Supp., Contr., Not est., Amb.: share of assertions labeled supported, contradicted, "
+                f"not established, ambiguous; Amb. includes assertions whose verifier call failed ({amb}), the rest being "
+                "conflicting source statements. Tokens are prompt plus completion tokens. Cost columns are as measured in "
+                "the full-cohort runs; GPU-hours were measured under different host load (an unrelated job ran on the "
+                "neighboring GPU during the selective run only) and are not directly comparable between CS and C (see "
+                "Table timing_rerun for a controlled comparison).",
+                ["aggregate_results/mimic/sanitized_verify_all_blind_{sel,comp}.json (system A; cost columns)",
+                 "dose_correction/results/reconcile_v6.json (R2.{B,CS,C}.corrected: label shares, reverse rates)"])
+
+
+JUDGES = (("gpt-oss-120b", "gpt-oss-120b"), ("llama-3.3-70b-instruct", "Llama 3.3 70B Instruct"))
+
+
+def _kp(r: dict) -> str:
+    return f"{r['k']}/{r['n']}, {r['p']:.3f} [{r['lo']:.3f}, {r['hi']:.3f}]"
+
+
+def ai_judge_tables(sc, T):
+    """Manuscript Table 10 and Appendix Table 19 from ai_judge/results/scores_rr.json (pass 1 primary)."""
+    rows = []
+    for key, name in JUDGES:
+        p1 = sc["passes"][f"{key}|pass1"]
+        w = sc[f"within_{key}_pass1_vs_pass2"]
+        rows.append([name, _kp(p1["judge_confirmed_flags"]), _kp(p1["judge_disagreement_on_supported"]),
+                     f"{w['kappa_4class']:.2f}"])
+    b = sc["between_judges_pass1"]
+    write_table(rows, ["Judge", "Judge-confirmed flags (n = 150)", "Disagreement on BCSV-supported (n = 50)",
+                       "Repeatability kappa"], T, "ai_judge",
+                "Model-based assessment of 200 real-note review items (150 flagged and 50 supported by selective BCSV). "
+                "Judge-confirmed flag proportion: share of BCSV-flagged items that the judge did not call Supported. "
+                "Disagreement on BCSV-supported assertions: share of BCSV-supported items that the judge did not call "
+                "Supported. Pass 1 is the primary analysis; repeatability is Cohen's kappa between pass 1 and pass 2 of "
+                "the same judge over the four verdicts. Brackets: Wilson 95% confidence intervals. The proportions "
+                "measure agreement with model judgments, not clinical accuracy or cohort error rates.",
+                ["ai_judge/results/scores_rr.json"],
+                f"Between judges (pass 1): kappa = {b['kappa_4class']:.3f} over four verdicts (agreement "
+                f"{b['agreement_4class']:.3f}); kappa = {b['kappa_binary']:.3f} for Supported vs not (agreement "
+                f"{b['agreement_binary']:.3f}).")
+    g, l = (sc["passes"][f"{k}|pass1"] for k, _ in JUDGES)
+    g2, l2 = (sc["passes"][f"{k}|pass2"] for k, _ in JUDGES)
+    kp = lambda r: f"{r['k']}, {r['p']:.3f} [{r['lo']:.3f}, {r['hi']:.3f}]"
+    rows = [["All flagged", "150", kp(g["judge_confirmed_flags"]), kp(l["judge_confirmed_flags"])]]
+    for lab, name in (("contradicted", "Contradicted"), ("not_established", "Not established"), ("ambiguous", "Ambiguous")):
+        a, c = g["judge_confirmed_flags_by_label"][lab], l["judge_confirmed_flags_by_label"][lab]
+        rows.append([name, str(a["n"]), kp(a), kp(c)])
+    for cat in ("symptom", "diagnosis", "medication"):
+        a, c = g["judge_confirmed_flags_by_category"][cat], l["judge_confirmed_flags_by_category"][cat]
+        rows.append([f"Flagged {cat}", str(a["n"]), kp(a), kp(c)])
+    rows.append(["All supported", "50", kp(g["judge_disagreement_on_supported"]), kp(l["judge_disagreement_on_supported"])])
+    for rt in ("routed", "bypassed"):
+        a, c = g["judge_disagreement_on_supported_by_route"][rt], l["judge_disagreement_on_supported_by_route"][rt]
+        rows.append([f"Supported, {rt}", str(a["n"]), kp(a), kp(c)])
+    for cat in ("symptom", "diagnosis", "medication"):
+        a, c = g["judge_disagreement_on_supported_by_category"][cat], l["judge_disagreement_on_supported_by_category"][cat]
+        rows.append([f"Supported {cat}", str(a["n"]), kp(a), kp(c)])
+    rows.append(["Pass 2: all flagged", "150", kp(g2["judge_confirmed_flags"]), kp(l2["judge_confirmed_flags"])])
+    rows.append(["Pass 2: all supported", "50", kp(g2["judge_disagreement_on_supported"]),
+                 kp(l2["judge_disagreement_on_supported"])])
+    wg, wl = (sc[f"within_{k}_pass1_vs_pass2"] for k, _ in JUDGES)
+    rows.append(["Verdicts changed between passes", "200", f"{wg['n_verdict_changed']} (kappa = {wg['kappa_4class']:.2f})",
+                 f"{wl['n_verdict_changed']} (kappa = {wl['kappa_4class']:.2f})"])
+    write_table(rows, ["Subset", "n", "gpt-oss-120b", "Llama 3.3 70B Instruct"], T, "ai_judge_breakdown",
+                "Model-based assessment of the 200 real-note review items by BCSV label, clinical category and routing "
+                "(pass 1 unless stated). Flagged rows: judge-confirmed flag proportion; supported rows: disagreement on "
+                "BCSV-supported assertions. Routed: sent to the verifier model; bypassed: accepted by the selective router "
+                "without a model call. Wilson 95% confidence intervals.", ["ai_judge/results/scores_rr.json"])
+
+
+def timing_table(tr, sel, comp, T):
+    """Controlled CS vs C timing rerun (manuscript Appendix Table 18). The four runs were made before the
+    dose-comparison correction and were not repeated after it."""
+    names = {"C_1": "C, run 1", "CS_1": "CS, run 1", "CS_2": "CS, run 2", "C_2": "C, run 2"}
+    rows = []
+    for r in tr["runs"]:
+        a = r["label_agreement_with_full_cohort_run"]
+        rows.append([names[r["tag"]], _fmt(r["gpu_hours"]), f"{r['calls']:,}", _fmt(r["calls_per_item"]),
+                     _fmt((r["prompt_tokens"] + r["completion_tokens"]) / 1e6, 2),
+                     f"{r['s_per_call_mean']:.3f} / {r['s_per_call_median']:.3f}", f"{r['failed_calls']:,}",
+                     f"{a['forward']:.3f} / {a['reverse']:.3f}"])
+    cmp_ = tr["comparison"]
+    by = {r["tag"]: r for r in tr["runs"]}
+    lat = ((by["CS_1"]["s_per_call_mean"] + by["CS_2"]["s_per_call_mean"]) /
+           (by["C_1"]["s_per_call_mean"] + by["C_2"]["s_per_call_mean"]))
+    rows.append(["CS/C (mean of pairs)", _fmt(cmp_["wall_ratio_mean"]), "", _fmt(1 - cmp_["calls_reduction"]),
+                 _fmt(1 - cmp_["total_tok_reduction"]), f"{lat:.2f} (mean)", "", ""])
+    for s, src in (("CS", sel), ("C", comp)):
+        v = (src or {}).get("systems", {}).get(s)
+        if v:
+            rows.append([f"Full cohort, {s} (4,991 notes)", _fmt(v["wall_seconds"] / 3600, 2), f"{v['llm_calls']:,}",
+                         _fmt(v["llm_calls_per_item"]), _fmt((v["prompt_tokens"] + v["completion_tokens"]) / 1e6, 1),
+                         f"{v['llm_latency']['mean']:.3f} / {v['llm_latency']['median']:.3f}", f"{v['llm_failures']:,}",
+                         "--"])
+    write_table(rows, ["Run", "Wall-clock (h)", "Calls", "Calls/item", "Tokens (M)", "Mean / median s/call",
+                       "Failed calls", "Label agreement"], T, "timing_rerun",
+                "Controlled timing comparison of selective (CS) and comprehensive (C) verification on a fixed random "
+                "subset of 1,000 of the 4,991 schema-valid MIMIC-IV-Note extractions (seed 2026; 77,075 items). Same GPU, "
+                "model revision and server configuration, neighboring GPU idle, runs back to back in the order C, CS, CS, "
+                "C after a 50-call warm-up on notes outside the subset; one GPU per run, so GPU-hours equal wall-clock "
+                "hours. Label agreement: share of rerun labels equal to the full-cohort labels on the same items (forward "
+                "/ reverse). These runs used the dose comparison as it was before the correction and were not repeated "
+                "afterwards; the correction changes no model call except the rare routing changes reported in "
+                "dose_correction/. Full-cohort rows were not made under comparable host load.",
+                ["timing_rerun/results/timing_rerun_summary.json",
+                 "aggregate_results/mimic/sanitized_verify_all_blind_{sel,comp}.json (full-cohort rows)"])
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="experiments_2026")
@@ -55,11 +229,11 @@ def main(argv=None):
     S, SC, RC = root / "synthetic_results", root / "synthetic_results" / "confirm", root / "synthetic_results" / "recheck"
     M, PB = root / "aggregate_results" / "mimic", root / "aggregate_results" / "part_b"
     T, F = root / "tables", root / "figures"
-    for d in (T, F):
+    for d in (T, F):   # existing files are overwritten one by one; nothing else in these directories is removed
         d.mkdir(parents=True, exist_ok=True)
-        for old in d.glob("*"):
-            old.unlink()
-    (T / "SOURCES.md").write_text("# Table sources (machine-readable inputs)\n")
+    with open(T / "SOURCES.md", "w", encoding="utf-8", newline="\n") as f:
+        f.write("# Table sources (machine-readable inputs)\n\nGenerated by `python -m medistruct_rebuild.report_main "
+                "--root experiments_2026`; every number is read from the files listed.\n\n")
     fig_architecture(F)
 
     detection_table(S, "test", T, F, "synthetic_test",
@@ -186,32 +360,17 @@ def main(argv=None):
                     "attempt plan 9,000 / 14,000 / 12,000 output tokens for all notes).",
                     ["aggregate_results/mimic/sanitized_extract.json", "aggregate_results/mimic/sanitized_stats.json"])
     sel, comp = load(M / "sanitized_verify_all_blind_sel.json"), load(M / "sanitized_verify_all_blind_comp.json")
+    rec = load(root / "dose_correction" / "results" / "reconcile_v6.json")
     if sel or comp:
-        rows = []
-        ext_h = ex["cost"]["gpu_hours_5000_notes"] if ex else None
-        for s, src in (("A", sel), ("B", sel), ("CS", sel), ("C", comp)):
-            v = (src or {}).get("systems", {}).get(s)
-            if not v:
-                continue
-            gh = v["wall_seconds"] / 3600
-            rows.append([SYS_NAME[s], _fmt(v["forward"]["share_supported"]), _fmt(v["forward"]["share_contradicted"]),
-                         _fmt(v["forward"]["share_not_established"]), _fmt(v["forward"]["share_ambiguous"]),
-                         _fmt(v["reverse"]["missing_per_note"], 2), _fmt(v["reverse"]["incorrect_context_per_note"], 2),
-                         _fmt(v["llm_calls_per_item"], 2), str(v.get("llm_failures", 0)),
-                         _fmt((v.get("prompt_tokens", 0) + v.get("completion_tokens", 0)) / 1e6, 1)
-                         if s in ("CS", "C") else "0",
-                         _fmt(v["llm_latency"]["mean"], 2) if s in ("CS", "C") else "--",
-                         _fmt(gh, 2) if s in ("CS", "C") else "--",
-                         _fmt(gh / ext_h, 2) if (s in ("CS", "C") and ext_h) else "--"])
-        write_table(rows, ["System", "Supp.", "Contr.", "Not est.", "Amb.", "Missing/note",
-                           "Wrong ctx/note", "Calls/item", "Failed calls", "Tokens (M)", "s/call",
-                           "GPU-h", "Ratio to extr."], T,
-                    "mimic_verification", "Descriptive verifier outputs on the 5,000-note MIMIC-IV-Note extraction. No "
-                    "assertion-level reference labels exist for these notes, so these proportions are not accuracy estimates. Supp., Contr., Not est., Amb.: share of assertions labelled supported, contradicted, not established, ambiguous. "
-                    "Tokens are prompt plus completion tokens. Wall-clock GPU-hours were measured under different host load "
-                    "(an unrelated job ran on the neighbouring GPU during the selective run only) and are not directly "
-                    "comparable between CS and C.",
-                    ["aggregate_results/mimic/sanitized_verify_all_blind_{sel,comp}.json"])
+        mimic_verification_tables(sel, comp, rec, ex, T)
+
+    # ----- model-based (AI-judge) assessment of 200 real-note review items; controlled timing rerun
+    sc = load(root / "ai_judge" / "results" / "scores_rr.json")
+    if sc:
+        ai_judge_tables(sc, T)
+    tr = load(root / "timing_rerun" / "results" / "timing_rerun_summary.json")
+    if tr:
+        timing_table(tr, sel, comp, T)
     rt = load(M / "sanitized_roundtrip.json")
     if rt:
         write_table([[f.capitalize(), _fmt(rt["jaccard_mention"][f]), _fmt(rt["jaccard_attribute_aware"][f])]

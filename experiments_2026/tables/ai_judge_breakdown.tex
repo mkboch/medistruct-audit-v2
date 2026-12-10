@@ -1,0 +1,28 @@
+\begin{table}[t]
+\centering\small
+\caption{Model-based assessment of the 200 real-note review items by BCSV label, clinical category and routing (pass 1 unless stated). Flagged rows: judge-confirmed flag proportion; supported rows: disagreement on BCSV-supported assertions. Routed: sent to the verifier model; bypassed: accepted by the selective router without a model call. Wilson 95\% confidence intervals.}
+\label{tab:ai_judge_breakdown}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Subset & n & gpt-oss-120b & Llama 3.3 70B Instruct \\
+\midrule
+All flagged & 150 & 120, 0.800 [0.729, 0.856] & 88, 0.587 [0.507, 0.662] \\
+Contradicted & 116 & 87, 0.750 [0.664, 0.820] & 56, 0.483 [0.394, 0.573] \\
+Not established & 26 & 26, 1.000 [0.871, 1.000] & 26, 1.000 [0.871, 1.000] \\
+Ambiguous & 8 & 7, 0.875 [0.529, 0.978] & 6, 0.750 [0.409, 0.929] \\
+Flagged symptom & 50 & 44, 0.880 [0.762, 0.944] & 34, 0.680 [0.542, 0.792] \\
+Flagged diagnosis & 50 & 35, 0.700 [0.562, 0.809] & 19, 0.380 [0.259, 0.518] \\
+Flagged medication & 50 & 41, 0.820 [0.692, 0.902] & 35, 0.700 [0.562, 0.809] \\
+All supported & 50 & 9, 0.180 [0.098, 0.308] & 4, 0.080 [0.032, 0.188] \\
+Supported, routed & 30 & 8, 0.267 [0.142, 0.444] & 3, 0.100 [0.035, 0.256] \\
+Supported, bypassed & 20 & 1, 0.050 [0.009, 0.236] & 1, 0.050 [0.009, 0.236] \\
+Supported symptom & 17 & 4, 0.235 [0.096, 0.473] & 0, 0.000 [0.000, 0.184] \\
+Supported diagnosis & 16 & 1, 0.062 [0.011, 0.283] & 0, 0.000 [0.000, 0.194] \\
+Supported medication & 17 & 4, 0.235 [0.096, 0.473] & 4, 0.235 [0.096, 0.473] \\
+Pass 2: all flagged & 150 & 121, 0.807 [0.736, 0.862] & 88, 0.587 [0.507, 0.662] \\
+Pass 2: all supported & 50 & 8, 0.160 [0.083, 0.285] & 4, 0.080 [0.032, 0.188] \\
+Verdicts changed between passes & 200 & 29 (kappa = 0.78) & 0 (kappa = 1.00) \\
+\bottomrule
+\end{tabular}}
+\end{table}

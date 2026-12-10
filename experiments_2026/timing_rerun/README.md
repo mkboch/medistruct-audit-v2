@@ -21,7 +21,7 @@ subset under identical load.
 
 | Run | Wall-clock (h) | Calls | Tokens (M) | Mean s/call |
 |---|---|---|---|---|
-| C, run 1 | 0.649 | 77,807 | 40.70 | 0.884 |
+| C, run 1 | 0.649 | 77,807 | 40.71 | 0.884 |
 | CS, run 1 | 0.659 | 55,576 | 29.59 | 1.014 |
 | CS, run 2 | 0.666 | 55,604 | 29.62 | 1.017 |
 | C, run 2 | 0.639 | 77,804 | 40.68 | 0.865 |
@@ -31,5 +31,5 @@ subset under identical load.
 - **Latency:** mean latency per call was 16% higher under selective routing.
 - **Where the saving lies:** in model calls and tokens, not in elapsed GPU time, at this hardware and concurrency.
 
-These runs used the dose comparison as it was before the correction described in `../dose_correction/`. The
+**Order of events:** these runs were made before the dose-comparison correction described in `../dose_correction/` and were not rerun afterwards. They used the pre-correction comparison. The
 correction does not alter any model call except the rare routing changes reported there.

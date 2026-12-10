@@ -34,7 +34,7 @@ def _ci(ci):
 def write_table(rows, header, out: Path, name: str, caption: str, sources: list, note: str = ""):
     out.mkdir(parents=True, exist_ok=True)
     with open(out / f"{name}.csv", "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")   # LF, as committed: regeneration is byte-reproducible
         w.writerow(header)
         w.writerows(rows)
     cols = "l" + "r" * (len(header) - 1)
@@ -49,9 +49,20 @@ def write_table(rows, header, out: Path, name: str, caption: str, sources: list,
     if note:
         lines.append(f"\\par\\footnotesize {esc(note)}")
     lines.append(r"\end{table}")
-    (out / f"{name}.tex").write_text("\n".join(lines) + "\n")
-    with open(out / "SOURCES.md", "a") as f:
+    _write_lf(out / f"{name}.tex", "\n".join(lines) + "\n")
+    with open(out / "SOURCES.md", "a", encoding="utf-8", newline="\n") as f:
         f.write(f"- `{name}`: " + ", ".join(f"`{s}`" for s in sources) + "\n")
+
+
+def _save(fig, out: Path, name: str):
+    """PDF and SVG without creation-date metadata, so regenerated figures are byte-reproducible."""
+    fig.savefig(out / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(out / f"{name}.svg", bbox_inches="tight", metadata={"Date": None})
+
+
+def _write_lf(p: Path, text: str):
+    with open(p, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
 
 
 def load(p: Path):
@@ -60,9 +71,10 @@ def load(p: Path):
 
 # ------------------------------------------------------------------------------------------ figures
 def fig_architecture(out: Path):
-    fig, ax = plt.subplots(figsize=(8.6, 3.4))
+    """Verification pipeline (top) and the evaluation layers of the study (bottom row)."""
+    fig, ax = plt.subplots(figsize=(8.6, 4.9))
     ax.set_xlim(0, 100)
-    ax.set_ylim(0, 46)
+    ax.set_ylim(-22, 46)
     ax.axis("off")
 
     def box(x, y, w, h, t, fc="#EEF3F6", ec="#5B7083", bold=False):
@@ -88,8 +100,17 @@ def fig_architecture(out: Path):
     arrow(32, 31, 52, 15.6, c="#9AA5B1")
     ax.text(86, 24.0, "selective routing: rules accept only\ncue-free exact matches; all else to the LLM",
             ha="center", va="center", fontsize=6.4, color="#3d4a55", style="italic")
-    fig.savefig(out / "fig_bcsv_architecture.pdf", bbox_inches="tight")
-    fig.savefig(out / "fig_bcsv_architecture.svg", bbox_inches="tight")
+    # evaluation layers
+    ax.plot([1, 99], [1.2, 1.2], color="#C8D2DA", lw=0.8, ls="--")
+    ax.text(1, -1.6, "Evaluation", ha="left", va="center", fontsize=6.8, weight="bold", color="#3d4a55")
+    ev = dict(fc="#FBF4E8", ec="#C8913E")
+    box(1, -19, 30, 13, "Synthetic notes (test, confirmation)\nscored against assertion-level truth:\n"
+                        "flag F1, false support, omission F1", **ev)
+    box(35, -19, 31, 13, "5,000 MIMIC-IV-Note summaries:\ndescriptive labels; blinded assessment of\n"
+                         "200 items by two local judges\n(gpt-oss-120b, Llama 3.3 70B)", **ev)
+    box(70, -19, 29, 13, "Cost: calls, tokens, latency;\ncontrolled CS vs C timing rerun\n"
+                         "(1,000 notes, identical load)", **ev)
+    _save(fig, out, "fig_bcsv_architecture")
     plt.close(fig)
 
 
@@ -108,8 +129,7 @@ def fig_bars(entries, metric_label, out: Path, name: str, xlim=(0, 1)):
     ax.set_xlabel(metric_label)
     ax.grid(axis="x", color="#ddd", lw=0.5)
     ax.set_axisbelow(True)
-    fig.savefig(out / f"{name}.pdf", bbox_inches="tight")
-    fig.savefig(out / f"{name}.svg", bbox_inches="tight")
+    _save(fig, out, name)
     plt.close(fig)
 
 
@@ -131,8 +151,7 @@ def fig_error_types(rows, systems, out: Path, name: str):
     ax.legend(fontsize=7, ncol=len(systems), loc="upper center", bbox_to_anchor=(0.5, 1.18), frameon=False)
     ax.grid(axis="y", color="#ddd", lw=0.5)
     ax.set_axisbelow(True)
-    fig.savefig(out / f"{name}.pdf", bbox_inches="tight")
-    fig.savefig(out / f"{name}.svg", bbox_inches="tight")
+    _save(fig, out, name)
     plt.close(fig)
 
 
@@ -152,6 +171,5 @@ def fig_cost(points, out: Path, name: str, xlabel: str, split: str = "test"):
     ax.set_ylim(0, 1.0)
     ax.grid(color="#ddd", lw=0.5)
     ax.set_axisbelow(True)
-    fig.savefig(out / f"{name}.pdf", bbox_inches="tight")
-    fig.savefig(out / f"{name}.svg", bbox_inches="tight")
+    _save(fig, out, name)
     plt.close(fig)

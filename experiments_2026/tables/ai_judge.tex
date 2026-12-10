@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering\small
+\caption{Model-based assessment of 200 real-note review items (150 flagged and 50 supported by selective BCSV). Judge-confirmed flag proportion: share of BCSV-flagged items that the judge did not call Supported. Disagreement on BCSV-supported assertions: share of BCSV-supported items that the judge did not call Supported. Pass 1 is the primary analysis; repeatability is Cohen's kappa between pass 1 and pass 2 of the same judge over the four verdicts. Brackets: Wilson 95\% confidence intervals. The proportions measure agreement with model judgments, not clinical accuracy or cohort error rates.}
+\label{tab:ai_judge}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Judge & Judge-confirmed flags (n = 150) & Disagreement on BCSV-supported (n = 50) & Repeatability kappa \\
+\midrule
+gpt-oss-120b & 120/150, 0.800 [0.729, 0.856] & 9/50, 0.180 [0.098, 0.308] & 0.78 \\
+Llama 3.3 70B Instruct & 88/150, 0.587 [0.507, 0.662] & 4/50, 0.080 [0.032, 0.188] & 1.00 \\
+\bottomrule
+\end{tabular}}
+\par\footnotesize Between judges (pass 1): kappa = 0.544 over four verdicts (agreement 0.700); kappa = 0.521 for Supported vs not (agreement 0.755).
+\end{table}

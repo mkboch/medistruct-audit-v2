@@ -1,0 +1,3 @@
+Judge,Judge-confirmed flags (n = 150),Disagreement on BCSV-supported (n = 50),Repeatability kappa
+gpt-oss-120b,"120/150, 0.800 [0.729, 0.856]","9/50, 0.180 [0.098, 0.308]",0.78
+Llama 3.3 70B Instruct,"88/150, 0.587 [0.507, 0.662]","4/50, 0.080 [0.032, 0.188]",1.00
