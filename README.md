@@ -1,8 +1,8 @@
 # medistruct-audit-v2
 
-**Cost-Aware Bidirectional Verification of Clinical Assertions Extracted from Discharge Summaries by Local Language Models**
+**Cost-Aware Bidirectional Clinical Semantic Verification of Assertions Extracted from Discharge Summaries Using Local Language Models**
 
-**Status:** Preprint, manuscript version 6 (27 pages). The manuscript's Code Availability statement cites the commit of this repository that corresponds to that version.
+**Status:** Preprint. The manuscript's Code Availability statement cites the commit of this repository that corresponds to that version.
 
 ## Authors
 
